@@ -154,6 +154,40 @@ figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.5; color: var(--i
 .legend .br i { background: var(--water); }
 .legend .hr i { background: var(--pulse); }
 
+/* figure 3: the circuit from the brain to the lungs and back */
+.circuit .panel { padding: 1.25rem; border: 1px solid var(--rule); border-radius: 14px; }
+.circuit .panel + .panel { margin-top: 1rem; }
+.circuit .pt { margin: 0 0 1rem; font-size: .8125rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); }
+.circuit .n { padding: .75rem .9rem; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--tint); min-width: 0; }
+.circuit .n h3 { font-size: 1.0625rem; }
+.circuit .n p { margin: .25rem 0 0; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+.circuit .n.auto { border-color: color-mix(in srgb, var(--water) 60%, transparent); background: color-mix(in srgb, var(--water) 10%, transparent); }
+.circuit .n.delib { border-color: color-mix(in srgb, var(--art-warm) 75%, transparent); background: color-mix(in srgb, var(--art-warm) 14%, transparent); }
+.circuit .n.back { border-color: color-mix(in srgb, var(--pulse) 55%, transparent); background: color-mix(in srgb, var(--pulse) 9%, transparent); }
+.circuit .tag { display: block; margin-bottom: .5rem; font-size: .8125rem; letter-spacing: .06em; color: var(--ink-soft); }
+.circuit .lanes { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: stretch; }
+.circuit .lane { display: flex; flex-direction: column; min-width: 0; }
+.circuit .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.circuit .ar { --c: color-mix(in srgb, var(--ink) 60%, transparent); position: relative; display: block; flex: none; width: 2px; height: 1.75rem; margin: 0 auto; background: var(--c); }
+.circuit .ar::after { content: ""; position: absolute; left: 50%; bottom: -1px; margin-left: -6px; border: 6px solid transparent; border-top: 9px solid var(--c); border-bottom: 0; }
+.circuit .ar.up { transform: rotate(180deg); }
+.circuit .ar.long { flex: 1; min-height: 1.5rem; }
+.circuit .stack { display: flex; flex-direction: column; }
+.circuit .stack > .n { width: 100%; max-width: 26rem; margin: 0 auto; }
+.circuit .stack > .n.wide { max-width: none; }
+.circuit .up { display: flex; flex-direction: column; }
+.circuit .up > .n { max-width: 26rem; margin: 0 auto; width: 100%; order: 3; }
+.circuit .up > .ar { order: 2; }
+.circuit .up > .pair { order: 1; }
+@media (max-width: 40rem) {
+  .circuit .panel { padding: 1rem; }
+  .circuit .lanes { grid-template-columns: 1fr; gap: 1rem; }
+  .circuit .pair { grid-template-columns: 1fr; }
+  .circuit .ar.long { flex: none; }
+  .circuit .lane.auto > .ar:last-child { display: none; }
+  .circuit .lane.auto { padding-bottom: 1rem; border-bottom: 1px dashed var(--rule); }
+}
+
 /* the session, as a real sequence of minutes */
 .stages { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .stages li { display: grid; grid-template-columns: 8.5rem 1fr; gap: .25rem 1.5rem; padding: 1.125rem 0; border-bottom: 1px solid var(--rule); }
@@ -382,6 +416,51 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
     <p data-t>Emotion changes how you breathe, and breathing reaches back into the brain's emotional circuits. In patients with epilepsy who had electrodes placed for clinical reasons, activity in the amygdala, the hippocampus and the olfactory cortex rose and fell with the breathing cycle.<span class="ref"><a href="#src-7">7</a></span> In another group, recordings from more than a thousand electrode contacts found breathing-locked activity at about a third of them, including contacts in the amygdala, hippocampus, insula and cingulate cortex.<span class="ref"><a href="#src-8">8</a></span> A review describes breathing-linked rhythms across the brain and suggests they may help distant regions coordinate, without yet pinning down a precise role.<span class="ref"><a href="#src-10">10</a></span></p>
     <p data-t>The phase of the breath seems to matter. Activity in the amygdala and hippocampus differed between breathing in and breathing out. In the same project, volunteers recognised fearful faces faster when the faces appeared as they breathed in, and remembered objects better when they saw them on an inhale. The fear effect showed up with nose breathing and disappeared with mouth breathing.<span class="ref"><a href="#src-7">7</a></span></p>
     <p data-t>What you do with the breath changes the coupling. When patients breathed faster on purpose, breathing-locked activity grew in frontal areas, the insula and the amygdala. When they counted their breaths accurately, it was stronger in the anterior cingulate, the insula and the hippocampus.<span class="ref"><a href="#src-8">8</a></span> Several of these regions are involved in sensing the state of the body and in emotion.</p>
+  </section>
+
+  <figure class="circuit" aria-labelledby="circuit-cap">
+    <div class="panel">
+      <h3 data-t class="pt">From brain to lungs</h3>
+      <div class="lanes">
+        <div class="lane auto">
+          <span data-t class="tag">Automatic route</span>
+          <div class="pair">
+            <div class="n auto"><h3 data-t>Chemical sensors</h3><p data-t>Carbon dioxide and acidity in the blood, read in the neck and brainstem.<span class="ref"><a href="#src-1">1</a></span></p></div>
+            <div class="n auto"><h3 data-t>Central amygdala</h3><p data-t>Where feeling enters. Signals go straight to the breathing centre.<span class="ref"><a href="#src-2">2</a></span></p></div>
+          </div>
+          <span class="ar" aria-hidden="true"></span>
+          <div class="n auto"><h3 data-t>preBötzinger complex</h3><p data-t>The breathing centre. It sets the rhythm of each breath, asleep or awake.<span class="ref"><a href="#src-1">1</a></span></p></div>
+          <span class="ar" aria-hidden="true"></span>
+        </div>
+        <div class="lane delib">
+          <span data-t class="tag">Deliberate route</span>
+          <div class="n delib"><h3 data-t>Motor cortex</h3><p data-t>Where intent enters. It commands speaking, singing, sighing and breath-holding.<span class="ref"><a href="#src-2">2</a></span></p></div>
+          <span class="ar long" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="n mid wide"><h3 data-t>Spinal cord</h3><p data-t>The automatic and deliberate routes meet here.<span class="ref"><a href="#src-3">3</a></span></p></div>
+        <span class="ar" aria-hidden="true"></span>
+        <div class="n mid"><h3 data-t>Diaphragm and breathing muscles</h3><p data-t>The only skeletal muscles that stay active in every state of sleep and waking.<span class="ref"><a href="#src-1">1</a></span></p></div>
+        <span class="ar" aria-hidden="true"></span>
+        <div class="n mid"><h3 data-t>Lungs</h3><p data-t>Each breath is a small correction to the chemistry of the blood.<span class="ref"><a href="#src-1">1</a></span></p></div>
+      </div>
+    </div>
+    <div class="panel back">
+      <h3 data-t class="pt">From breath back to the brain</h3>
+      <div class="up">
+        <div class="n mid"><h3 data-t>The breath</h3><p data-t>Its pace, its depth, and whether it goes through the nose or the mouth.<span class="ref"><a href="#src-7">7</a></span><span class="ref"><a href="#src-8">8</a></span></p></div>
+        <span class="ar up" aria-hidden="true"></span>
+        <div class="pair">
+          <div class="n back"><h3 data-t>Emotional circuits</h3><p data-t>In people with epilepsy, activity in the amygdala, hippocampus, insula, cingulate cortex and olfactory cortex follows the breathing cycle.<span class="ref"><a href="#src-7">7</a></span><span class="ref"><a href="#src-8">8</a></span></p></div>
+          <div class="n back"><h3 data-t>Locus coeruleus</h3><p data-t>A hub that helps set alertness. In mice, neurons in the breathing centre connect to it.<span class="ref"><a href="#src-5">5</a></span></p></div>
+        </div>
+      </div>
+    </div>
+    <figcaption data-t id="circuit-cap">A simplified map built from the studies cited on this page, not an anatomical chart. The way down is better mapped. The way back up shows where activity has been found to follow the breath; the routes themselves are less clear, and the locus coeruleus link comes from mice.</figcaption>
+  </figure>
+
+  <section class="col">
     <p data-t>Attention to the breath can also change how the brain handles upsetting input. In an imaging study, 26 healthy adults who had practised breath-focused attention for two weeks viewed aversive pictures. When they attended to the breath, activity in the amygdala was lower and the amygdala was more tightly linked to the prefrontal cortex, a region that helps regulate emotion. The strength of that link went with how mindful people were.<span class="ref"><a href="#src-9">9</a></span> Breathing rate was held constant, so the change cannot be put down to a slower pace.</p>
     <p data-t>Treat all of this as early. The direct recordings come from small groups of people with epilepsy, and they show association, not cause.<span class="ref"><a href="#src-8">8</a></span> The authors of the second study named slower-than-natural breathing as something to test next, so it is not yet known whether the slow, long-exhale breathing that Ola guides moves these circuits in the same way. What the studies support so far is that the brain's emotional circuits keep time with the breath, and that attending to it can change how they respond.</p>
   </section>
