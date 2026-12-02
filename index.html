@@ -377,28 +377,46 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
      ------------------------------------------------------------------ */
   /* what each voice should be doing at session time ts, 0 to 1 (pure, so it can be tested) */
   function audioAt(ts) {
-    var p = { rush: 0, rushF: 350, crash: 0, crashF: 2200, draw: 0, drawF: 1500, bed: 0.3 };
+    var p = { rush: 0.05, rushF: 350, crash: 0, crashF: 2200, draw: 0, drawF: 230, bed: 0.3 };
     if (ts < 0 || ts >= plan.breathEnd || ts < plan[0].t) return p;
     var i = 0; while (i < plan.length - 1 && ts >= plan[i + 1].t) i++;
     var c = plan[i], u = ts - c.t, v = 0.45 + 0.55 * c.size;     // smaller waves are quieter
     var smoothstep = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-    if (u < c.inh) {                                             // breathing in: the swell builds
-      var x = u / c.inh;
-      p.rush = v * (0.1 + 0.9 * smoothstep(x)); p.rushF = 350 + 1300 * x;
-      p.crash = v * 0.25 * smoothstep((x - 0.7) / 0.3);          // a low, soft break begins just before the hold
-      p.bed = 0.35 + 0.25 * x;
-    } else if (u < c.inh + c.hold + c.exh) {                     // hold and exhale: the swell breaks softly and drifts away
-      var s = u - c.inh, drift = Math.exp(-s / 1.6);
-      p.rush = v * 0.9 * drift; p.rushF = 550 + 1100 * drift;    // the inhale's sound keeps going, darker and quieter
-      p.crash = v * 0.6 * Math.exp(-s / 1.7); p.crashF = 800 + 1400 * Math.exp(-s / 1.2);
-      p.bed = 0.6;
-      if (s >= c.hold) {                                         // breathing out: it draws back
-        var y = (s - c.hold) / c.exh;
-        p.draw = v * 0.85 * Math.sin(Math.PI * Math.pow(y, 0.75));
-        p.drawF = 1500 - 1150 * y;
-        p.bed = 0.6 - 0.3 * y;
-      }
-    }                                                            // hold after the exhale: only the faint sea
+    /* Every value below meets its neighbour exactly at each change of phase, so the sound
+       is one continuous line: it never drops to nothing and never steps. */
+    var tail = function (w) { return 0.45 * Math.exp(-Math.pow(w / 2.4, 1.4)); };   // the exhale's wash, slowly drifting off
+    var tailF = function (w) { return 140 + 90 * Math.exp(-w / 2.5); };           // ... and growing darker
+    var floor = 0.1;                                                                // the low wash that always remains
+    var x, s, y, w;
+    if (u < c.inh) {                                             // breathing in: the swell builds out of the low wash
+      x = u / c.inh;
+      p.rush = v * (0.06 + 0.94 * smoothstep(x)); p.rushF = 350 + 1300 * x;
+      p.crash = v * 0.35 * smoothstep((x - 0.6) / 0.4);          // a low, soft break begins before the hold
+      p.draw = v * (floor + 0.75 * tail(c.after)) * (1 - smoothstep(x / 0.6));    // the last wash melts into the swell
+      p.drawF = tailF(c.after);
+      p.bed = 0.3 + 0.3 * x;
+      return p;
+    }
+    /* from the top of the breath on, the inhale's sound drifts away without a break, right through the exhale and the bottom hold */
+    s = u - c.inh;
+    var left = Math.max(0, u - (c.dur - c.after)) / c.after;        // how far through the bottom hold, 0 to 1
+    var gone = 1 - smoothstep(left);                                // by the next inhale the last echo has faded out completely
+    var drift = Math.exp(-s / 1.6) * gone;
+    p.rush = v * (0.06 + 0.94 * drift); p.rushF = 350 + 1300 * drift;
+    p.crash = v * (0.6 - 0.25 * Math.exp(-s / 0.3)) * Math.exp(-s / 1.7) * gone; p.crashF = 800 + 1400 * Math.exp(-s / 1.2);
+    p.drawF = 1500;
+    if (s < c.hold) { p.bed = 0.6; return p; }                   // the hold at the top
+    if (s < c.hold + c.exh) {                                    // breathing out: it draws back
+      y = (s - c.hold) / c.exh;
+      var g = y < 0.4 ? smoothstep(y / 0.4) : 1 - 0.55 * smoothstep((y - 0.4) / 0.6);   // swells, then eases, never stops
+      p.draw = v * (floor * smoothstep(y / 0.2) + 0.75 * g);
+      p.drawF = 1500 - 1270 * smoothstep(y);
+      p.bed = 0.6 - 0.3 * smoothstep(y);
+      return p;
+    }
+    w = s - c.hold - c.exh;                                      // hold after the exhale: the wash drifts off, never to silence
+    p.draw = v * (floor + 0.75 * tail(w)); p.drawF = tailF(w);
+    p.bed = 0.3;
     return p;
   }
 
@@ -447,7 +465,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     function build(c) {
       var nz = { pink: noise(c, 'pink'), brown: noise(c, 'brown') };
       var m = c.createGain(); m.gain.value = 0;
-      var soft = filter(c, 'lowpass', 6500, 0.5);
+      var soft = filter(c, 'lowpass', 4800, 0.4);
       m.connect(soft); soft.connect(c.destination);
       var n = { m: m };
       n.rushF = filter(c, 'bandpass', 350, 0.5); n.rushG = c.createGain(); n.rushG.gain.value = 0;
@@ -468,10 +486,10 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     /* aim every voice at p, easing there so nothing ever steps */
     function aim(n, p, master, when) {
       var go = function (param, value, tau) { param.setTargetAtTime(value, when, tau); };
-      go(n.rushG.gain, p.rush * 0.85, 0.12); go(n.rushF.frequency, p.rushF, 0.2);
-      go(n.crashG.gain, p.crash * 1.0, 0.18); go(n.crashF.frequency, p.crashF, 0.2);
-      go(n.drawG.gain, p.draw * 0.3, 0.12); go(n.drawF.frequency, p.drawF, 0.15);
-      go(n.bedG.gain, p.bed * 0.12, 0.4);
+      go(n.rushG.gain, p.rush * 0.85, 0.2); go(n.rushF.frequency, p.rushF, 0.3);
+      go(n.crashG.gain, p.crash * 1.0, 0.28); go(n.crashF.frequency, p.crashF, 0.3);
+      go(n.drawG.gain, p.draw * 0.3, 0.3); go(n.drawF.frequency, p.drawF, 0.35);
+      go(n.bedG.gain, p.bed * 0.16, 0.8);
       go(n.m.gain, master, master > 0 ? 0.6 : 0.25);
     }
     return {
@@ -1091,7 +1109,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
       var arcSeek = arcFor(s);
       chop = arcSeek.chop; power = arcSeek.power; light = arcSeek.light;
     },
-    sound: sound,
+    sound: sound, audioAt: audioAt,
     state: function () { return { mode: mode, ts: wclock - T0, level: S.level, geo: geo, quality: quality, gl: !!gl, chop: chop, power: power, light: light }; }
   };
 })();
