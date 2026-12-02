@@ -222,6 +222,17 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
 @keyframes ripple { 0%, 100% { opacity: .22; } 40% { opacity: 1; } }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.4deg); } 50% { transform: translateY(2.5px) rotate(1.4deg); } }
 @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -3px); } }
+
+/* Small icons in the margins beside the Automatic to Deliberate figure */
+.art .l.pulse { stroke: color-mix(in srgb, var(--pulse) 80%, transparent); }
+.art .f.pulse { fill: color-mix(in srgb, var(--pulse) 16%, transparent); }
+@media (min-width: 64rem) {
+  .dial { position: relative; }
+  .art.ic { width: 2.5rem; height: 2.5rem; top: calc(var(--y) - 1.25rem); }
+  .art.ic.il { right: calc(100% + min(150px, (100vw - 52rem) / 4) - 1.25rem); }
+  .art.ic.ir { left: calc(100% + min(100px, (100vw - 52rem) / 4) - 1.25rem); }
+  .art.ic.im { position: static; margin: .875rem auto 0; }
+}
 </style>
 </head>
 <body>
@@ -275,6 +286,30 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
   </section>
 
   <figure class="dial" aria-labelledby="dial-cap">
+    <svg class="art ic il" style="--y:58px" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="f l pulse" d="M32 55C12 41 8 28 14 20c6-8 16-6 18 2 2-8 12-10 18-2 6 8 2 21-18 35Z"/>
+      <path class="l soft" d="M17 25q2-5 7-5"/></svg>
+    <svg class="art ic il" style="--y:110px" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="l sea" d="M13 30A19 19 0 0 1 51 30M47.5 26.5 51 31l3.5-4.5"/>
+      <path class="l sea" d="M51 34A19 19 0 0 1 13 34M9.5 37.5 13 33l3.5 4.5"/>
+      <path class="f l pulse" d="M32 23c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/></svg>
+    <svg class="art ic il" style="--y:162px" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="f l warm" d="M30 14C22 18 14 28 14 40c0 12 10 18 22 16 12-2 20-8 20-16 0-6-6-8-12-8-6 0-8-4-6-12 0-4-2-8-8-6Z"/>
+      <path class="l" d="M29 15V4M37 19V4M56 40c4 0 6 4 4 8"/>
+      <path class="l soft" d="M22 42q8 6 18 2M20 34q10 5 20 0"/></svg>
+    <svg class="art ic ir" style="--y:22px" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <circle class="f l" cx="35" cy="10" r="4.5"/>
+      <path class="l" d="M34 16l-3 17M34 19l-9 8M34 19l8 6M31 33l-9 12-6 12M31 33l9 10 4 14"/>
+      <path class="l soft" d="M8 59h48"/></svg>
+    <svg class="art ic ir" style="--y:74px" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="f l" d="M8 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H21l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z"/>
+      <circle class="l" cx="14" cy="20" r=".6"/><circle class="l" cx="21" cy="20" r=".6"/><circle class="l" cx="28" cy="20" r=".6"/>
+      <path class="f l sea" d="M30 34h26a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-4v7l-8-7H30a4 4 0 0 1-4-4V38a4 4 0 0 1 4-4Z"/>
+      <path class="l soft" d="M33 41h20M33 46h13"/></svg>
+    <svg class="art ic ir" style="--y:126px" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="f l warm" d="M32 12C26 6 14 8 12 18c-6 2-8 12-2 16-4 6 0 16 8 16 4 6 12 6 14 2 2 4 10 4 14-2 8 0 12-10 8-16 6-4 4-14-2-16C50 8 38 6 32 12Z"/>
+      <path class="l" d="M32 12c-2 14 2 26 0 40"/>
+      <path class="l soft" d="M20 22q6 2 8 8M44 22q-6 2-8 8M18 41q6-2 10 2M46 41q-6-2-10 2"/></svg>
     <div class="bar" aria-hidden="true"></div>
     <div class="ends" aria-hidden="true"><span data-t>Automatic</span><span data-t>Deliberate</span></div>
     <div class="cols">
@@ -285,6 +320,11 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
       <div class="mid">
         <h3 data-t>Breathing</h3>
         <p data-t>Runs itself, and takes orders.</p>
+        <svg class="art ic im" style="--y:0" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="l" d="M32 6v18M32 24c-4 4-8 6-10 10M32 24c4 4 8 6 10 10"/>
+      <path class="f l sea" d="M26 18C14 22 8 36 8 48c0 6 6 8 12 6 6-2 8-8 8-16 0-8 0-14-2-20Z"/>
+      <path class="f l sea" d="M38 18c12 4 18 18 18 30 0 6-6 8-12 6-6-2-8-8-8-16 0-8 0-14 2-20Z"/>
+      <path class="l soft" d="M17 36l5 8M47 36l-5 8"/></svg>
       </div>
       <div>
         <h3 data-t>Done on purpose</h3>
