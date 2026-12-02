@@ -267,6 +267,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
   var STEADY_END = [4, 2, 4, 2 + 12 / 7];   // where minute 4 ends: the hold after the exhale has grown to 3.7 s
   var FINAL      = [4, 1, 6, 2 + 12 / 7];   // where minute 5 arrives
   var SLOWING_BREATHS = 7;          // 7 breaths growing evenly from 5.14 s to 12 s fill minute 1 exactly
+  var SETTLE_BREATHS = 2;           // the first 2 of those (11.4 s) are left blank, so minute 1 opens with stillness
   var STEADY_BREATHS  = 14;         // 14 breaths growing evenly from 12 s to 13.7 s fill minutes 2 to 4 exactly
   var FINAL_RAMP = [1 / 2, 1, 1, 1];   // minute 5: one breath easing in, three at 4-1-6 with the long hold after, then rest
 
@@ -284,6 +285,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     for (var i = 0; i < SLOWING_BREATHS; i++) {
       var k = i / (SLOWING_BREATHS - 1);
       add(0, NATURAL, STEADY, k, mix(0.34, 0.78, k), mix(0.5, 0.8, k), 0);
+      if (i < SETTLE_BREATHS) plan.pop();   // keep the time, drop the breath: a quiet start
     }
     t = 60;
     for (var j = 0; j < STEADY_BREATHS; j++) add(1, STEADY, STEADY_END, j / (STEADY_BREATHS - 1), 0.78, 0.8, 0);
@@ -700,10 +702,15 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     var ts = wclock - T0;
     if (mode === 'leadin' || ts < 0) {
       say(mode === 'paused' ? 'Paused' : 'Settle in', 500);
-      hint('Follow the water with your breath.'); stage(0); clock(TOTAL); traceAt(0, 0);
+      hint('Let your breath find its own pace.'); stage(0); clock(TOTAL); traceAt(0, 0);
       return;
     }
     clock(TOTAL - ts);
+    if (ts < plan[0].t) {           // the quiet start: no breath to follow yet
+      say(mode === 'paused' ? 'Paused' : 'Settle in', 500);
+      hint('Let your breath find its own pace.'); stage(0); traceAt(ts, 0);
+      return;
+    }
     while (ui.cycle < plan.length - 1 && ts >= plan[ui.cycle + 1].t) ui.cycle++;
     while (ui.cycle > 0 && ts < plan[ui.cycle].t) ui.cycle--;
     var c = plan[ui.cycle], u = ts - c.t, word, left, length;
@@ -716,7 +723,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     stage(c.stage);
     if (mode === 'paused') { say('Paused', 400); return; }
     say(word, 450);
-    var into = ts - (c.stage === 0 ? 0 : c.stage === 1 ? 60 : 240);
+    var into = ts - (c.stage === 0 ? plan[0].t : c.stage === 1 ? 60 : 240);
     hint(word === 'Rest' ? 'Let your breath find its own pace.' : into < 10 ? HINTS[c.stage] : '');
   }
 

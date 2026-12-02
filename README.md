@@ -9,12 +9,12 @@ Everything lives in `index.html`. There is no build step and nothing to install.
 
 | Minute | Stage | Breath (in, hold, out, hold) | What the water does |
 | --- | --- | --- | --- |
-| 1 | Slow down | Seven breaths growing from 5 s to 12 s, from an ordinary breath (1.6, 0.4, 2.0) with a 1.1 s pause after the exhale to 4, 2, 4 with a 2 s pause | Grey dawn, restless surface, short quick laps that lengthen |
+| 1 | Slow down | The first 11 seconds are quiet (the two shortest breaths of a seven-breath ramp are left blank), then five breaths growing from 7.4 s to 12 s, from 2.4, 0.9, 2.7 with a 1.7 s pause after the exhale to 4, 2, 4 with a 2 s pause | Grey dawn, calm surface at first, then restless short laps that lengthen |
 | 2 to 4 | Become one | 4, 2, 4, then a hold after the exhale that grows from 2 s to 3.7 s over fourteen breaths | First warm sun, even water, the same long wave each time, resting out at sea on the second hold |
 | 5 | Gain control | One breath easing in, then three of 4, 1, 6, 3.7 | Clear morning, a stronger break, a longer run up the sand and a long draw back |
 
 The last 1.6 seconds are a rest, so the session ends at exactly 5:00.
-Four quiet seconds come before the first breath and are not counted.
+Four more quiet seconds come before the clock starts and are not counted.
 
 Under the cue word, a large breath curve scrolls past a fixed dot: the dot rises as you breathe in, rests and glows through the hold, falls as you breathe out, and rests and glows again at the bottom through the hold after the exhale, with the next few breaths visible ahead.
 The small line below it is the whole session drawn as one trace, with a marker showing where you are.
