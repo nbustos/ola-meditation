@@ -188,6 +188,40 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
   .cols .mid { padding: 1.125rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .stages li { grid-template-columns: 1fr; }
 }
+
+/* Margin illustrations: line drawings in the side space beside the text, wide screens only */
+:root { --art-sea: #2d727d; --art-warm: #c98a2b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --art-sea: #7fb8d0; --art-warm: #e6c27a; } }
+:root[data-theme="dark"] { --art-sea: #7fb8d0; --art-warm: #e6c27a; }
+:root[data-scene="day"] { --art-sea: #2d727d; --art-warm: #c98a2b; }
+:root[data-scene="night"] { --art-sea: #7fb8d0; --art-warm: #e6c27a; }
+.art { display: none; }
+.art .l { fill: none; stroke: color-mix(in srgb, var(--ink) 42%, transparent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.art .f { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+.art .l.sea { stroke: color-mix(in srgb, var(--art-sea) 70%, transparent); }
+.art .f.sea { fill: color-mix(in srgb, var(--art-sea) 12%, transparent); }
+.art .l.warm { stroke: color-mix(in srgb, var(--art-warm) 85%, transparent); }
+.art .f.warm { fill: color-mix(in srgb, var(--art-warm) 22%, transparent); }
+.art .l.soft { opacity: .6; }
+@media (min-width: 64rem) {
+  .essay section[id] { position: relative; }
+  .art { display: block; position: absolute; top: .5rem; width: 9rem; height: auto; pointer-events: none; }
+  .art.r { left: calc(100% + 2.5rem); }
+  .art.l { right: calc(100% + 2.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art .rip { animation: ripple 7s ease-in-out infinite; }
+  .art .rip:nth-of-type(2) { animation-delay: .9s; }
+  .art .rip:nth-of-type(3) { animation-delay: 1.8s; }
+  .art .rip:nth-of-type(4) { animation-delay: 2.7s; }
+  .art .boat { transform-origin: 60px 104px; animation: bob 8s ease-in-out infinite; }
+  .art .drift { animation: drift 11s ease-in-out infinite; }
+  .art .drift.d2 { animation-delay: -4s; }
+  .art .drift.d3 { animation-delay: -8s; }
+}
+@keyframes ripple { 0%, 100% { opacity: .22; } 40% { opacity: 1; } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.4deg); } 50% { transform: translateY(2.5px) rotate(1.4deg); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -3px); } }
 </style>
 </head>
 <body>
@@ -214,12 +248,27 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
 <main class="essay gutter">
 
   <section class="col" id="steady">
+    <svg class="art r" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+      <path class="l" d="M6 128 C24 123 40 133 60 128 S98 123 114 128"/>
+      <ellipse class="f l" cx="14" cy="124" rx="7" ry="3.5"/><ellipse class="f l" cx="105" cy="125" rx="5" ry="2.8"/>
+      <ellipse class="f l" cx="60" cy="116" rx="40" ry="13"/>
+      <ellipse class="f l" cx="56" cy="94" rx="29" ry="11"/>
+      <ellipse class="f l" cx="61" cy="76" rx="21" ry="9"/>
+      <ellipse class="f l" cx="58" cy="62" rx="13" ry="6.5"/>
+      <ellipse class="f l" cx="60" cy="52" rx="6.5" ry="4.2"/>
+      <path class="l soft" d="M34 112q4-5 12-6M42 91q3-4 9-4M52 74q3-3 7-3"/></svg>
     <h2 data-t>Keeping steady</h2>
     <p data-t>Your body holds a handful of things inside narrow limits. Temperature, blood pressure, the acidity of the blood and the balance of oxygen and carbon dioxide all have to stay in range from one minute to the next. Staying in range is called homeostasis, and almost all of it happens without you. The autonomic nervous system speeds and slows the heart, widens and narrows blood vessels and moves food through the gut, and none of it asks for your attention.</p>
     <p data-t>Breathing belongs to this system too. A cluster of cells in the brainstem called the preBötzinger complex sets the rhythm of each breath, asleep or awake.<span class="ref"><a href="#src-1">1</a></span> Sensors in the neck and the brainstem read the carbon dioxide in your blood, and the acidity it brings, and feed that back to the rhythm. At rest, carbon dioxide tells you when to breathe far more than oxygen does.<span class="ref"><a href="#src-1">1</a></span> Each breath is a small correction to the chemistry of the blood. Breathe faster and carbon dioxide falls. Breathe slower and it rises.</p>
   </section>
 
   <section class="col" id="middle">
+    <svg class="art l" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+      <path class="f l" d="M60 120 L2.7 79.8 A14 14 0 0 1 18.2 63.9 A14 14 0 0 1 38 53.6 A14 14 0 0 1 60 50 A14 14 0 0 1 82 53.6 A14 14 0 0 1 101.8 63.9 A14 14 0 0 1 117.3 79.8 Z"/>
+      <path class="l" d="M60 120L2.7 79.8M60 120L18.2 63.9M60 120L38 53.6M60 120L60 50M60 120L82 53.6M60 120L101.8 63.9M60 120L117.3 79.8"/>
+      <path class="l soft" d="M50 110.2L6.9 68.4M53.5 107.6L25.8 54.4M57.8 106.2L48.2 46.9M62.2 106.2L71.8 46.9M66.5 107.6L94.2 54.4M70 110.2L113.1 68.4"/>
+      <path class="f l" d="M45 120L39 128H81L75 120Z"/>
+      <path class="l sea" d="M8 134q12-5 24 0t24 0t24 0t24 0t12 0"/></svg>
     <h2 data-t>The one in the middle</h2>
     <p data-t>Most of what the autonomic system runs is out of your reach. You cannot order your heart to slow down or your gut to hurry up. At the other end are the things you do on purpose, like reaching, speaking and walking, which start when you decide to.</p>
     <p data-t>Breathing sits between the two. It carries on by itself through sleep, and the muscles that do it are the only skeletal muscles that stay active in every state of sleep and waking.<span class="ref"><a href="#src-1">1</a></span> They are the same kind of muscle the motor cortex commands for any deliberate movement, and it commands them whenever you speak, sing, sigh on purpose or hold your breath.<span class="ref"><a href="#src-2">2</a></span> The automatic drive and the deliberate one reach the breathing muscles by separate routes that meet in the spinal cord.<span class="ref"><a href="#src-3">3</a></span> You can hold your breath for a while. You cannot hold it forever, because the chemistry keeps pushing back.</p>
@@ -246,10 +295,18 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
   </figure>
 
   <section class="col" id="feeling">
+    <svg class="art r" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+      <g class="drift"><path class="l " d="M20.4 62.8Q33.2 46.8 46 66Q58.8 46.8 71.6 62.8"/></g><g class="drift d2"><path class="l " d="M69.2 37.9Q77.6 27.4 86 40Q94.4 27.4 102.8 37.9"/></g><g class="drift d3"><path class="l " d="M10.5 32.6Q16.2 25.4 22 34Q27.8 25.4 33.5 32.6"/></g>
+      <path class="l soft" d="M91.2 82.9Q95.6 77.4 100 84Q104.4 77.4 108.8 82.9"/>
+      <path class="l sea soft" d="M10 118q12-5 24 0t24 0t24 0t24 0t12 0M20 128q12-4 24 0t24 0t24 0t16 0"/></svg>
     <p data-t>Feeling reaches the breath too. The central amygdala sends signals directly into the preBötzinger complex, which may be one way fear turns up as gasping, breath-holding or fast, shallow breathing.<span class="ref"><a href="#src-2">2</a></span> Three things meet in the breath: the chemistry of your body, your emotional state and your intent.</p>
   </section>
 
   <section class="col" id="handle">
+    <svg class="art l" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+      <path class="f l sea" d="M60 14C60 14 51 29 51 36a9 9 0 0 0 18 0C69 29 60 14 60 14Z"/>
+      <path class="l soft" d="M56 36a4 4 0 0 0 3 4"/>
+      <ellipse class="l sea rip" cx="60" cy="96" rx="13" ry="4.7"/><ellipse class="l sea rip" cx="60" cy="96" rx="27" ry="9.7"/><ellipse class="l sea rip" cx="60" cy="96" rx="42" ry="15.1"/><ellipse class="l sea rip" cx="60" cy="96" rx="57" ry="20.5"/></svg>
     <h2 data-t>Why the handle works</h2>
     <p data-t>Because you can set the rhythm of your breathing, you can reach into systems that you cannot reach directly. The clearest example is the heart.</p>
     <p data-t>Your heart does not keep a fixed rate. It speeds up a little as you breathe in and slows as you breathe out. This is called respiratory sinus arrhythmia, and it is normal. The vagus nerve, the main parasympathetic brake on the heart, acts on it mainly during the exhale.<span class="ref"><a href="#src-4">4</a></span> That is one reason practices that lengthen the exhale tend to feel settling. Researchers note that the swing can also grow with longer exhales for reasons that have nothing to do with the vagus nerve, so the full mechanism is still being worked out.<span class="ref"><a href="#src-4">4</a></span></p>
@@ -275,12 +332,29 @@ footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap:
   </section>
 
   <section class="col" id="steering">
+    <svg class="art r" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+      <g class="boat">
+        <path class="l" d="M60 96V20"/>
+        <path class="f l sea" d="M63 24C84 44 96 68 98 90H63Z"/>
+        <path class="f l" d="M57 34C46 52 36 70 30 90h27Z"/>
+        <path class="f l warm" d="M60 20l12 4-12 4"/>
+        <path class="f l" d="M24 96h72c-4 12-14 18-28 18H52c-14 0-24-6-28-18Z"/>
+        <path class="l soft" d="M34 103h52"/>
+      </g>
+      <path class="l sea" d="M6 122q12-6 24 0t24 0t24 0t24 0t14 0"/>
+      <path class="l sea soft" d="M18 132q12-5 24 0t24 0t24 0t20 0"/></svg>
     <h2 data-t>Steering for the task</h2>
     <p data-t>The useful part is that you choose the setting. In general, slow breathing with a long exhale leans toward calm and recovery, and quicker breathing leans toward alertness.<span class="ref"><a href="#src-4">4</a></span><span class="ref"><a href="#src-5">5</a></span> Neither is better. The skill is matching the breath to what comes next, whether that is settling before sleep, steadying yourself before a hard conversation or waking up before a long drive.</p>
     <p data-t>Because breathing is automatic, you never have to keep it up. When you stop steering, the brainstem takes the rhythm back.</p>
   </section>
 
   <section class="col" id="ola">
+    <svg class="art l" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+      <path class="f l warm" d="M34 98A26 26 0 0 1 86 98Z"/>
+      <path class="l warm" d="M91.9 86.4L102.3 82.6M86 76.1L91.4 71.6M77 68.6L82.5 59M65.9 64.5L67.1 57.6M54.1 64.5L52.2 53.7M43 68.6L39.5 62.5M34 76.1L25.5 69.1M28.1 86.4L21.5 84"/>
+      <path class="l" d="M8 98H112"/>
+      <path class="l sea" d="M44 106H76M50 113H70M55 120H65"/>
+      <path class="l sea soft" d="M24 106h8M88 106h8M34 114h6M80 114h6"/></svg>
     <h2 data-t>How Ola uses this</h2>
     <p data-t>Ola Meditation turns the breath into water. A wave reaches the shore as you breathe in, rests while you hold and draws back as you breathe out. The five minutes follow the same arc as the argument above.</p>
     <ol class="stages">
