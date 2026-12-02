@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t>Styles</title>
+<meta data-t-attr="content" name="description" content="Breathing techniques sorted by what they are for, from slowing the mind to waking the body, with what the research says about each.">
+<meta name="theme-color" content="#245c69">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8d6bd'/%3E%3Cpath d='M0 0h64v26c-9 7-17-5-32 2S9 21 0 30z' fill='%2333707b'/%3E%3Cpath d='M0 30c9-9 17 5 32-2s23 5 32-2' fill='none' stroke='%23fff8ec' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap">
+<script>
+/* Use the day or night beach chosen on the meditation page, before first paint. */
+try { var s = localStorage.getItem('ola-scene'); if (s === 'day' || s === 'night') document.documentElement.setAttribute('data-scene', s); } catch (e) {}
+</script>
+<style>
+/* Layout: the same shoreline band as On the Breath, then three groups of techniques
+   in order from slowing down to waking up. Each technique shows its breath as a curve
+   drawn on the same 20-second scale, so the pace of each style can be compared by eye. */
+:root {
+  --bg: #e3d6c2;
+  --ink: #153b43;
+  --ink-soft: rgba(21, 59, 67, .78);
+  --rule: rgba(21, 59, 67, .2);
+  --tint: rgba(21, 59, 67, .06);
+  --on-sea: #f6f3ea;
+  --sea-1: #245c69;
+  --sea-2: #2d727d;
+  --sea-3: #7fb8b2;
+  --foam: #fff8ec;
+  --c-slow: #1f6b7a;
+  --c-steady: #4a7f5e;
+  --c-wake: #a85f17;
+  --g-1: #245c69;
+  --g-2: #4f9a82;
+  --g-3: #e0a24a;
+  --btn-bg: #153b43;
+  --btn-fg: #f6f3ea;
+  --font: "Jost", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+    --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5;
+    --c-slow: #7cc1d1; --c-steady: #8cc8a4; --c-wake: #f0b45f; --g-1: #12384a; --g-2: #3c8a78; --g-3: #e8ad57;
+    --btn-bg: #e6ecf2; --btn-fg: #16202b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+  --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5;
+  --c-slow: #7cc1d1; --c-steady: #8cc8a4; --c-wake: #f0b45f; --g-1: #12384a; --g-2: #3c8a78; --g-3: #e8ad57;
+  --btn-bg: #e6ecf2; --btn-fg: #16202b;
+  color-scheme: dark;
+}
+/* The scene toggle wins over the system setting, both ways. */
+:root[data-scene="day"] {
+  --bg: #e3d6c2; --ink: #153b43; --ink-soft: rgba(21, 59, 67, .78); --rule: rgba(21, 59, 67, .2); --tint: rgba(21, 59, 67, .06);
+  --on-sea: #f6f3ea; --sea-1: #245c69; --sea-2: #2d727d; --sea-3: #7fb8b2; --foam: #fff8ec;
+  --c-slow: #1f6b7a; --c-steady: #4a7f5e; --c-wake: #a85f17; --g-1: #245c69; --g-2: #4f9a82; --g-3: #e0a24a;
+  --btn-bg: #153b43; --btn-fg: #f6f3ea;
+  color-scheme: light;
+}
+:root[data-scene="night"] {
+  --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+  --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5;
+  --c-slow: #7cc1d1; --c-steady: #8cc8a4; --c-wake: #f0b45f; --g-1: #12384a; --g-2: #3c8a78; --g-3: #e8ad57;
+  --btn-bg: #e6ecf2; --btn-fg: #16202b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 1.1875rem; line-height: 1.65; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---- the band at the top */
+.hero {
+  position: relative; color: var(--on-sea);
+  background: linear-gradient(180deg, var(--sea-1) 0%, var(--sea-2) 62%, var(--sea-3) 100%);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: 62rem; margin: 0 auto; padding-top: .625rem;
+}
+.brand { text-decoration: none; font-size: 1.375rem; font-weight: 400; letter-spacing: .01em; line-height: 1; padding: .75rem .25rem; }
+.brand span { font-size: .875rem; letter-spacing: .04em; opacity: .85; margin-left: .2em; }
+.top-end { display: flex; align-items: center; gap: .125rem; }
+.icon {
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: inherit; cursor: pointer;
+}
+.icon svg { width: 1.375rem; height: 1.375rem; display: block; }
+@media (hover: hover) { .icon:hover { background: color-mix(in srgb, var(--on-sea) 16%, transparent); } }
+.hero-in { max-width: 38rem; margin: 0 auto; padding-top: clamp(2.5rem, 9vh, 5rem); padding-bottom: clamp(5rem, 12vh, 7rem); }
+.hero-in h1 { margin: 0; font-weight: 200; letter-spacing: -.025em; line-height: .95; text-wrap: balance; font-size: clamp(3.5rem, 15vw, 6.75rem); }
+.stand { margin: 1.5rem 0 0; font-size: clamp(1.25rem, 3.6vw, 1.5rem); line-height: 1.45; font-weight: 300; max-width: 30ch; }
+.edge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 3.25rem; display: block; }
+.edge .land { fill: var(--bg); }
+.edge .foam { fill: none; stroke: var(--foam); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* ---- text */
+.essay { padding-top: 1.5rem; padding-bottom: 2rem; }
+.col { max-width: 38rem; margin: 0 auto; }
+.essay > section + section, .essay > figure + section { margin-top: 3.5rem; }
+h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 300; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+h3 { margin: 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; }
+p { margin: 0 0 1.125rem; }
+p:last-child { margin-bottom: 0; }
+.ref { font-size: .72em; line-height: 0; vertical-align: super; margin-left: .1em; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.ref a { padding: 0 .12em; }
+.ref a:hover { text-decoration: underline; }
+.lede { color: var(--ink-soft); }
+
+/* ---- the line from slowing down to waking up */
+.gauge { max-width: 52rem; margin: 2.25rem auto; }
+.gauge .bar { position: relative; height: 1.125rem; border-radius: 999px; background: linear-gradient(90deg, var(--g-1) 0%, var(--g-2) 50%, var(--g-3) 100%); }
+.gauge .bar i { position: absolute; top: 50%; width: 1.5rem; height: 1.5rem; margin: -.75rem 0 0 -.75rem; border-radius: 50%; background: var(--bg); border: 3px solid var(--ink); }
+.gauge .bar i:nth-child(1) { left: 12%; }
+.gauge .bar i:nth-child(2) { left: 50%; }
+.gauge .bar i:nth-child(3) { left: 88%; }
+.gnav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.gnav li { min-width: 0; }
+.gnav a { display: block; padding: .5rem 0; text-decoration: none; line-height: 1.3; }
+.gnav a:hover b { text-decoration: underline; text-underline-offset: .2em; }
+.gnav b { display: block; font-size: 1.1875rem; font-weight: 500; }
+.gnav span { display: block; margin-top: .125rem; font-size: .9375rem; color: var(--ink-soft); }
+.gnav li:nth-child(1) { text-align: left; }
+.gnav li:nth-child(2) { text-align: center; }
+.gnav li:nth-child(3) { text-align: right; }
+.gauge .ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-size: .9375rem; color: var(--ink-soft); letter-spacing: .02em; }
+
+/* ---- one technique */
+.group { scroll-margin-top: 1rem; }
+.group > .col > h2 { margin-bottom: .5rem; }
+.technique { max-width: 52rem; margin: 0 auto; padding: 2rem 0; border-top: 1px solid var(--rule); }
+.group > .col { margin-bottom: 1.5rem; }
+.head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.head h3 { font-size: clamp(1.5rem, 4.5vw, 1.875rem); font-weight: 400; letter-spacing: -.005em; line-height: 1.15; }
+.head .pace { font-size: 1rem; color: var(--ink-soft); letter-spacing: .02em; }
+.glyph { display: block; width: 100%; height: 4rem; margin: 1rem 0 .25rem; overflow: visible; }
+.glyph .base { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.glyph .area { stroke: none; opacity: .1; }
+.glyph .ln { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.glyph.slow .area { fill: var(--c-slow); } .glyph.slow .ln { stroke: var(--c-slow); }
+.glyph.steady .area { fill: var(--c-steady); } .glyph.steady .ln { stroke: var(--c-steady); }
+.glyph.wake .area { fill: var(--c-wake); } .glyph.wake .ln { stroke: var(--c-wake); }
+.scale { display: flex; justify-content: space-between; font-size: .875rem; color: var(--ink-soft); letter-spacing: .02em; margin-bottom: 1rem; }
+dl { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: 1rem 1.5rem; max-width: 44rem; }
+dt { font-size: .9375rem; font-weight: 500; letter-spacing: .02em; color: var(--ink-soft); padding-top: .2rem; }
+dd { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+dd p { font-size: inherit; }
+
+.go {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 1.5rem;
+  height: 3.25rem; padding: 0 2rem; border-radius: 999px; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); font-weight: 500; font-size: 1.0625rem; letter-spacing: .03em; line-height: 1;
+  transition: transform .15s ease;
+}
+.go:active { transform: scale(.97); }
+.go:focus-visible { outline-color: var(--ink); }
+.more { display: inline-block; margin: 1.5rem 0 0 1.5rem; padding: .75rem 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+
+.match { list-style: none; margin: 1.25rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.match li { display: grid; grid-template-columns: 12rem 1fr; gap: .25rem 1.5rem; padding: .875rem 0; border-bottom: 1px solid var(--rule); font-size: 1.0625rem; line-height: 1.5; }
+.match b { font-weight: 500; }
+
+.care { margin-top: 2.5rem; padding: 1.125rem 1.25rem; background: var(--tint); border-radius: 10px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+
+.sources { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.sources h2 { font-size: 1.375rem; font-weight: 400; margin-bottom: .75rem; }
+.sources ol { margin: 0; padding: 0 0 0 1.5rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+.sources li { padding: .3125rem 0 .3125rem .25rem; }
+.sources li:target { color: var(--ink); background: var(--tint); border-radius: 4px; }
+.sources a { overflow-wrap: anywhere; }
+
+footer { padding-top: 2rem; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem); }
+footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (max-width: 40rem) {
+  dl { grid-template-columns: 1fr; gap: .25rem; }
+  dd + dt { margin-top: .75rem; }
+  .match li { grid-template-columns: 1fr; }
+  .gnav { gap: .5rem; }
+  .gnav b { font-size: 1.0625rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top gutter">
+    <a data-t class="brand" href="index.html">Ola <span>meditation</span></a>
+    <div class="top-end"><span data-lang-slot></span>
+      <button class="icon" id="scene" type="button" aria-label="Switch to night">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneGlyph" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hero-in gutter">
+    <h1 data-t>Styles</h1>
+    <p data-t class="stand">Breathing exercises sorted by what they are for, from slowing the mind to waking the body.</p>
+  </div>
+  <svg class="edge" viewBox="0 0 720 52" preserveAspectRatio="none" aria-hidden="true">
+    <path class="land" d="M0 30 C90 8 170 8 250 28 S410 50 500 26 S640 6 720 24 L720 53 L0 53 Z"/>
+    <path class="foam" d="M0 30 C90 8 170 8 250 28 S410 50 500 26 S640 6 720 24"/>
+  </svg>
+</header>
+
+<main class="essay gutter">
+
+  <section class="col" id="read">
+    <h2 data-t>How to read this</h2>
+    <p data-t>Every technique here changes some mix of four things: how fast you breathe, how long the exhale is compared with the inhale, whether you pause, and how hard the breathing muscles work. Slow breathing with a long exhale leans toward calm.<span class="ref"><a href="#src-1">1</a></span> Fast, forceful breathing pushes the other way, and in one pilot study it roughly doubled blood adrenaline half an hour in.<span class="ref"><a href="#src-2">2</a></span> Pace and effort are the dial, and the styles below are settings on it.</p>
+    <p data-t>The evidence is uneven. A few of these have been compared head to head in small trials, and others rest mostly on teaching and tradition. Each entry says which. Ola Meditation belongs with the slow styles. Its middle three minutes are a slow, paused cousin of resonance breathing, and its last minute lengthens the exhale.</p>
+  </section>
+
+  <figure data-t-attr="aria-label" class="gauge" aria-label="Three groups of breathing styles, from slowing down to waking up">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <ul class="gnav">
+      <li><a href="#slow"><b data-t>Slow down</b><span data-t>4 styles</span></a></li>
+      <li><a href="#steady"><b data-t>Steady and focus</b><span data-t>2 styles</span></a></li>
+      <li><a href="#wake"><b data-t>Wake up</b><span data-t>2 styles</span></a></li>
+    </ul>
+    <div class="ends" aria-hidden="true"><span data-t>Slower, longer exhale</span><span data-t>Faster, more forceful</span></div>
+  </figure>
+
+  <section class="group" id="slow">
+    <div class="col">
+      <h2 data-t>Slow down</h2>
+      <p data-t class="lede">Slow breathing with a long exhale is the best studied way to settle the body. These styles slow the rate, lengthen the exhale, or both.</p>
+    </div>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Resonance breathing</h3><span data-t class="pace">About 6 breaths a minute</span></div>
+      <svg data-t-attr="aria-label" class="glyph slow" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.0 52.0 L4.0 51.8 L6.0 51.6 L8.0 51.3 L10.0 51.0 L12.0 50.5 L14.0 50.0 L16.0 49.4 L18.0 48.7 L20.0 48.0 L22.0 47.2 L24.0 46.3 L26.0 45.4 L28.0 44.4 L30.0 43.3 L32.0 42.3 L34.0 41.1 L36.0 39.9 L38.0 38.7 L40.0 37.5 L42.0 36.2 L44.0 34.9 L46.0 33.6 L48.0 32.3 L50.0 31.0 L52.0 29.7 L54.0 28.4 L56.0 27.1 L58.0 25.8 L60.0 24.5 L62.0 23.3 L64.0 22.1 L66.0 20.9 L68.0 19.7 L70.0 18.7 L72.0 17.6 L74.0 16.6 L76.0 15.7 L78.0 14.8 L80.0 14.0 L82.0 13.3 L84.0 12.6 L86.0 12.0 L88.0 11.5 L90.0 11.0 L92.0 10.7 L94.0 10.4 L96.0 10.2 L98.0 10.0 L100.0 10.0 L102.0 10.0 L104.0 10.2 L106.0 10.4 L108.0 10.7 L110.0 11.0 L112.0 11.5 L114.0 12.0 L116.0 12.6 L118.0 13.3 L120.0 14.0 L122.0 14.8 L124.0 15.7 L126.0 16.6 L128.0 17.6 L130.0 18.7 L132.0 19.7 L134.0 20.9 L136.0 22.1 L138.0 23.3 L140.0 24.5 L142.0 25.8 L144.0 27.1 L146.0 28.4 L148.0 29.7 L150.0 31.0 L152.0 32.3 L154.0 33.6 L156.0 34.9 L158.0 36.2 L160.0 37.5 L162.0 38.7 L164.0 39.9 L166.0 41.1 L168.0 42.3 L170.0 43.3 L172.0 44.4 L174.0 45.4 L176.0 46.3 L178.0 47.2 L180.0 48.0 L182.0 48.7 L184.0 49.4 L186.0 50.0 L188.0 50.5 L190.0 51.0 L192.0 51.3 L194.0 51.6 L196.0 51.8 L198.0 52.0 L200.0 52.0 L202.0 52.0 L204.0 51.8 L206.0 51.6 L208.0 51.3 L210.0 51.0 L212.0 50.5 L214.0 50.0 L216.0 49.4 L218.0 48.7 L220.0 48.0 L222.0 47.2 L224.0 46.3 L226.0 45.4 L228.0 44.4 L230.0 43.3 L232.0 42.3 L234.0 41.1 L236.0 39.9 L238.0 38.7 L240.0 37.5 L242.0 36.2 L244.0 34.9 L246.0 33.6 L248.0 32.3 L250.0 31.0 L252.0 29.7 L254.0 28.4 L256.0 27.1 L258.0 25.8 L260.0 24.5 L262.0 23.3 L264.0 22.1 L266.0 20.9 L268.0 19.7 L270.0 18.7 L272.0 17.6 L274.0 16.6 L276.0 15.7 L278.0 14.8 L280.0 14.0 L282.0 13.3 L284.0 12.6 L286.0 12.0 L288.0 11.5 L290.0 11.0 L292.0 10.7 L294.0 10.4 L296.0 10.2 L298.0 10.0 L300.0 10.0 L302.0 10.0 L304.0 10.2 L306.0 10.4 L308.0 10.7 L310.0 11.0 L312.0 11.5 L314.0 12.0 L316.0 12.6 L318.0 13.3 L320.0 14.0 L322.0 14.8 L324.0 15.7 L326.0 16.6 L328.0 17.6 L330.0 18.7 L332.0 19.7 L334.0 20.9 L336.0 22.1 L338.0 23.3 L340.0 24.5 L342.0 25.8 L344.0 27.1 L346.0 28.4 L348.0 29.7 L350.0 31.0 L352.0 32.3 L354.0 33.6 L356.0 34.9 L358.0 36.2 L360.0 37.5 L362.0 38.7 L364.0 39.9 L366.0 41.1 L368.0 42.3 L370.0 43.3 L372.0 44.4 L374.0 45.4 L376.0 46.3 L378.0 47.2 L380.0 48.0 L382.0 48.7 L384.0 49.4 L386.0 50.0 L388.0 50.5 L390.0 51.0 L392.0 51.3 L394.0 51.6 L396.0 51.8 L398.0 52.0 L400.0 52.0 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.0 52.0 L4.0 51.8 L6.0 51.6 L8.0 51.3 L10.0 51.0 L12.0 50.5 L14.0 50.0 L16.0 49.4 L18.0 48.7 L20.0 48.0 L22.0 47.2 L24.0 46.3 L26.0 45.4 L28.0 44.4 L30.0 43.3 L32.0 42.3 L34.0 41.1 L36.0 39.9 L38.0 38.7 L40.0 37.5 L42.0 36.2 L44.0 34.9 L46.0 33.6 L48.0 32.3 L50.0 31.0 L52.0 29.7 L54.0 28.4 L56.0 27.1 L58.0 25.8 L60.0 24.5 L62.0 23.3 L64.0 22.1 L66.0 20.9 L68.0 19.7 L70.0 18.7 L72.0 17.6 L74.0 16.6 L76.0 15.7 L78.0 14.8 L80.0 14.0 L82.0 13.3 L84.0 12.6 L86.0 12.0 L88.0 11.5 L90.0 11.0 L92.0 10.7 L94.0 10.4 L96.0 10.2 L98.0 10.0 L100.0 10.0 L102.0 10.0 L104.0 10.2 L106.0 10.4 L108.0 10.7 L110.0 11.0 L112.0 11.5 L114.0 12.0 L116.0 12.6 L118.0 13.3 L120.0 14.0 L122.0 14.8 L124.0 15.7 L126.0 16.6 L128.0 17.6 L130.0 18.7 L132.0 19.7 L134.0 20.9 L136.0 22.1 L138.0 23.3 L140.0 24.5 L142.0 25.8 L144.0 27.1 L146.0 28.4 L148.0 29.7 L150.0 31.0 L152.0 32.3 L154.0 33.6 L156.0 34.9 L158.0 36.2 L160.0 37.5 L162.0 38.7 L164.0 39.9 L166.0 41.1 L168.0 42.3 L170.0 43.3 L172.0 44.4 L174.0 45.4 L176.0 46.3 L178.0 47.2 L180.0 48.0 L182.0 48.7 L184.0 49.4 L186.0 50.0 L188.0 50.5 L190.0 51.0 L192.0 51.3 L194.0 51.6 L196.0 51.8 L198.0 52.0 L200.0 52.0 L202.0 52.0 L204.0 51.8 L206.0 51.6 L208.0 51.3 L210.0 51.0 L212.0 50.5 L214.0 50.0 L216.0 49.4 L218.0 48.7 L220.0 48.0 L222.0 47.2 L224.0 46.3 L226.0 45.4 L228.0 44.4 L230.0 43.3 L232.0 42.3 L234.0 41.1 L236.0 39.9 L238.0 38.7 L240.0 37.5 L242.0 36.2 L244.0 34.9 L246.0 33.6 L248.0 32.3 L250.0 31.0 L252.0 29.7 L254.0 28.4 L256.0 27.1 L258.0 25.8 L260.0 24.5 L262.0 23.3 L264.0 22.1 L266.0 20.9 L268.0 19.7 L270.0 18.7 L272.0 17.6 L274.0 16.6 L276.0 15.7 L278.0 14.8 L280.0 14.0 L282.0 13.3 L284.0 12.6 L286.0 12.0 L288.0 11.5 L290.0 11.0 L292.0 10.7 L294.0 10.4 L296.0 10.2 L298.0 10.0 L300.0 10.0 L302.0 10.0 L304.0 10.2 L306.0 10.4 L308.0 10.7 L310.0 11.0 L312.0 11.5 L314.0 12.0 L316.0 12.6 L318.0 13.3 L320.0 14.0 L322.0 14.8 L324.0 15.7 L326.0 16.6 L328.0 17.6 L330.0 18.7 L332.0 19.7 L334.0 20.9 L336.0 22.1 L338.0 23.3 L340.0 24.5 L342.0 25.8 L344.0 27.1 L346.0 28.4 L348.0 29.7 L350.0 31.0 L352.0 32.3 L354.0 33.6 L356.0 34.9 L358.0 36.2 L360.0 37.5 L362.0 38.7 L364.0 39.9 L366.0 41.1 L368.0 42.3 L370.0 43.3 L372.0 44.4 L374.0 45.4 L376.0 46.3 L378.0 47.2 L380.0 48.0 L382.0 48.7 L384.0 49.4 L386.0 50.0 L388.0 50.5 L390.0 51.0 L392.0 51.3 L394.0 51.6 L396.0 51.8 L398.0 52.0 L400.0 52.0"/></svg>
+      <div class="scale" aria-hidden="true"><span>0 s</span><span data-t>Every curve covers 20 seconds</span><span>20 s</span></div>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Breathe about six times a minute, for example 5 seconds in and 5 out, or 4 in and 6 out. Keep the breath smooth and even.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>The best studied of the group. Breathing near six a minute raises heart rate variability and the sensitivity of the blood pressure reflex.<span class="ref"><a href="#src-1">1</a></span><span class="ref"><a href="#src-4">4</a></span> In a 2025 comparison of 84 students, six breaths a minute raised heart rate variability more than box breathing or 4-7-8 breathing in a single session. It also led to mild over-breathing, and none of the conditions changed mood or blood pressure that day.<span class="ref"><a href="#src-5">5</a></span></dd>
+        <dt data-t>Care</dt>
+        <dd data-t>If you feel light-headed, make each breath a little smaller.</dd>
+      </dl>
+    </article>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Cyclic sighing</h3><span data-t class="pace">Two inhales, one long exhale</span></div>
+      <svg data-t-attr="aria-label" class="glyph slow" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 50.9 L10.0 50.3 L12.0 49.6 L14.0 48.8 L16.0 47.9 L18.0 46.8 L20.0 45.7 L22.0 44.5 L24.0 43.2 L26.0 41.8 L28.0 40.4 L30.0 38.9 L32.0 37.5 L34.0 36.0 L36.0 34.4 L38.0 32.9 L40.0 31.5 L42.0 30.0 L44.0 28.6 L46.0 27.2 L48.0 25.9 L50.0 24.7 L52.0 23.6 L54.0 22.5 L56.0 21.6 L58.0 20.8 L60.0 20.1 L62.0 19.5 L64.0 19.0 L66.0 18.7 L68.0 18.5 L70.0 18.4 L72.2 18.2 L74.4 17.7 L76.5 17.0 L78.7 15.9 L80.9 14.8 L83.1 13.6 L85.3 12.5 L87.5 11.4 L89.6 10.7 L91.8 10.2 L94.0 10.0 L96.0 10.0 L98.0 10.1 L100.0 10.1 L102.0 10.3 L104.0 10.4 L106.0 10.6 L108.0 10.8 L110.0 11.0 L112.0 11.3 L114.0 11.6 L116.0 11.9 L118.0 12.3 L120.0 12.7 L122.0 13.1 L124.0 13.5 L126.0 14.0 L128.0 14.5 L130.0 15.0 L132.0 15.6 L134.0 16.2 L136.0 16.7 L138.0 17.4 L140.0 18.0 L142.0 18.7 L144.0 19.3 L146.0 20.0 L148.0 20.7 L150.0 21.5 L152.0 22.2 L154.0 23.0 L156.0 23.7 L158.0 24.5 L160.0 25.3 L162.0 26.1 L164.0 26.9 L166.0 27.7 L168.0 28.5 L170.0 29.4 L172.0 30.2 L174.0 31.0 L176.0 31.8 L178.0 32.6 L180.0 33.5 L182.0 34.3 L184.0 35.1 L186.0 35.9 L188.0 36.7 L190.0 37.5 L192.0 38.3 L194.0 39.0 L196.0 39.8 L198.0 40.5 L200.0 41.3 L202.0 42.0 L204.0 42.7 L206.0 43.3 L208.0 44.0 L210.0 44.6 L212.0 45.3 L214.0 45.8 L216.0 46.4 L218.0 47.0 L220.0 47.5 L222.0 48.0 L224.0 48.5 L226.0 48.9 L228.0 49.3 L230.0 49.7 L232.0 50.1 L234.0 50.4 L236.0 50.7 L238.0 51.0 L240.0 51.2 L242.0 51.4 L244.0 51.6 L246.0 51.7 L248.0 51.9 L250.0 51.9 L252.0 52.0 L254.0 52.0 L256.0 51.9 L258.0 51.7 L260.0 51.4 L262.0 50.9 L264.0 50.3 L266.0 49.6 L268.0 48.8 L270.0 47.9 L272.0 46.8 L274.0 45.7 L276.0 44.5 L278.0 43.2 L280.0 41.8 L282.0 40.4 L284.0 38.9 L286.0 37.5 L288.0 36.0 L290.0 34.4 L292.0 32.9 L294.0 31.5 L296.0 30.0 L298.0 28.6 L300.0 27.2 L302.0 25.9 L304.0 24.7 L306.0 23.6 L308.0 22.5 L310.0 21.6 L312.0 20.8 L314.0 20.1 L316.0 19.5 L318.0 19.0 L320.0 18.7 L322.0 18.5 L324.0 18.4 L326.2 18.2 L328.4 17.7 L330.5 17.0 L332.7 15.9 L334.9 14.8 L337.1 13.6 L339.3 12.5 L341.5 11.4 L343.6 10.7 L345.8 10.2 L348.0 10.0 L350.0 10.0 L352.0 10.1 L354.0 10.1 L356.0 10.3 L358.0 10.4 L360.0 10.6 L362.0 10.8 L364.0 11.0 L366.0 11.3 L368.0 11.6 L370.0 11.9 L372.0 12.3 L374.0 12.7 L376.0 13.1 L378.0 13.5 L380.0 14.0 L382.0 14.5 L384.0 15.0 L386.0 15.6 L388.0 16.2 L390.0 16.7 L392.0 17.4 L394.0 18.0 L396.0 18.7 L398.0 19.3 L400.0 20.0 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 50.9 L10.0 50.3 L12.0 49.6 L14.0 48.8 L16.0 47.9 L18.0 46.8 L20.0 45.7 L22.0 44.5 L24.0 43.2 L26.0 41.8 L28.0 40.4 L30.0 38.9 L32.0 37.5 L34.0 36.0 L36.0 34.4 L38.0 32.9 L40.0 31.5 L42.0 30.0 L44.0 28.6 L46.0 27.2 L48.0 25.9 L50.0 24.7 L52.0 23.6 L54.0 22.5 L56.0 21.6 L58.0 20.8 L60.0 20.1 L62.0 19.5 L64.0 19.0 L66.0 18.7 L68.0 18.5 L70.0 18.4 L72.2 18.2 L74.4 17.7 L76.5 17.0 L78.7 15.9 L80.9 14.8 L83.1 13.6 L85.3 12.5 L87.5 11.4 L89.6 10.7 L91.8 10.2 L94.0 10.0 L96.0 10.0 L98.0 10.1 L100.0 10.1 L102.0 10.3 L104.0 10.4 L106.0 10.6 L108.0 10.8 L110.0 11.0 L112.0 11.3 L114.0 11.6 L116.0 11.9 L118.0 12.3 L120.0 12.7 L122.0 13.1 L124.0 13.5 L126.0 14.0 L128.0 14.5 L130.0 15.0 L132.0 15.6 L134.0 16.2 L136.0 16.7 L138.0 17.4 L140.0 18.0 L142.0 18.7 L144.0 19.3 L146.0 20.0 L148.0 20.7 L150.0 21.5 L152.0 22.2 L154.0 23.0 L156.0 23.7 L158.0 24.5 L160.0 25.3 L162.0 26.1 L164.0 26.9 L166.0 27.7 L168.0 28.5 L170.0 29.4 L172.0 30.2 L174.0 31.0 L176.0 31.8 L178.0 32.6 L180.0 33.5 L182.0 34.3 L184.0 35.1 L186.0 35.9 L188.0 36.7 L190.0 37.5 L192.0 38.3 L194.0 39.0 L196.0 39.8 L198.0 40.5 L200.0 41.3 L202.0 42.0 L204.0 42.7 L206.0 43.3 L208.0 44.0 L210.0 44.6 L212.0 45.3 L214.0 45.8 L216.0 46.4 L218.0 47.0 L220.0 47.5 L222.0 48.0 L224.0 48.5 L226.0 48.9 L228.0 49.3 L230.0 49.7 L232.0 50.1 L234.0 50.4 L236.0 50.7 L238.0 51.0 L240.0 51.2 L242.0 51.4 L244.0 51.6 L246.0 51.7 L248.0 51.9 L250.0 51.9 L252.0 52.0 L254.0 52.0 L256.0 51.9 L258.0 51.7 L260.0 51.4 L262.0 50.9 L264.0 50.3 L266.0 49.6 L268.0 48.8 L270.0 47.9 L272.0 46.8 L274.0 45.7 L276.0 44.5 L278.0 43.2 L280.0 41.8 L282.0 40.4 L284.0 38.9 L286.0 37.5 L288.0 36.0 L290.0 34.4 L292.0 32.9 L294.0 31.5 L296.0 30.0 L298.0 28.6 L300.0 27.2 L302.0 25.9 L304.0 24.7 L306.0 23.6 L308.0 22.5 L310.0 21.6 L312.0 20.8 L314.0 20.1 L316.0 19.5 L318.0 19.0 L320.0 18.7 L322.0 18.5 L324.0 18.4 L326.2 18.2 L328.4 17.7 L330.5 17.0 L332.7 15.9 L334.9 14.8 L337.1 13.6 L339.3 12.5 L341.5 11.4 L343.6 10.7 L345.8 10.2 L348.0 10.0 L350.0 10.0 L352.0 10.1 L354.0 10.1 L356.0 10.3 L358.0 10.4 L360.0 10.6 L362.0 10.8 L364.0 11.0 L366.0 11.3 L368.0 11.6 L370.0 11.9 L372.0 12.3 L374.0 12.7 L376.0 13.1 L378.0 13.5 L380.0 14.0 L382.0 14.5 L384.0 15.0 L386.0 15.6 L388.0 16.2 L390.0 16.7 L392.0 17.4 L394.0 18.0 L396.0 18.7 L398.0 19.3 L400.0 20.0"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Breathe in through the nose until the lungs are mostly full, take a second short sip of air on top, then let out one slow, full exhale. The counts are not fixed, and the curve shows one example. Repeat for about five minutes.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>In a 2023 trial of 108 adults, five minutes a day for a month improved mood in every group. Of the three breathing styles tested, only cyclic sighing beat mindfulness meditation significantly on both mood and breathing rate.<span class="ref"><a href="#src-6">6</a></span> The trial was a first look, and the groups were small.</dd>
+      </dl>
+    </article>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Belly breathing</h3><span data-t class="pace">Slow, low, your own pace</span></div>
+      <svg data-t-attr="aria-label" class="glyph slow" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.0 L84.0 10.1 L86.0 10.3 L88.0 10.5 L90.0 10.7 L92.0 11.0 L94.0 11.4 L96.0 11.8 L98.0 12.3 L100.0 12.8 L102.0 13.4 L104.0 14.0 L106.0 14.7 L108.0 15.4 L110.0 16.2 L112.0 16.9 L114.0 17.8 L116.0 18.7 L118.0 19.6 L120.0 20.5 L122.0 21.5 L124.0 22.5 L126.0 23.5 L128.0 24.5 L130.0 25.6 L132.0 26.6 L134.0 27.7 L136.0 28.8 L138.0 29.9 L140.0 31.0 L142.0 32.1 L144.0 33.2 L146.0 34.3 L148.0 35.4 L150.0 36.4 L152.0 37.5 L154.0 38.5 L156.0 39.5 L158.0 40.5 L160.0 41.5 L162.0 42.4 L164.0 43.3 L166.0 44.2 L168.0 45.1 L170.0 45.8 L172.0 46.6 L174.0 47.3 L176.0 48.0 L178.0 48.6 L180.0 49.2 L182.0 49.7 L184.0 50.2 L186.0 50.6 L188.0 51.0 L190.0 51.3 L192.0 51.5 L194.0 51.7 L196.0 51.9 L198.0 52.0 L200.0 52.0 L202.0 51.9 L204.0 51.7 L206.0 51.4 L208.0 51.0 L210.0 50.4 L212.0 49.7 L214.0 48.9 L216.0 48.0 L218.0 47.0 L220.0 45.8 L222.0 44.6 L224.0 43.3 L226.0 42.0 L228.0 40.5 L230.0 39.0 L232.0 37.5 L234.0 35.9 L236.0 34.3 L238.0 32.6 L240.0 31.0 L242.0 29.4 L244.0 27.7 L246.0 26.1 L248.0 24.5 L250.0 23.0 L252.0 21.5 L254.0 20.0 L256.0 18.7 L258.0 17.4 L260.0 16.2 L262.0 15.0 L264.0 14.0 L266.0 13.1 L268.0 12.3 L270.0 11.6 L272.0 11.0 L274.0 10.6 L276.0 10.3 L278.0 10.1 L280.0 10.0 L282.0 10.0 L284.0 10.1 L286.0 10.3 L288.0 10.5 L290.0 10.7 L292.0 11.0 L294.0 11.4 L296.0 11.8 L298.0 12.3 L300.0 12.8 L302.0 13.4 L304.0 14.0 L306.0 14.7 L308.0 15.4 L310.0 16.2 L312.0 16.9 L314.0 17.8 L316.0 18.7 L318.0 19.6 L320.0 20.5 L322.0 21.5 L324.0 22.5 L326.0 23.5 L328.0 24.5 L330.0 25.6 L332.0 26.6 L334.0 27.7 L336.0 28.8 L338.0 29.9 L340.0 31.0 L342.0 32.1 L344.0 33.2 L346.0 34.3 L348.0 35.4 L350.0 36.4 L352.0 37.5 L354.0 38.5 L356.0 39.5 L358.0 40.5 L360.0 41.5 L362.0 42.4 L364.0 43.3 L366.0 44.2 L368.0 45.1 L370.0 45.8 L372.0 46.6 L374.0 47.3 L376.0 48.0 L378.0 48.6 L380.0 49.2 L382.0 49.7 L384.0 50.2 L386.0 50.6 L388.0 51.0 L390.0 51.3 L392.0 51.5 L394.0 51.7 L396.0 51.9 L398.0 52.0 L400.0 52.0 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.0 L84.0 10.1 L86.0 10.3 L88.0 10.5 L90.0 10.7 L92.0 11.0 L94.0 11.4 L96.0 11.8 L98.0 12.3 L100.0 12.8 L102.0 13.4 L104.0 14.0 L106.0 14.7 L108.0 15.4 L110.0 16.2 L112.0 16.9 L114.0 17.8 L116.0 18.7 L118.0 19.6 L120.0 20.5 L122.0 21.5 L124.0 22.5 L126.0 23.5 L128.0 24.5 L130.0 25.6 L132.0 26.6 L134.0 27.7 L136.0 28.8 L138.0 29.9 L140.0 31.0 L142.0 32.1 L144.0 33.2 L146.0 34.3 L148.0 35.4 L150.0 36.4 L152.0 37.5 L154.0 38.5 L156.0 39.5 L158.0 40.5 L160.0 41.5 L162.0 42.4 L164.0 43.3 L166.0 44.2 L168.0 45.1 L170.0 45.8 L172.0 46.6 L174.0 47.3 L176.0 48.0 L178.0 48.6 L180.0 49.2 L182.0 49.7 L184.0 50.2 L186.0 50.6 L188.0 51.0 L190.0 51.3 L192.0 51.5 L194.0 51.7 L196.0 51.9 L198.0 52.0 L200.0 52.0 L202.0 51.9 L204.0 51.7 L206.0 51.4 L208.0 51.0 L210.0 50.4 L212.0 49.7 L214.0 48.9 L216.0 48.0 L218.0 47.0 L220.0 45.8 L222.0 44.6 L224.0 43.3 L226.0 42.0 L228.0 40.5 L230.0 39.0 L232.0 37.5 L234.0 35.9 L236.0 34.3 L238.0 32.6 L240.0 31.0 L242.0 29.4 L244.0 27.7 L246.0 26.1 L248.0 24.5 L250.0 23.0 L252.0 21.5 L254.0 20.0 L256.0 18.7 L258.0 17.4 L260.0 16.2 L262.0 15.0 L264.0 14.0 L266.0 13.1 L268.0 12.3 L270.0 11.6 L272.0 11.0 L274.0 10.6 L276.0 10.3 L278.0 10.1 L280.0 10.0 L282.0 10.0 L284.0 10.1 L286.0 10.3 L288.0 10.5 L290.0 10.7 L292.0 11.0 L294.0 11.4 L296.0 11.8 L298.0 12.3 L300.0 12.8 L302.0 13.4 L304.0 14.0 L306.0 14.7 L308.0 15.4 L310.0 16.2 L312.0 16.9 L314.0 17.8 L316.0 18.7 L318.0 19.6 L320.0 20.5 L322.0 21.5 L324.0 22.5 L326.0 23.5 L328.0 24.5 L330.0 25.6 L332.0 26.6 L334.0 27.7 L336.0 28.8 L338.0 29.9 L340.0 31.0 L342.0 32.1 L344.0 33.2 L346.0 34.3 L348.0 35.4 L350.0 36.4 L352.0 37.5 L354.0 38.5 L356.0 39.5 L358.0 40.5 L360.0 41.5 L362.0 42.4 L364.0 43.3 L366.0 44.2 L368.0 45.1 L370.0 45.8 L372.0 46.6 L374.0 47.3 L376.0 48.0 L378.0 48.6 L380.0 49.2 L382.0 49.7 L384.0 50.2 L386.0 50.6 L388.0 51.0 L390.0 51.3 L392.0 51.5 L394.0 51.7 L396.0 51.9 L398.0 52.0 L400.0 52.0"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Breathe slowly and low, so the belly rises on the inhale and settles on the exhale while the chest stays fairly still. The curve shows 4 seconds in and 6 out as an example.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>In a small 2017 trial of 40 healthy adults, 20 sessions over eight weeks lowered salivary cortisol in the trained group, and their breathing slowed from about 10 to about 3.5 breaths a minute.<span class="ref"><a href="#src-7">7</a></span> It was a pilot with no active comparison, and attention improved in both groups.</dd>
+      </dl>
+    </article>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>4-7-8 breathing</h3><span data-t class="pace">4 in, 7 held, 8 out</span></div>
+      <svg data-t-attr="aria-label" class="glyph slow" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.0 L84.0 10.0 L86.0 10.0 L88.0 10.0 L90.0 10.0 L92.0 10.0 L94.0 10.0 L96.0 10.0 L98.0 10.0 L100.0 10.0 L102.0 10.0 L104.0 10.0 L106.0 10.0 L108.0 10.0 L110.0 10.0 L112.0 10.0 L114.0 10.0 L116.0 10.0 L118.0 10.0 L120.0 10.0 L122.0 10.0 L124.0 10.0 L126.0 10.0 L128.0 10.0 L130.0 10.0 L132.0 10.0 L134.0 10.0 L136.0 10.0 L138.0 10.0 L140.0 10.0 L142.0 10.0 L144.0 10.0 L146.0 10.0 L148.0 10.0 L150.0 10.0 L152.0 10.0 L154.0 10.0 L156.0 10.0 L158.0 10.0 L160.0 10.0 L162.0 10.0 L164.0 10.0 L166.0 10.0 L168.0 10.0 L170.0 10.0 L172.0 10.0 L174.0 10.0 L176.0 10.0 L178.0 10.0 L180.0 10.0 L182.0 10.0 L184.0 10.0 L186.0 10.0 L188.0 10.0 L190.0 10.0 L192.0 10.0 L194.0 10.0 L196.0 10.0 L198.0 10.0 L200.0 10.0 L202.0 10.0 L204.0 10.0 L206.0 10.0 L208.0 10.0 L210.0 10.0 L212.0 10.0 L214.0 10.0 L216.0 10.0 L218.0 10.0 L220.0 10.0 L222.0 10.0 L224.0 10.1 L226.0 10.1 L228.0 10.3 L230.0 10.4 L232.0 10.6 L234.0 10.8 L236.0 11.0 L238.0 11.3 L240.0 11.6 L242.0 11.9 L244.0 12.3 L246.0 12.7 L248.0 13.1 L250.0 13.5 L252.0 14.0 L254.0 14.5 L256.0 15.0 L258.0 15.6 L260.0 16.2 L262.0 16.7 L264.0 17.4 L266.0 18.0 L268.0 18.7 L270.0 19.3 L272.0 20.0 L274.0 20.7 L276.0 21.5 L278.0 22.2 L280.0 23.0 L282.0 23.7 L284.0 24.5 L286.0 25.3 L288.0 26.1 L290.0 26.9 L292.0 27.7 L294.0 28.5 L296.0 29.4 L298.0 30.2 L300.0 31.0 L302.0 31.8 L304.0 32.6 L306.0 33.5 L308.0 34.3 L310.0 35.1 L312.0 35.9 L314.0 36.7 L316.0 37.5 L318.0 38.3 L320.0 39.0 L322.0 39.8 L324.0 40.5 L326.0 41.3 L328.0 42.0 L330.0 42.7 L332.0 43.3 L334.0 44.0 L336.0 44.6 L338.0 45.3 L340.0 45.8 L342.0 46.4 L344.0 47.0 L346.0 47.5 L348.0 48.0 L350.0 48.5 L352.0 48.9 L354.0 49.3 L356.0 49.7 L358.0 50.1 L360.0 50.4 L362.0 50.7 L364.0 51.0 L366.0 51.2 L368.0 51.4 L370.0 51.6 L372.0 51.7 L374.0 51.9 L376.0 51.9 L378.0 52.0 L380.0 52.0 L382.0 52.0 L384.0 52.0 L386.0 52.0 L388.0 52.0 L390.0 52.0 L392.0 52.0 L394.0 52.0 L396.0 52.0 L398.0 52.0 L400.0 52.0 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.0 L84.0 10.0 L86.0 10.0 L88.0 10.0 L90.0 10.0 L92.0 10.0 L94.0 10.0 L96.0 10.0 L98.0 10.0 L100.0 10.0 L102.0 10.0 L104.0 10.0 L106.0 10.0 L108.0 10.0 L110.0 10.0 L112.0 10.0 L114.0 10.0 L116.0 10.0 L118.0 10.0 L120.0 10.0 L122.0 10.0 L124.0 10.0 L126.0 10.0 L128.0 10.0 L130.0 10.0 L132.0 10.0 L134.0 10.0 L136.0 10.0 L138.0 10.0 L140.0 10.0 L142.0 10.0 L144.0 10.0 L146.0 10.0 L148.0 10.0 L150.0 10.0 L152.0 10.0 L154.0 10.0 L156.0 10.0 L158.0 10.0 L160.0 10.0 L162.0 10.0 L164.0 10.0 L166.0 10.0 L168.0 10.0 L170.0 10.0 L172.0 10.0 L174.0 10.0 L176.0 10.0 L178.0 10.0 L180.0 10.0 L182.0 10.0 L184.0 10.0 L186.0 10.0 L188.0 10.0 L190.0 10.0 L192.0 10.0 L194.0 10.0 L196.0 10.0 L198.0 10.0 L200.0 10.0 L202.0 10.0 L204.0 10.0 L206.0 10.0 L208.0 10.0 L210.0 10.0 L212.0 10.0 L214.0 10.0 L216.0 10.0 L218.0 10.0 L220.0 10.0 L222.0 10.0 L224.0 10.1 L226.0 10.1 L228.0 10.3 L230.0 10.4 L232.0 10.6 L234.0 10.8 L236.0 11.0 L238.0 11.3 L240.0 11.6 L242.0 11.9 L244.0 12.3 L246.0 12.7 L248.0 13.1 L250.0 13.5 L252.0 14.0 L254.0 14.5 L256.0 15.0 L258.0 15.6 L260.0 16.2 L262.0 16.7 L264.0 17.4 L266.0 18.0 L268.0 18.7 L270.0 19.3 L272.0 20.0 L274.0 20.7 L276.0 21.5 L278.0 22.2 L280.0 23.0 L282.0 23.7 L284.0 24.5 L286.0 25.3 L288.0 26.1 L290.0 26.9 L292.0 27.7 L294.0 28.5 L296.0 29.4 L298.0 30.2 L300.0 31.0 L302.0 31.8 L304.0 32.6 L306.0 33.5 L308.0 34.3 L310.0 35.1 L312.0 35.9 L314.0 36.7 L316.0 37.5 L318.0 38.3 L320.0 39.0 L322.0 39.8 L324.0 40.5 L326.0 41.3 L328.0 42.0 L330.0 42.7 L332.0 43.3 L334.0 44.0 L336.0 44.6 L338.0 45.3 L340.0 45.8 L342.0 46.4 L344.0 47.0 L346.0 47.5 L348.0 48.0 L350.0 48.5 L352.0 48.9 L354.0 49.3 L356.0 49.7 L358.0 50.1 L360.0 50.4 L362.0 50.7 L364.0 51.0 L366.0 51.2 L368.0 51.4 L370.0 51.6 L372.0 51.7 L374.0 51.9 L376.0 51.9 L378.0 52.0 L380.0 52.0 L382.0 52.0 L384.0 52.0 L386.0 52.0 L388.0 52.0 L390.0 52.0 L392.0 52.0 L394.0 52.0 L396.0 52.0 L398.0 52.0 L400.0 52.0"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Breathe in for 4 seconds, hold for 7, breathe out for 8, and repeat for a few rounds.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>Popular, with little direct research behind it. In the 2025 comparison, six breaths a minute raised heart rate variability more than 4-7-8 did, and a single session of 4-7-8 did not change mood or blood pressure.<span class="ref"><a href="#src-5">5</a></span></dd>
+        <dt data-t>Care</dt>
+        <dd data-t>The 7-second hold is long for a beginner. Shorten all three counts in the same proportion if it feels strained.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="group" id="steady">
+    <div class="col">
+      <h2 data-t>Steady and focus</h2>
+      <p data-t class="lede">These styles keep the rhythm even and give attention something to count. How calming or alerting they feel depends on the pace you choose.</p>
+    </div>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Box breathing</h3><span data-t class="pace">4 in, 4 held, 4 out, 4 held</span></div>
+      <svg data-t-attr="aria-label" class="glyph steady" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.0 L84.0 10.0 L86.0 10.0 L88.0 10.0 L90.0 10.0 L92.0 10.0 L94.0 10.0 L96.0 10.0 L98.0 10.0 L100.0 10.0 L102.0 10.0 L104.0 10.0 L106.0 10.0 L108.0 10.0 L110.0 10.0 L112.0 10.0 L114.0 10.0 L116.0 10.0 L118.0 10.0 L120.0 10.0 L122.0 10.0 L124.0 10.0 L126.0 10.0 L128.0 10.0 L130.0 10.0 L132.0 10.0 L134.0 10.0 L136.0 10.0 L138.0 10.0 L140.0 10.0 L142.0 10.0 L144.0 10.0 L146.0 10.0 L148.0 10.0 L150.0 10.0 L152.0 10.0 L154.0 10.0 L156.0 10.0 L158.0 10.0 L160.0 10.0 L162.0 10.1 L164.0 10.3 L166.0 10.6 L168.0 11.0 L170.0 11.6 L172.0 12.3 L174.0 13.1 L176.0 14.0 L178.0 15.0 L180.0 16.2 L182.0 17.4 L184.0 18.7 L186.0 20.0 L188.0 21.5 L190.0 23.0 L192.0 24.5 L194.0 26.1 L196.0 27.7 L198.0 29.4 L200.0 31.0 L202.0 32.6 L204.0 34.3 L206.0 35.9 L208.0 37.5 L210.0 39.0 L212.0 40.5 L214.0 42.0 L216.0 43.3 L218.0 44.6 L220.0 45.8 L222.0 47.0 L224.0 48.0 L226.0 48.9 L228.0 49.7 L230.0 50.4 L232.0 51.0 L234.0 51.4 L236.0 51.7 L238.0 51.9 L240.0 52.0 L242.0 52.0 L244.0 52.0 L246.0 52.0 L248.0 52.0 L250.0 52.0 L252.0 52.0 L254.0 52.0 L256.0 52.0 L258.0 52.0 L260.0 52.0 L262.0 52.0 L264.0 52.0 L266.0 52.0 L268.0 52.0 L270.0 52.0 L272.0 52.0 L274.0 52.0 L276.0 52.0 L278.0 52.0 L280.0 52.0 L282.0 52.0 L284.0 52.0 L286.0 52.0 L288.0 52.0 L290.0 52.0 L292.0 52.0 L294.0 52.0 L296.0 52.0 L298.0 52.0 L300.0 52.0 L302.0 52.0 L304.0 52.0 L306.0 52.0 L308.0 52.0 L310.0 52.0 L312.0 52.0 L314.0 52.0 L316.0 52.0 L318.0 52.0 L320.0 52.0 L322.0 51.9 L324.0 51.7 L326.0 51.4 L328.0 51.0 L330.0 50.4 L332.0 49.7 L334.0 48.9 L336.0 48.0 L338.0 47.0 L340.0 45.8 L342.0 44.6 L344.0 43.3 L346.0 42.0 L348.0 40.5 L350.0 39.0 L352.0 37.5 L354.0 35.9 L356.0 34.3 L358.0 32.6 L360.0 31.0 L362.0 29.4 L364.0 27.7 L366.0 26.1 L368.0 24.5 L370.0 23.0 L372.0 21.5 L374.0 20.0 L376.0 18.7 L378.0 17.4 L380.0 16.2 L382.0 15.0 L384.0 14.0 L386.0 13.1 L388.0 12.3 L390.0 11.6 L392.0 11.0 L394.0 10.6 L396.0 10.3 L398.0 10.1 L400.0 10.0 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.0 L84.0 10.0 L86.0 10.0 L88.0 10.0 L90.0 10.0 L92.0 10.0 L94.0 10.0 L96.0 10.0 L98.0 10.0 L100.0 10.0 L102.0 10.0 L104.0 10.0 L106.0 10.0 L108.0 10.0 L110.0 10.0 L112.0 10.0 L114.0 10.0 L116.0 10.0 L118.0 10.0 L120.0 10.0 L122.0 10.0 L124.0 10.0 L126.0 10.0 L128.0 10.0 L130.0 10.0 L132.0 10.0 L134.0 10.0 L136.0 10.0 L138.0 10.0 L140.0 10.0 L142.0 10.0 L144.0 10.0 L146.0 10.0 L148.0 10.0 L150.0 10.0 L152.0 10.0 L154.0 10.0 L156.0 10.0 L158.0 10.0 L160.0 10.0 L162.0 10.1 L164.0 10.3 L166.0 10.6 L168.0 11.0 L170.0 11.6 L172.0 12.3 L174.0 13.1 L176.0 14.0 L178.0 15.0 L180.0 16.2 L182.0 17.4 L184.0 18.7 L186.0 20.0 L188.0 21.5 L190.0 23.0 L192.0 24.5 L194.0 26.1 L196.0 27.7 L198.0 29.4 L200.0 31.0 L202.0 32.6 L204.0 34.3 L206.0 35.9 L208.0 37.5 L210.0 39.0 L212.0 40.5 L214.0 42.0 L216.0 43.3 L218.0 44.6 L220.0 45.8 L222.0 47.0 L224.0 48.0 L226.0 48.9 L228.0 49.7 L230.0 50.4 L232.0 51.0 L234.0 51.4 L236.0 51.7 L238.0 51.9 L240.0 52.0 L242.0 52.0 L244.0 52.0 L246.0 52.0 L248.0 52.0 L250.0 52.0 L252.0 52.0 L254.0 52.0 L256.0 52.0 L258.0 52.0 L260.0 52.0 L262.0 52.0 L264.0 52.0 L266.0 52.0 L268.0 52.0 L270.0 52.0 L272.0 52.0 L274.0 52.0 L276.0 52.0 L278.0 52.0 L280.0 52.0 L282.0 52.0 L284.0 52.0 L286.0 52.0 L288.0 52.0 L290.0 52.0 L292.0 52.0 L294.0 52.0 L296.0 52.0 L298.0 52.0 L300.0 52.0 L302.0 52.0 L304.0 52.0 L306.0 52.0 L308.0 52.0 L310.0 52.0 L312.0 52.0 L314.0 52.0 L316.0 52.0 L318.0 52.0 L320.0 52.0 L322.0 51.9 L324.0 51.7 L326.0 51.4 L328.0 51.0 L330.0 50.4 L332.0 49.7 L334.0 48.9 L336.0 48.0 L338.0 47.0 L340.0 45.8 L342.0 44.6 L344.0 43.3 L346.0 42.0 L348.0 40.5 L350.0 39.0 L352.0 37.5 L354.0 35.9 L356.0 34.3 L358.0 32.6 L360.0 31.0 L362.0 29.4 L364.0 27.7 L366.0 26.1 L368.0 24.5 L370.0 23.0 L372.0 21.5 L374.0 20.0 L376.0 18.7 L378.0 17.4 L380.0 16.2 L382.0 15.0 L384.0 14.0 L386.0 13.1 L388.0 12.3 L390.0 11.6 L392.0 11.0 L394.0 10.6 L396.0 10.3 L398.0 10.1 L400.0 10.0"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Use equal counts for the inhale, the hold, the exhale and a second hold, most often four seconds each. Shorten the counts if you have to strain.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>In the 2023 trial, state anxiety fell by about the same amount with box breathing as with cyclic sighing, and by about half as much with the hyperventilation style further down this page. The study was too small to say whether those gaps are real.<span class="ref"><a href="#src-6">6</a></span> In the 2025 comparison, one session raised heart rate variability less than six breaths a minute did.<span class="ref"><a href="#src-5">5</a></span></dd>
+      </dl>
+    </article>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Alternate nostril breathing</h3><span data-t class="pace">Slow and even, side to side</span></div>
+      <svg data-t-attr="aria-label" class="glyph steady" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.1 L84.0 10.3 L86.0 10.6 L88.0 11.0 L90.0 11.6 L92.0 12.3 L94.0 13.1 L96.0 14.0 L98.0 15.0 L100.0 16.2 L102.0 17.4 L104.0 18.7 L106.0 20.0 L108.0 21.5 L110.0 23.0 L112.0 24.5 L114.0 26.1 L116.0 27.7 L118.0 29.4 L120.0 31.0 L122.0 32.6 L124.0 34.3 L126.0 35.9 L128.0 37.5 L130.0 39.0 L132.0 40.5 L134.0 42.0 L136.0 43.3 L138.0 44.6 L140.0 45.8 L142.0 47.0 L144.0 48.0 L146.0 48.9 L148.0 49.7 L150.0 50.4 L152.0 51.0 L154.0 51.4 L156.0 51.7 L158.0 51.9 L160.0 52.0 L162.0 51.9 L164.0 51.7 L166.0 51.4 L168.0 51.0 L170.0 50.4 L172.0 49.7 L174.0 48.9 L176.0 48.0 L178.0 47.0 L180.0 45.8 L182.0 44.6 L184.0 43.3 L186.0 42.0 L188.0 40.5 L190.0 39.0 L192.0 37.5 L194.0 35.9 L196.0 34.3 L198.0 32.6 L200.0 31.0 L202.0 29.4 L204.0 27.7 L206.0 26.1 L208.0 24.5 L210.0 23.0 L212.0 21.5 L214.0 20.0 L216.0 18.7 L218.0 17.4 L220.0 16.2 L222.0 15.0 L224.0 14.0 L226.0 13.1 L228.0 12.3 L230.0 11.6 L232.0 11.0 L234.0 10.6 L236.0 10.3 L238.0 10.1 L240.0 10.0 L242.0 10.1 L244.0 10.3 L246.0 10.6 L248.0 11.0 L250.0 11.6 L252.0 12.3 L254.0 13.1 L256.0 14.0 L258.0 15.0 L260.0 16.2 L262.0 17.4 L264.0 18.7 L266.0 20.0 L268.0 21.5 L270.0 23.0 L272.0 24.5 L274.0 26.1 L276.0 27.7 L278.0 29.4 L280.0 31.0 L282.0 32.6 L284.0 34.3 L286.0 35.9 L288.0 37.5 L290.0 39.0 L292.0 40.5 L294.0 42.0 L296.0 43.3 L298.0 44.6 L300.0 45.8 L302.0 47.0 L304.0 48.0 L306.0 48.9 L308.0 49.7 L310.0 50.4 L312.0 51.0 L314.0 51.4 L316.0 51.7 L318.0 51.9 L320.0 52.0 L322.0 51.9 L324.0 51.7 L326.0 51.4 L328.0 51.0 L330.0 50.4 L332.0 49.7 L334.0 48.9 L336.0 48.0 L338.0 47.0 L340.0 45.8 L342.0 44.6 L344.0 43.3 L346.0 42.0 L348.0 40.5 L350.0 39.0 L352.0 37.5 L354.0 35.9 L356.0 34.3 L358.0 32.6 L360.0 31.0 L362.0 29.4 L364.0 27.7 L366.0 26.1 L368.0 24.5 L370.0 23.0 L372.0 21.5 L374.0 20.0 L376.0 18.7 L378.0 17.4 L380.0 16.2 L382.0 15.0 L384.0 14.0 L386.0 13.1 L388.0 12.3 L390.0 11.6 L392.0 11.0 L394.0 10.6 L396.0 10.3 L398.0 10.1 L400.0 10.0 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.0 51.9 L4.0 51.7 L6.0 51.4 L8.0 51.0 L10.0 50.4 L12.0 49.7 L14.0 48.9 L16.0 48.0 L18.0 47.0 L20.0 45.8 L22.0 44.6 L24.0 43.3 L26.0 42.0 L28.0 40.5 L30.0 39.0 L32.0 37.5 L34.0 35.9 L36.0 34.3 L38.0 32.6 L40.0 31.0 L42.0 29.4 L44.0 27.7 L46.0 26.1 L48.0 24.5 L50.0 23.0 L52.0 21.5 L54.0 20.0 L56.0 18.7 L58.0 17.4 L60.0 16.2 L62.0 15.0 L64.0 14.0 L66.0 13.1 L68.0 12.3 L70.0 11.6 L72.0 11.0 L74.0 10.6 L76.0 10.3 L78.0 10.1 L80.0 10.0 L82.0 10.1 L84.0 10.3 L86.0 10.6 L88.0 11.0 L90.0 11.6 L92.0 12.3 L94.0 13.1 L96.0 14.0 L98.0 15.0 L100.0 16.2 L102.0 17.4 L104.0 18.7 L106.0 20.0 L108.0 21.5 L110.0 23.0 L112.0 24.5 L114.0 26.1 L116.0 27.7 L118.0 29.4 L120.0 31.0 L122.0 32.6 L124.0 34.3 L126.0 35.9 L128.0 37.5 L130.0 39.0 L132.0 40.5 L134.0 42.0 L136.0 43.3 L138.0 44.6 L140.0 45.8 L142.0 47.0 L144.0 48.0 L146.0 48.9 L148.0 49.7 L150.0 50.4 L152.0 51.0 L154.0 51.4 L156.0 51.7 L158.0 51.9 L160.0 52.0 L162.0 51.9 L164.0 51.7 L166.0 51.4 L168.0 51.0 L170.0 50.4 L172.0 49.7 L174.0 48.9 L176.0 48.0 L178.0 47.0 L180.0 45.8 L182.0 44.6 L184.0 43.3 L186.0 42.0 L188.0 40.5 L190.0 39.0 L192.0 37.5 L194.0 35.9 L196.0 34.3 L198.0 32.6 L200.0 31.0 L202.0 29.4 L204.0 27.7 L206.0 26.1 L208.0 24.5 L210.0 23.0 L212.0 21.5 L214.0 20.0 L216.0 18.7 L218.0 17.4 L220.0 16.2 L222.0 15.0 L224.0 14.0 L226.0 13.1 L228.0 12.3 L230.0 11.6 L232.0 11.0 L234.0 10.6 L236.0 10.3 L238.0 10.1 L240.0 10.0 L242.0 10.1 L244.0 10.3 L246.0 10.6 L248.0 11.0 L250.0 11.6 L252.0 12.3 L254.0 13.1 L256.0 14.0 L258.0 15.0 L260.0 16.2 L262.0 17.4 L264.0 18.7 L266.0 20.0 L268.0 21.5 L270.0 23.0 L272.0 24.5 L274.0 26.1 L276.0 27.7 L278.0 29.4 L280.0 31.0 L282.0 32.6 L284.0 34.3 L286.0 35.9 L288.0 37.5 L290.0 39.0 L292.0 40.5 L294.0 42.0 L296.0 43.3 L298.0 44.6 L300.0 45.8 L302.0 47.0 L304.0 48.0 L306.0 48.9 L308.0 49.7 L310.0 50.4 L312.0 51.0 L314.0 51.4 L316.0 51.7 L318.0 51.9 L320.0 52.0 L322.0 51.9 L324.0 51.7 L326.0 51.4 L328.0 51.0 L330.0 50.4 L332.0 49.7 L334.0 48.9 L336.0 48.0 L338.0 47.0 L340.0 45.8 L342.0 44.6 L344.0 43.3 L346.0 42.0 L348.0 40.5 L350.0 39.0 L352.0 37.5 L354.0 35.9 L356.0 34.3 L358.0 32.6 L360.0 31.0 L362.0 29.4 L364.0 27.7 L366.0 26.1 L368.0 24.5 L370.0 23.0 L372.0 21.5 L374.0 20.0 L376.0 18.7 L378.0 17.4 L380.0 16.2 L382.0 15.0 L384.0 14.0 L386.0 13.1 L388.0 12.3 L390.0 11.6 L392.0 11.0 L394.0 10.6 L396.0 10.3 L398.0 10.1 L400.0 10.0"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Close one nostril with a finger, breathe in through the other, switch, and breathe out through the first. Breathe in through that same side, switch again and breathe out through the other. The curve shows 4 seconds in and 4 out as an example.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>The reviews disagree. A 2017 systematic review of 44 randomized trials, mostly in healthy people, reported benefits on several physical and mental measures. Ten of those trials had a high risk of bias, and the technique is done in many ways.<span class="ref"><a href="#src-8">8</a></span> A 2016 narrative review found the results for nostril techniques inconsistent.<span class="ref"><a href="#src-3">3</a></span></dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="group" id="wake">
+    <div class="col">
+      <h2 data-t>Wake up</h2>
+      <p data-t class="lede">Fast, forceful or deep rapid breathing raises arousal. People use these styles to feel awake and energised. They carry real cautions, so read the care notes before trying them.</p>
+    </div>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Fire breath</h3><span data-t class="pace">Kapalabhati, quick forceful exhales</span></div>
+      <svg data-t-attr="aria-label" class="glyph wake" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L0.0 52.0 L0.0 52.0 L2.0 44.6 L4.0 37.3 L6.4 36.3 L8.8 33.7 L11.2 30.4 L13.6 27.8 L16.0 26.8 L18.0 32.0 L20.0 37.3 L22.4 36.3 L24.8 33.7 L27.2 30.4 L29.6 27.8 L32.0 26.8 L34.0 32.0 L36.0 37.3 L38.4 36.3 L40.8 33.7 L43.2 30.4 L45.6 27.8 L48.0 26.8 L50.0 32.0 L52.0 37.3 L54.4 36.3 L56.8 33.7 L59.2 30.4 L61.6 27.8 L64.0 26.8 L66.0 32.0 L68.0 37.3 L70.4 36.3 L72.8 33.7 L75.2 30.4 L77.6 27.8 L80.0 26.8 L82.0 32.0 L84.0 37.3 L86.4 36.3 L88.8 33.7 L91.2 30.4 L93.6 27.8 L96.0 26.8 L98.0 32.0 L100.0 37.3 L102.4 36.3 L104.8 33.7 L107.2 30.4 L109.6 27.8 L112.0 26.8 L114.0 32.0 L116.0 37.3 L118.4 36.3 L120.8 33.7 L123.2 30.4 L125.6 27.8 L128.0 26.8 L130.0 32.0 L132.0 37.3 L134.4 36.3 L136.8 33.7 L139.2 30.4 L141.6 27.8 L144.0 26.8 L146.0 32.0 L148.0 37.3 L150.4 36.3 L152.8 33.7 L155.2 30.4 L157.6 27.8 L160.0 26.8 L162.0 32.0 L164.0 37.3 L166.4 36.3 L168.8 33.7 L171.2 30.4 L173.6 27.8 L176.0 26.8 L178.0 32.0 L180.0 37.3 L182.4 36.3 L184.8 33.7 L187.2 30.4 L189.6 27.8 L192.0 26.8 L194.0 32.0 L196.0 37.3 L198.4 36.3 L200.8 33.7 L203.2 30.4 L205.6 27.8 L208.0 26.8 L210.0 32.0 L212.0 37.3 L214.4 36.3 L216.8 33.7 L219.2 30.4 L221.6 27.8 L224.0 26.8 L226.0 32.0 L228.0 37.3 L230.4 36.3 L232.8 33.7 L235.2 30.4 L237.6 27.8 L240.0 26.8 L242.0 32.0 L244.0 37.3 L246.4 36.3 L248.8 33.7 L251.2 30.4 L253.6 27.8 L256.0 26.8 L258.0 32.0 L260.0 37.3 L262.4 36.3 L264.8 33.7 L267.2 30.4 L269.6 27.8 L272.0 26.8 L274.0 32.0 L276.0 37.3 L278.4 36.3 L280.8 33.7 L283.2 30.4 L285.6 27.8 L288.0 26.8 L290.0 32.0 L292.0 37.3 L294.4 36.3 L296.8 33.7 L299.2 30.4 L301.6 27.8 L304.0 26.8 L306.0 32.0 L308.0 37.3 L310.4 36.3 L312.8 33.7 L315.2 30.4 L317.6 27.8 L320.0 26.8 L322.0 32.0 L324.0 37.3 L326.4 36.3 L328.8 33.7 L331.2 30.4 L333.6 27.8 L336.0 26.8 L338.0 32.0 L340.0 37.3 L342.4 36.3 L344.8 33.7 L347.2 30.4 L349.6 27.8 L352.0 26.8 L354.0 32.0 L356.0 37.3 L358.4 36.3 L360.8 33.7 L363.2 30.4 L365.6 27.8 L368.0 26.8 L370.0 32.0 L372.0 37.3 L374.4 36.3 L376.8 33.7 L379.2 30.4 L381.6 27.8 L384.0 26.8 L386.0 32.0 L388.0 37.3 L390.4 36.3 L392.8 33.7 L395.2 30.4 L397.6 27.8 L400.0 26.8 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L0.0 52.0 L0.0 52.0 L2.0 44.6 L4.0 37.3 L6.4 36.3 L8.8 33.7 L11.2 30.4 L13.6 27.8 L16.0 26.8 L18.0 32.0 L20.0 37.3 L22.4 36.3 L24.8 33.7 L27.2 30.4 L29.6 27.8 L32.0 26.8 L34.0 32.0 L36.0 37.3 L38.4 36.3 L40.8 33.7 L43.2 30.4 L45.6 27.8 L48.0 26.8 L50.0 32.0 L52.0 37.3 L54.4 36.3 L56.8 33.7 L59.2 30.4 L61.6 27.8 L64.0 26.8 L66.0 32.0 L68.0 37.3 L70.4 36.3 L72.8 33.7 L75.2 30.4 L77.6 27.8 L80.0 26.8 L82.0 32.0 L84.0 37.3 L86.4 36.3 L88.8 33.7 L91.2 30.4 L93.6 27.8 L96.0 26.8 L98.0 32.0 L100.0 37.3 L102.4 36.3 L104.8 33.7 L107.2 30.4 L109.6 27.8 L112.0 26.8 L114.0 32.0 L116.0 37.3 L118.4 36.3 L120.8 33.7 L123.2 30.4 L125.6 27.8 L128.0 26.8 L130.0 32.0 L132.0 37.3 L134.4 36.3 L136.8 33.7 L139.2 30.4 L141.6 27.8 L144.0 26.8 L146.0 32.0 L148.0 37.3 L150.4 36.3 L152.8 33.7 L155.2 30.4 L157.6 27.8 L160.0 26.8 L162.0 32.0 L164.0 37.3 L166.4 36.3 L168.8 33.7 L171.2 30.4 L173.6 27.8 L176.0 26.8 L178.0 32.0 L180.0 37.3 L182.4 36.3 L184.8 33.7 L187.2 30.4 L189.6 27.8 L192.0 26.8 L194.0 32.0 L196.0 37.3 L198.4 36.3 L200.8 33.7 L203.2 30.4 L205.6 27.8 L208.0 26.8 L210.0 32.0 L212.0 37.3 L214.4 36.3 L216.8 33.7 L219.2 30.4 L221.6 27.8 L224.0 26.8 L226.0 32.0 L228.0 37.3 L230.4 36.3 L232.8 33.7 L235.2 30.4 L237.6 27.8 L240.0 26.8 L242.0 32.0 L244.0 37.3 L246.4 36.3 L248.8 33.7 L251.2 30.4 L253.6 27.8 L256.0 26.8 L258.0 32.0 L260.0 37.3 L262.4 36.3 L264.8 33.7 L267.2 30.4 L269.6 27.8 L272.0 26.8 L274.0 32.0 L276.0 37.3 L278.4 36.3 L280.8 33.7 L283.2 30.4 L285.6 27.8 L288.0 26.8 L290.0 32.0 L292.0 37.3 L294.4 36.3 L296.8 33.7 L299.2 30.4 L301.6 27.8 L304.0 26.8 L306.0 32.0 L308.0 37.3 L310.4 36.3 L312.8 33.7 L315.2 30.4 L317.6 27.8 L320.0 26.8 L322.0 32.0 L324.0 37.3 L326.4 36.3 L328.8 33.7 L331.2 30.4 L333.6 27.8 L336.0 26.8 L338.0 32.0 L340.0 37.3 L342.4 36.3 L344.8 33.7 L347.2 30.4 L349.6 27.8 L352.0 26.8 L354.0 32.0 L356.0 37.3 L358.4 36.3 L360.8 33.7 L363.2 30.4 L365.6 27.8 L368.0 26.8 L370.0 32.0 L372.0 37.3 L374.4 36.3 L376.8 33.7 L379.2 30.4 L381.6 27.8 L384.0 26.8 L386.0 32.0 L388.0 37.3 L390.4 36.3 L392.8 33.7 L395.2 30.4 L397.6 27.8 L400.0 26.8"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Sit tall. Breathe out sharply through the nose by tightening the belly, and let each inhale happen on its own. A round is 20 to 30 quick exhales, followed by a deep breath in, a slow breath out and a rest.<span class="ref"><a href="#src-9">9</a></span> The curve is a schematic of the rhythm, not a measured pace.</dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>Teaching sources credit it with more energy and mental clarity.<span class="ref"><a href="#src-9">9</a></span> A 2016 review found that fast yogic techniques did not show the calming cardiovascular and autonomic effects that slow ones did, which fits using it as an energiser and not as a calmer.<span class="ref"><a href="#src-3">3</a></span></dd>
+        <dt data-t>Care</dt>
+        <dd data-t>Not recommended with high blood pressure, heart problems, hernias or pregnancy. Stop if you feel dizzy or light-headed.<span class="ref"><a href="#src-9">9</a></span></dd>
+      </dl>
+    </article>
+
+    <article class="technique">
+      <div class="head"><h3 data-t>Hyperventilation and hold</h3><span data-t class="pace">Deep quick breaths, then a hold</span></div>
+      <svg data-t-attr="aria-label" class="glyph wake" viewBox="0 0 400 64" preserveAspectRatio="none" role="img" aria-label="Breath curve over 20 seconds"><line class="base" x1="0" y1="52" x2="400" y2="52"/><path class="area" d="M0.0 52.0 L2.2 51.1 L4.4 48.7 L6.5 44.8 L8.7 39.7 L10.9 34.0 L13.1 28.0 L15.3 22.3 L17.5 17.2 L19.6 13.3 L21.8 10.9 L24.0 10.0 L26.2 10.9 L28.4 13.3 L30.5 17.2 L32.7 22.3 L34.9 28.0 L37.1 34.0 L39.3 39.7 L41.5 44.8 L43.6 48.7 L45.8 51.1 L48.0 52.0 L50.2 51.1 L52.4 48.7 L54.5 44.8 L56.7 39.7 L58.9 34.0 L61.1 28.0 L63.3 22.3 L65.5 17.2 L67.6 13.3 L69.8 10.9 L72.0 10.0 L74.2 10.9 L76.4 13.3 L78.5 17.2 L80.7 22.3 L82.9 28.0 L85.1 34.0 L87.3 39.7 L89.5 44.8 L91.6 48.7 L93.8 51.1 L96.0 52.0 L98.2 51.1 L100.4 48.7 L102.5 44.8 L104.7 39.7 L106.9 34.0 L109.1 28.0 L111.3 22.3 L113.5 17.2 L115.6 13.3 L117.8 10.9 L120.0 10.0 L122.2 10.9 L124.4 13.3 L126.5 17.2 L128.7 22.3 L130.9 28.0 L133.1 34.0 L135.3 39.7 L137.5 44.8 L139.6 48.7 L141.8 51.1 L144.0 52.0 L146.2 51.1 L148.4 48.7 L150.5 44.8 L152.7 39.7 L154.9 34.0 L157.1 28.0 L159.3 22.3 L161.5 17.2 L163.6 13.3 L165.8 10.9 L168.0 10.0 L170.2 10.9 L172.4 13.3 L174.5 17.2 L176.7 22.3 L178.9 28.0 L181.1 34.0 L183.3 39.7 L185.5 44.8 L187.6 48.7 L189.8 51.1 L192.0 52.0 L194.2 51.1 L196.4 48.7 L198.5 44.8 L200.7 39.7 L202.9 34.0 L205.1 28.0 L207.3 22.3 L209.5 17.2 L211.6 13.3 L213.8 10.9 L216.0 10.0 L218.2 10.9 L220.4 13.3 L222.5 17.2 L224.7 22.3 L226.9 28.0 L229.1 34.0 L231.3 39.7 L233.5 44.8 L235.6 48.7 L237.8 51.1 L240.0 52.0 L242.2 51.1 L244.4 48.7 L246.5 44.8 L248.7 39.7 L250.9 34.0 L253.1 28.0 L255.3 22.3 L257.5 17.2 L259.6 13.3 L261.8 10.9 L264.0 10.0 L266.2 10.9 L268.4 13.3 L270.5 17.2 L272.7 22.3 L274.9 28.0 L277.1 34.0 L279.3 39.7 L281.5 44.8 L283.6 48.7 L285.8 51.1 L288.0 52.0 L290.0 52.1 L292.0 52.4 L294.0 52.9 L296.0 53.5 L298.0 54.3 L300.0 55.2 L302.0 56.2 L304.0 57.2 L306.0 58.3 L308.0 59.3 L310.0 60.2 L312.0 61.0 L314.0 61.6 L316.0 62.1 L318.0 62.4 L320.0 62.5 L322.0 62.5 L324.0 62.5 L326.0 62.5 L328.0 62.5 L330.0 62.5 L332.0 62.5 L334.0 62.5 L336.0 62.5 L338.0 62.5 L340.0 62.5 L342.0 62.5 L344.0 62.5 L346.0 62.5 L348.0 62.5 L350.0 62.5 L352.0 62.5 L354.0 62.5 L356.0 62.5 L358.0 62.5 L360.0 62.5 L362.0 62.5 L364.0 62.5 L366.0 62.5 L368.0 62.5 L370.0 62.5 L372.0 62.5 L374.0 62.5 L376.0 62.5 L378.0 62.5 L380.0 62.5 L382.0 62.5 L384.0 62.5 L386.0 62.5 L388.0 62.5 L390.0 62.5 L392.0 62.5 L394.0 62.5 L396.0 62.5 L398.0 62.5 L400.0 62.5 L400.0 64 L0.0 64 Z"/><path class="ln" d="M0.0 52.0 L2.2 51.1 L4.4 48.7 L6.5 44.8 L8.7 39.7 L10.9 34.0 L13.1 28.0 L15.3 22.3 L17.5 17.2 L19.6 13.3 L21.8 10.9 L24.0 10.0 L26.2 10.9 L28.4 13.3 L30.5 17.2 L32.7 22.3 L34.9 28.0 L37.1 34.0 L39.3 39.7 L41.5 44.8 L43.6 48.7 L45.8 51.1 L48.0 52.0 L50.2 51.1 L52.4 48.7 L54.5 44.8 L56.7 39.7 L58.9 34.0 L61.1 28.0 L63.3 22.3 L65.5 17.2 L67.6 13.3 L69.8 10.9 L72.0 10.0 L74.2 10.9 L76.4 13.3 L78.5 17.2 L80.7 22.3 L82.9 28.0 L85.1 34.0 L87.3 39.7 L89.5 44.8 L91.6 48.7 L93.8 51.1 L96.0 52.0 L98.2 51.1 L100.4 48.7 L102.5 44.8 L104.7 39.7 L106.9 34.0 L109.1 28.0 L111.3 22.3 L113.5 17.2 L115.6 13.3 L117.8 10.9 L120.0 10.0 L122.2 10.9 L124.4 13.3 L126.5 17.2 L128.7 22.3 L130.9 28.0 L133.1 34.0 L135.3 39.7 L137.5 44.8 L139.6 48.7 L141.8 51.1 L144.0 52.0 L146.2 51.1 L148.4 48.7 L150.5 44.8 L152.7 39.7 L154.9 34.0 L157.1 28.0 L159.3 22.3 L161.5 17.2 L163.6 13.3 L165.8 10.9 L168.0 10.0 L170.2 10.9 L172.4 13.3 L174.5 17.2 L176.7 22.3 L178.9 28.0 L181.1 34.0 L183.3 39.7 L185.5 44.8 L187.6 48.7 L189.8 51.1 L192.0 52.0 L194.2 51.1 L196.4 48.7 L198.5 44.8 L200.7 39.7 L202.9 34.0 L205.1 28.0 L207.3 22.3 L209.5 17.2 L211.6 13.3 L213.8 10.9 L216.0 10.0 L218.2 10.9 L220.4 13.3 L222.5 17.2 L224.7 22.3 L226.9 28.0 L229.1 34.0 L231.3 39.7 L233.5 44.8 L235.6 48.7 L237.8 51.1 L240.0 52.0 L242.2 51.1 L244.4 48.7 L246.5 44.8 L248.7 39.7 L250.9 34.0 L253.1 28.0 L255.3 22.3 L257.5 17.2 L259.6 13.3 L261.8 10.9 L264.0 10.0 L266.2 10.9 L268.4 13.3 L270.5 17.2 L272.7 22.3 L274.9 28.0 L277.1 34.0 L279.3 39.7 L281.5 44.8 L283.6 48.7 L285.8 51.1 L288.0 52.0 L290.0 52.1 L292.0 52.4 L294.0 52.9 L296.0 53.5 L298.0 54.3 L300.0 55.2 L302.0 56.2 L304.0 57.2 L306.0 58.3 L308.0 59.3 L310.0 60.2 L312.0 61.0 L314.0 61.6 L316.0 62.1 L318.0 62.4 L320.0 62.5 L322.0 62.5 L324.0 62.5 L326.0 62.5 L328.0 62.5 L330.0 62.5 L332.0 62.5 L334.0 62.5 L336.0 62.5 L338.0 62.5 L340.0 62.5 L342.0 62.5 L344.0 62.5 L346.0 62.5 L348.0 62.5 L350.0 62.5 L352.0 62.5 L354.0 62.5 L356.0 62.5 L358.0 62.5 L360.0 62.5 L362.0 62.5 L364.0 62.5 L366.0 62.5 L368.0 62.5 L370.0 62.5 L372.0 62.5 L374.0 62.5 L376.0 62.5 L378.0 62.5 L380.0 62.5 L382.0 62.5 L384.0 62.5 L386.0 62.5 L388.0 62.5 L390.0 62.5 L392.0 62.5 L394.0 62.5 L396.0 62.5 L398.0 62.5 L400.0 62.5"/></svg>
+      <dl>
+        <dt data-t>How it goes</dt>
+        <dd data-t>Take about 30 deep, quick breaths, breathe out fully and hold with the lungs empty. The 2023 trial used three rounds with a 15-second hold, and other studies use much longer holds. The method is sometimes taught as part of the Wim Hof Method. The curve shows the start of one round.<span class="ref"><a href="#src-6">6</a></span><span class="ref"><a href="#src-2">2</a></span></dd>
+        <dt data-t>What the research says</dt>
+        <dd data-t>This is the most activating style here. In a 2022 pilot of healthy volunteers, the version with a long hold drove blood oxygen saturation down to about 67% and roughly doubled adrenaline half an hour in.<span class="ref"><a href="#src-2">2</a></span> In the 2023 trial it gave the smallest drop in anxiety of the three breathing styles, the highest drop-out, and numerically the largest rise in positive mood, though that rise did not differ significantly from mindfulness.<span class="ref"><a href="#src-6">6</a></span></dd>
+        <dt data-t>Care</dt>
+        <dd>
+          <p data-t>Never do it before or during time in water. Overbreathing before a breath-hold can cause a blackout with no warning urge to breathe, at any depth.<span class="ref"><a href="#src-10">10</a></span> Practise somewhere safe, sitting or lying down.</p>
+          <p data-t>The 2022 authors warn that the drop in oxygen may be risky for people with cardiovascular conditions, and people reported flu-like symptoms during the exercise.<span class="ref"><a href="#src-2">2</a></span> The 2023 trial excluded people with heart disease, glaucoma, seizures, pregnancy, psychosis, suicidality, bipolar disorder or substance use disorders.<span class="ref"><a href="#src-6">6</a></span></p>
+        </dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="col" id="choose">
+    <h2 data-t>Matching style to task</h2>
+    <p data-t>Start from what comes next, as <a href="on-the-breath.html">On the Breath</a> suggests. These are reasonable starting points, not prescriptions.</p>
+    <ul class="match">
+      <li><b data-t>Winding down</b><span data-t>Resonance breathing or belly breathing</span></li>
+      <li><b data-t>Easing anxiety in five minutes</b><span data-t>Cyclic sighing or box breathing</span></li>
+      <li><b data-t>Holding attention steady</b><span data-t>Box breathing or alternate nostril breathing</span></li>
+      <li><b data-t>Waking up</b><span data-t>Fire breath, in short rounds</span></li>
+    </ul>
+    <p data-t style="margin-top:1.25rem">Begin with the slow styles. The two at the far end carry the most cautions, and a slow style is a safer way to learn how your own breath responds.</p>
+    <a data-t class="go" href="index.html">Go to the beach</a><a data-t class="more" href="on-the-breath.html">On the breath</a>
+    <p data-t class="care">This page describes techniques and is not medical advice. Stop any exercise that makes you dizzy, numb or panicky and return to normal breathing. If you are pregnant or have a heart, lung, seizure or mental health condition, ask your clinician before trying the fast styles or any breath hold.</p>
+  </section>
+
+  <section class="col sources" id="sources">
+    <h2 data-t>Sources</h2>
+    <ol>
+      <li id="src-1">Lehrer PM, Gevirtz R. Heart rate variability biofeedback: how and why does it work? <em>Frontiers in Psychology</em> 5, 756 (2014). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929">pmc.ncbi.nlm.nih.gov/articles/PMC4104929</a></li>
+      <li id="src-2">Zwaag J, Naaktgeboren R, van Herwaarden AE, Pickkers P, Kox M. The effects of cold exposure training and a breathing exercise on the inflammatory response in humans: a pilot study. <em>Psychosomatic Medicine</em> 84, 457 to 467 (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9071023">pmc.ncbi.nlm.nih.gov/articles/PMC9071023</a></li>
+      <li id="src-3">Effects of various prāṇāyāma on cardiovascular and autonomic variables. <em>Ancient Science of Life</em> 36, 72 to 77 (2016). <a href="https://pubmed.ncbi.nlm.nih.gov/28446827/">pubmed.ncbi.nlm.nih.gov/28446827</a></li>
+      <li id="src-4">Sevoz-Couche C, Laborde S. Heart rate variability and slow-paced breathing: when coherence meets resonance. <em>Neuroscience and Biobehavioral Reviews</em> (2022). <a href="https://www.pubmed.gov/35167847/">pubmed.gov/35167847</a></li>
+      <li id="src-5">Marchant J, Khazan I, Cressman M, Steffen P. Comparing the effects of square, 4-7-8, and 6 breaths-per-minute breathing conditions on heart rate variability, CO2 levels, and mood. <em>Applied Psychophysiology and Biofeedback</em> 50, 261 to 276 (2025). <a href="https://pubmed.ncbi.nlm.nih.gov/39864026/">pubmed.ncbi.nlm.nih.gov/39864026</a></li>
+      <li id="src-6">Balban MY, et al. Brief structured respiration practices enhance mood and reduce physiological arousal. <em>Cell Reports Medicine</em> 4, 100895 (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">pmc.ncbi.nlm.nih.gov/articles/PMC9873947</a></li>
+      <li id="src-7">Ma X, et al. The effect of diaphragmatic breathing on attention, negative affect and stress in healthy adults. <em>Frontiers in Psychology</em> 8, 874 (2017). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5455070">pmc.ncbi.nlm.nih.gov/articles/PMC5455070</a></li>
+      <li id="src-8">Ghiya S. Alternate nostril breathing: a systematic review of clinical trials. <em>International Journal of Research in Medical Sciences</em> 5, 3273 to 3286 (2017). <a href="https://www.msjonline.org/index.php/ijrms/article/view/3581">msjonline.org/index.php/ijrms/article/view/3581</a></li>
+      <li id="src-9">Dana-Farber Zakim Center for Integrative Therapies. Fire breath (3 mins). <a href="https://myzakim.dana-farber.org/videos/fire-breath-3-mins">myzakim.dana-farber.org/videos/fire-breath-3-mins</a></li>
+      <li id="src-10">Royal Life Saving Society Australia. Hypoxic blackout. <a href="https://www.royallifesaving.com.au/stay-safe-active/risk-factors/hypoxic-blackout">royallifesaving.com.au/stay-safe-active/risk-factors/hypoxic-blackout</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="gutter"><div class="col"><a data-t href="index.html">Back to the beach</a><a data-t href="on-the-breath.html">On the Breath</a></div></footer>
+
+<script src="lang.js"></script>
+<script>
+(function () {
+  var L = window.olaLang || { t: function (k) { return k; }, onChange: function () {} };
+  var root = document.documentElement, btn = document.getElementById('scene'), glyph = document.getElementById('sceneGlyph');
+  var moon = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z';
+  var sun = 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z';
+  var chosen = root.getAttribute('data-scene');
+  function night() {
+    if (chosen) return chosen === 'night';
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function apply() {
+    var n = night();
+    glyph.setAttribute('d', n ? sun : moon);
+    btn.setAttribute('aria-label', L.t(n ? 'Switch to day' : 'Switch to night'));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', n ? '#07121d' : '#245c69');
+  }
+  btn.addEventListener('click', function () {
+    chosen = night() ? 'day' : 'night';
+    root.setAttribute('data-scene', chosen);
+    try { localStorage.setItem('ola-scene', chosen); } catch (e) {}
+    apply();
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  }
+  apply();
+  L.onChange(apply);
+})();
+</script>
+</body>
+</html>

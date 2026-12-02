@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t>Ola Meditation</title>
+<meta data-t-attr="content" name="description" content="A five-minute breathing meditation paced by waves washing onto a beach.">
+<meta name="theme-color" content="#3d6875">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ola">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8d6bd'/%3E%3Cpath d='M0 0h64v26c-9 7-17-5-32 2S9 21 0 30z' fill='%2333707b'/%3E%3Cpath d='M0 30c9-9 17 5 32-2s23 5 32-2' fill='none' stroke='%23fff8ec' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap">
+<style>
+/* Layout: one full-bleed shoreline seen from above. Sea at the top, dry sand at
+   the bottom, and the breath count stands on the dry sand where the water
+   comes to meet it. */
+:root {
+  --bg: #e3d6c2;
+  --on-sand: #153b43;
+  --on-sand-soft: rgba(21, 59, 67, .64);
+  --on-sea: #f6f3ea;
+  --btn-bg: #153b43;
+  --btn-fg: #f6f3ea;
+  --halo: rgba(246, 243, 234, .55); --glow: rgba(120, 206, 196, .8);
+  --font: "Jost", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --num: clamp(4rem, 13vh, 8.25rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #272c36; --on-sand: #e6ecf2; --on-sand-soft: rgba(230, 236, 242, .62);
+    --on-sea: #dfe7ee; --btn-bg: #e6ecf2; --btn-fg: #16202b; --halo: rgba(22, 32, 43, .6); --glow: rgba(160, 208, 238, .75);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #272c36; --on-sand: #e6ecf2; --on-sand-soft: rgba(230, 236, 242, .62);
+  --on-sea: #dfe7ee; --btn-bg: #e6ecf2; --btn-fg: #16202b; --halo: rgba(22, 32, 43, .6); --glow: rgba(160, 208, 238, .75);
+  color-scheme: dark;
+}
+/* The scene toggle on the page wins over the system setting, both ways. */
+:root[data-scene="day"] {
+  --bg: #e3d6c2; --on-sand: #153b43; --on-sand-soft: rgba(21, 59, 67, .64);
+  --on-sea: #f6f3ea; --btn-bg: #153b43; --btn-fg: #f6f3ea; --halo: rgba(246, 243, 234, .55); --glow: rgba(120, 206, 196, .8);
+  color-scheme: light;
+}
+:root[data-scene="night"] {
+  --bg: #272c36; --on-sand: #e6ecf2; --on-sand-soft: rgba(230, 236, 242, .62);
+  --on-sea: #dfe7ee; --btn-bg: #e6ecf2; --btn-fg: #16202b; --halo: rgba(22, 32, 43, .6); --glow: rgba(160, 208, 238, .75);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  margin: 0; background: var(--bg); color: var(--on-sand);
+  font-family: var(--font); font-size: 1rem; line-height: 1.4;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+#sea { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.ui { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.bar {
+  position: absolute; inset: 0 0 auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-top: calc(env(safe-area-inset-top, 0px) + .625rem);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  color: var(--on-sea);
+}
+.mark { margin: 0 0 0 .25rem; font-size: 1.375rem; font-weight: 400; letter-spacing: .01em; transition: opacity .6s; }
+.mark span { font-size: .875rem; letter-spacing: .04em; opacity: .82; margin-left: .2em; }
+.bar-end { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.clock { font-size: 1.0625rem; font-variant-numeric: tabular-nums; letter-spacing: .03em; margin-right: .375rem; }
+.icon {
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: inherit; cursor: pointer;
+}
+.icon svg { width: 1.375rem; height: 1.375rem; display: block; }
+@media (hover: hover) { .icon:hover { background: color-mix(in srgb, var(--on-sea) 16%, transparent); } }
+
+.shore {
+  position: absolute; inset: auto 0 0 0;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.125rem);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.column { max-width: 33rem; margin: 0 auto; padding: 0 .25rem; display: grid; gap: 1.375rem; }
+.stack { display: grid; align-items: end; }
+.panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.ui[data-state="idle"] .intro,
+.ui[data-state="leadin"] .cue, .ui[data-state="running"] .cue, .ui[data-state="paused"] .cue,
+.ui[data-state="done"] .outro { opacity: 1; visibility: visible; transition: opacity .9s ease .25s, visibility 0s; }
+
+.intro h1, .outro h2 { margin: 0; font-weight: 300; letter-spacing: -.02em; line-height: .9; text-wrap: balance; }
+.intro h1 { font-size: clamp(4.25rem, min(22vw, 15vh), 7.5rem); }
+.intro h1 span { font-size: 1.125rem; font-weight: 400; letter-spacing: .04em; margin-left: .15em; }
+.outro h2 { font-size: clamp(2.25rem, min(10.5vw, 8vh), 3.5rem); line-height: 1; }
+.lede { margin: .875rem 0 0; max-width: 24ch; font-size: 1.1875rem; line-height: 1.4; color: var(--on-sand-soft); }
+.go {
+  margin-top: 1.5rem; height: 3.25rem; padding: 0 2rem; border: 0; border-radius: 999px;
+  background: var(--btn-bg); color: var(--btn-fg); cursor: pointer;
+  font: 500 1.0625rem/1 var(--font); letter-spacing: .03em; transition: transform .15s ease;
+}
+.go:active { transform: scale(.97); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.5rem; }
+.actions .go { margin-top: 0; }
+.more {
+  color: var(--on-sand); font-size: 1.0625rem; line-height: 1.2; letter-spacing: .02em; padding: .75rem 0;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+}
+
+.cue { display: grid; gap: .25rem; }
+.live {
+  display: block; width: 100%; height: clamp(6.5rem, 18vh, 10.5rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.say { min-width: 0; }
+.phase { margin: 0; font-size: clamp(1.75rem, 4vh, 2.25rem); font-weight: 300; line-height: 1.15; letter-spacing: .005em; }
+.hint { margin: .25rem 0 0; min-height: 1.4em; font-size: 1rem; color: var(--on-sand-soft); opacity: 0; transition: opacity 1.4s ease; }
+.hint.on { opacity: 1; }
+.held { display: none; gap: .5rem; margin-top: .625rem; }
+.ui[data-state="paused"] .held { display: flex; }
+.ui[data-state="paused"] .hint { display: none; }
+.held button {
+  height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; cursor: pointer;
+  font: 500 1rem/1 var(--font); letter-spacing: .02em;
+  border: 1.5px solid var(--btn-bg); background: transparent; color: var(--on-sand);
+}
+.held button:first-child { background: var(--btn-bg); color: var(--btn-fg); }
+
+.arc { position: relative; height: 1.875rem; }
+.arc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arc path { fill: none; stroke: var(--on-sand); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.arc .ahead { opacity: .3; }
+.arc .been { clip-path: inset(-4px calc(100% - var(--at, 0%)) -4px -4px); }
+.arc i {
+  position: absolute; left: var(--at, 0%); top: var(--y, 90%); width: .5rem; height: .5rem; margin: -.25rem 0 0 -.25rem;
+  border-radius: 50%; background: var(--on-sand); box-shadow: 0 0 0 3px var(--halo); opacity: 0; transition: opacity .6s;
+}
+.ui[data-state="leadin"] .arc i, .ui[data-state="running"] .arc i, .ui[data-state="paused"] .arc i { opacity: 1; }
+.stages { display: grid; grid-template-columns: 1fr 3fr 1fr; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .8125rem; letter-spacing: .02em; color: var(--on-sand-soft); }
+.stages li { position: relative; padding-top: .5rem; white-space: nowrap; transition: color .8s; }
+.stages li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: .3125rem; background: currentColor; opacity: .7; }
+.stages li { display: flex; }
+.stages li:nth-child(2) { justify-content: center; }
+.stages li:nth-child(3) { justify-content: flex-end; }
+.stages li.now { color: var(--on-sand); }
+
+.ui[data-state="idle"] .clock, .ui[data-state="done"] .clock,
+.ui[data-state="idle"] #pause, .ui[data-state="done"] #pause,
+.ui[data-state="leadin"] #scene, .ui[data-state="running"] #scene { display: none; }
+.ui[data-state="idle"] .mark { opacity: 0; }
+.ui:not([data-state="idle"]):not([data-state="done"]) .lang { display: none; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.go:focus-visible, .held button:focus-visible { outline-color: var(--on-sand); }
+noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; background: var(--bg); color: var(--on-sand); }
+.outro .lede { max-width: 28ch; }
+@media (max-height: 30rem) {
+  .column { gap: .75rem; }
+  .intro, .outro { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 1.5rem; }
+  .intro h1, .outro h2, .lede { grid-column: 1; }
+  .intro h1 { font-size: 3.5rem; }
+  .outro h2 { font-size: 2rem; }
+  .lede { margin-top: .375rem; max-width: none; font-size: 1.0625rem; }
+  .actions { grid-column: 2; grid-row: 1 / span 2; margin: 0; flex-direction: column; align-items: stretch; text-align: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .panel, .hint, .go { transition-duration: .01s; transition-delay: 0s; } }
+</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<div class="ui" id="ui" data-state="idle">
+  <header class="bar">
+    <p data-t class="mark">Ola <span>meditation</span></p>
+    <div class="bar-end">
+      <span class="clock" id="clock" role="timer" aria-label="Time left">5:00</span>
+      <span data-lang-slot></span>
+      <button class="icon" id="scene" type="button" aria-label="Switch to night">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneGlyph" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon" id="pause" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="pauseGlyph" d="M9 6v12M15 6v12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shore">
+    <div class="column" id="column">
+      <div class="stack">
+        <section class="panel intro" id="intro">
+          <h1 data-t>Ola <span>meditation</span></h1>
+          <p data-t class="lede">Five minutes of slow breathing, paced by the tide.</p>
+          <div class="actions">
+            <button data-t class="go" id="begin" type="button">Begin</button>
+            <a data-t class="more" href="on-the-breath.html">On the breath</a>
+            <a data-t class="more" href="styles.html">Styles</a>
+          </div>
+        </section>
+
+        <section class="panel cue" id="cue">
+          <div class="say">
+            <p class="phase" id="phase" aria-live="polite">Settle in</p>
+            <p class="hint" id="hint"></p>
+            <div class="held">
+              <button data-t id="resume" type="button">Resume</button>
+              <button data-t id="end" type="button">End session</button>
+            </div>
+          </div>
+          <canvas class="live" id="live" aria-hidden="true"></canvas>
+        </section>
+
+        <section class="panel outro" id="outro">
+          <h2 data-t>Five minutes, done.</h2>
+          <p data-t class="lede">Stay with the water as long as you like.</p>
+          <div class="actions">
+            <button data-t class="go" id="again" type="button">Begin again</button>
+            <a data-t class="more" href="on-the-breath.html">On the breath</a>
+            <a data-t class="more" href="styles.html">Styles</a>
+          </div>
+        </section>
+      </div>
+
+      <div id="trace">
+        <div data-t-attr="aria-label" class="arc" id="arc" role="img" aria-label="The shape of the session: short quick breaths that lengthen over the first minute, three steady minutes, then deeper breaths with a long exhale.">
+          <svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ahead" id="arcAhead"/>
+            <path class="been" id="arcBeen"/>
+          </svg>
+          <i></i>
+        </div>
+        <ol class="stages" id="stages">
+          <li><span data-t>Slow down</span></li>
+          <li><span data-t>Become one</span></li>
+          <li><span data-t>Gain control</span></li>
+        </ol>
+      </div>
+    </div>
+  </main>
+</div>
+<noscript><p>Ola Meditation needs JavaScript to move the water.</p></noscript>
+
+<script src="lang.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* words come from lang.js; without it the English shows */
+  var L = window.olaLang || { t: function (k) { return k; }, onChange: function () {} };
+  var tr = L.t;
+
+  /* ------------------------------------------------------------------
+     1. The breath plan. Edit these numbers to change the session.
+     Each breath is [inhale, hold, exhale] in seconds.
+     ------------------------------------------------------------------ */
+  var TOTAL = 300;                  // five minutes
+  var LEAD_IN = 4;                  // quiet seconds before the first breath (not counted)
+  /* Each breath is [inhale, hold, exhale, hold after the exhale] in seconds. */
+  var NATURAL    = [1.6, 0.4, 2.0, 8 / 7];  // where minute 1 starts: an ordinary breath, then a pause of 1.1 s
+  var STEADY     = [4, 2, 4, 2];            // where minute 2 starts
+  var STEADY_END = [4, 2, 4, 2 + 12 / 7];   // where minute 4 ends: the hold after the exhale has grown to 3.7 s
+  var FINAL      = [4, 1, 6, 2 + 12 / 7];   // where minute 5 arrives
+  var SLOWING_BREATHS = 7;          // 7 breaths growing evenly from 5.14 s to 12 s fill minute 1 exactly
+  var STEADY_BREATHS  = 14;         // 14 breaths growing evenly from 12 s to 13.7 s fill minutes 2 to 4 exactly
+  var FINAL_RAMP = [1 / 2, 1, 1, 1];   // minute 5: one breath easing in, three at 4-1-6 with the long hold after, then rest
+
+  var mix = function (a, b, k) { return a + (b - a) * k; };
+  var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
+  var smooth = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+
+  function buildPlan() {
+    var plan = [], t = 0;
+    function add(stage, a, b, k, size, foam, power) {
+      var c = { t: t, stage: stage, inh: mix(a[0], b[0], k), hold: mix(a[1], b[1], k), exh: mix(a[2], b[2], k), after: mix(a[3], b[3], k), size: size, foam: foam, power: power };
+      c.dur = c.inh + c.hold + c.exh + c.after;
+      plan.push(c); t += c.dur;
+    }
+    for (var i = 0; i < SLOWING_BREATHS; i++) {
+      var k = i / (SLOWING_BREATHS - 1);
+      add(0, NATURAL, STEADY, k, mix(0.34, 0.78, k), mix(0.5, 0.8, k), 0);
+    }
+    t = 60;
+    for (var j = 0; j < STEADY_BREATHS; j++) add(1, STEADY, STEADY_END, j / (STEADY_BREATHS - 1), 0.78, 0.8, 0);
+    t = 240;
+    FINAL_RAMP.forEach(function (g) { add(2, STEADY_END, FINAL, g, mix(0.78, 1, g), mix(0.8, 1.05, g), g); });
+    plan.breathEnd = t;             // 298.4 s; the rest is stillness
+    return plan;
+  }
+  var plan = buildPlan();
+
+  /* ------------------------------------------------------------------
+     2. Waves. Each breath is one wave: a swell line travels in from the
+     top, reaches the shoreline as the inhale starts, runs up the sand
+     for the inhale, rests for the hold and drains back for the exhale.
+     ------------------------------------------------------------------ */
+  var TRAVEL = 7;                   // seconds a swell line is visible before it reaches shore
+  var SPAN = 0.335;                 // the longest run-up, as a share of screen height
+  var rise = function (u) { return 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(u, 0.72)); };
+  var fall = function (v) { return 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(v, 1.12)); };
+
+  function level(w, t) {            // how far up the beach this wave is, 0 to 1
+    var u = t - w.T;
+    if (u <= 0) return 0;
+    if (u < w.inh) return rise(u / w.inh);
+    if (u < w.inh + w.hold) return 1;
+    var v = (u - w.inh - w.hold) / w.exh;
+    return v < 1 ? 1 - fall(v) : 0;
+  }
+
+  var waves = [], marks = [];
+  var wclock = 0;                   // wave time: stops while paused
+  var anim = 0;                     // shimmer time: never stops
+  var nextAmbient = 1.2, T0 = 0, seedN = 0;
+  var mode = 'idle';
+  var newSeed = function () { seedN += 3.71; return seedN + Math.random() * 2; };
+  var lobeOf = function (size) { return 0.010 + 0.034 * size; };
+
+  function ambientWave(T) {
+    var dur = 4.7 + Math.random() * 0.7;
+    return { T: T, inh: dur * 0.37, hold: dur * 0.10, exh: dur * 0.53, dur: dur, size: 0.30 + Math.random() * 0.07, foam: 0.5, power: 0, seed: newSeed() };
+  }
+
+  function begin() {
+    var now = wclock, busy = now;
+    waves.forEach(function (w) {
+      if (w.T > now) w.gone = now; else busy = Math.max(busy, w.T + w.dur);
+    });
+    T0 = Math.max(now + LEAD_IN, busy + 0.3);
+    plan.forEach(function (c) {
+      waves.push({ T: T0 + c.t, inh: c.inh, hold: c.hold, exh: c.exh, dur: c.dur, size: c.size, foam: c.foam, power: c.power, seed: newSeed() });
+    });
+    nextAmbient = T0 + TOTAL + 0.4;
+    ui.cycle = 0; ui.last = {};
+    setMode('leadin');
+  }
+
+  function end() {
+    var now = wclock, busy = now + 1.2;
+    waves.forEach(function (w) {
+      if (w.gone !== undefined) return;
+      if (w.T > now) w.gone = now; else busy = Math.max(busy, w.T + w.dur + 0.3);
+    });
+    nextAmbient = busy;
+    setMode('idle');
+  }
+
+  /* slow followers so nothing in the scene ever steps */
+  var chop = 0.6, power = 0, light = 0, trail = 0, sceneMix = 0, sceneGoal = 0;
+  var geo = { rest: 0.3, scale: 1 };
+  var S = { front: 0, lobe: 0, seed: 0, foam: 0.1, back: 0, crests: [], level: 0 };
+
+  function tick(dt) {
+    var t = wclock, ts = t - T0;
+    if (mode === 'leadin' && ts >= 0) setMode('running');
+    if (mode === 'running' && ts >= TOTAL) setMode('done');
+
+    waves = waves.filter(function (w) { return w.gone !== undefined ? t - w.gone < 0.9 : t < w.T + w.dur + 0.2; });
+    while (nextAmbient < t + TRAVEL + 1) { var a = ambientWave(nextAmbient); waves.push(a); nextAmbient += a.dur; }
+
+    var best = null, bestLv = 0, crests = [];
+    waves.forEach(function (w) {
+      if (w.T > t || w.gone !== undefined) return;
+      /* the swell rolls in only while you breathe in: it appears out at sea as the inhale starts,
+         follows the water up the beach and is spent before the hold, so nothing moves shoreward on the exhale */
+      var near = (t - w.T) / (w.inh * 0.8);
+      if (near < 1) {
+        var gone = 1 - smooth((near - 0.7) / 0.3);
+        crests.push({ left: (1 - near) * TRAVEL, str: smooth(near / 0.2) * gone * (0.45 + 0.55 * w.size),
+                      seed: w.seed, cap: smooth((near - 0.5) / 0.3) * gone * w.foam * 0.6 });
+      }
+      var lv = level(w, t) * w.size;
+      if (lv > bestLv) { bestLv = lv; best = w; }
+      if (!w.marked && t >= w.T + w.inh) {
+        w.marked = true;
+        marks.unshift({ pos: w.size, seed: w.seed + 0.03 * w.inh, lobe: lobeOf(w.size), born: w.T + w.inh });
+        if (marks.length > 3) marks.length = 3;
+      }
+    });
+    crests.sort(function (a, b) { return a.left - b.left; });
+
+    var foam = 0.1, trailGoal = 0, back = 0;
+    if (best) {
+      var u = t - best.T;
+      if (u < best.inh) {
+        var x = u / best.inh;
+        foam = best.foam * (1 - 0.45 * x); trailGoal = best.foam * smooth(x * 1.6);
+      } else {
+        var since = u - best.inh;
+        foam = 0.1 + best.foam * 0.55 * Math.exp(-since / 1.1);
+        trailGoal = best.foam * Math.exp(-since / 2.8);
+        if (since > best.hold) {
+          var v = (since - best.hold) / best.exh;
+          back = Math.sin(Math.PI * Math.pow(v, 1.12)) * (0.3 + 0.7 * best.power) * best.size;
+        }
+      }
+      S.seed = best.seed + 0.03 * Math.min(u, best.inh + best.hold);
+      S.lobe = lobeOf(best.size) * Math.pow(bestLv / best.size, 0.8);
+    } else {
+      S.lobe = 0;
+    }
+    trail += (trailGoal - trail) * (1 - Math.exp(-dt / (trailGoal > trail ? 0.25 : 1.5)));
+    S.level = bestLv; S.foam = foam; S.back = back; S.crests = crests;
+
+    /* the arc of the session: restless water, then even, then strong */
+    var chopGoal = 0.6, powerGoal = 0, lightGoal = 0;
+    if (mode === 'running' || mode === 'paused' || mode === 'leadin') {
+      var s = Math.max(ts, 0);
+      chopGoal = s < 60 ? mix(1, 0.2, smooth(s / 60)) : s < 240 ? 0.2 : mix(0.2, 0.42, smooth((s - 240) / 30));
+      powerGoal = smooth((s - 240) / 30);
+      lightGoal = smooth(s / 80) + smooth((s - 222) / 62);
+    } else if (mode === 'done') { chopGoal = 0.3; lightGoal = 2; }
+    var ease = 1 - Math.exp(-dt / 1.4);
+    chop += (chopGoal - chop) * ease; power += (powerGoal - power) * ease; light += (lightGoal - light) * ease;
+    sceneMix += (sceneGoal - sceneMix) * (1 - Math.exp(-dt / 0.5));
+  }
+
+  /* ------------------------------------------------------------------
+     3. Colour. Three moments of light for each scene: the session
+     moves from the first to the last.
+     ------------------------------------------------------------------ */
+  function rgb(h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; }
+  function look(a) { var o = {}; ['deep', 'mid', 'shal', 'sand', 'wet', 'foam', 'light'].forEach(function (k, i) { o[k] = rgb(a[i]); }); return o; }
+  var LOOKS = {
+    day: [    //    deep       mid        shallows   dry sand   wet sand   foam       glint
+      look(['#3d6875', '#6a979c', '#a9c9c4', '#d8cfc3', '#a39788', '#f3f2ee', '#eef3f2']),   // grey dawn
+      look(['#33707b', '#62a3a2', '#b4d9c9', '#e8d6bd', '#b2997c', '#fff8ec', '#fff0d6']),   // first warm sun
+      look(['#1c6a80', '#48a4ae', '#a6e0d6', '#eddfc6', '#ad9675', '#ffffff', '#f6fbf6'])    // clear morning
+    ],
+    night: [
+      look(['#0a1622', '#122838', '#1d3d4d', '#262b35', '#181d26', '#aebccb', '#8fa6bd']),   // dark of night
+      look(['#0b1f2f', '#163748', '#285564', '#30343f', '#1c212b', '#cfdae5', '#a9bfd4']),   // moonrise
+      look(['#0c283b', '#1b475c', '#356f7e', '#383b47', '#20242e', '#e9f0f6', '#c6d8e8'])    // full moonlight
+    ]
+  };
+  function colour(key) {
+    var i = Math.min(1, Math.floor(light)), f = clamp(light - i, 0, 1), out = [0, 0, 0];
+    for (var c = 0; c < 3; c++) {
+      var d = mix(LOOKS.day[i][key][c], LOOKS.day[i + 1][key][c], f);
+      var n = mix(LOOKS.night[i][key][c], LOOKS.night[i + 1][key][c], f);
+      out[c] = mix(d, n, sceneMix);
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+     4. Drawing the shore (WebGL, with a plain canvas fallback)
+     ------------------------------------------------------------------ */
+  var FRAG = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+    'precision highp float;',
+    '#else',
+    'precision mediump float;',
+    '#endif',
+    'uniform vec2 uRes;',
+    'uniform float uTime, uFront, uRest, uLobe, uSeed, uFoam, uTrail, uBack, uChop, uGrain, uVeil;',
+    'uniform vec4 uCrest[4];',      // position, strength, seed, whitecap
+    'uniform vec4 uWet[3];',        // position, wetness, seed, lobe size
+    'uniform vec3 cDeep, cMid, cShal, cSand, cWet, cFoam, cLight;',
+    'float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
+    'vec2 hash2(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }',
+    'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f);',
+    '  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }',
+    'const mat2 R = mat2(.8, -.6, .6, .8);',
+    'float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 3; i++){ s += a*vn(p); p = R*p*2.07 + vec2(13.7, 7.3); a *= .5; } return s; }',
+    'float lobe(float x, float seed){ return (vn(vec2(x*1.9, seed))*.62 + vn(vec2(x*4.9 + 11., seed*1.31 + 5.))*.38)*2. - 1.; }',
+    // foam is a net of bubble walls: x is 0 on a wall and rises toward the middle of each cell,
+    // y is largest where three walls meet, which is where foam gathers into blobs
+    'vec2 cells(vec2 p){ vec2 n = floor(p), f = fract(p); float a = 8., b = 8.;',
+    '  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){',
+    '    vec2 g = vec2(float(i), float(j)); vec2 r = g + hash2(n + g) - f; float e = dot(r, r);',
+    '    if (e < a){ b = a; a = e; } else if (e < b){ b = e; } }',
+    '  return vec2(sqrt(b) - sqrt(a), a); }',
+    // how white the water is, for foam of a given density at a given distance behind a wave front
+    'float froth(float x, float dist, float seed, float dens, float scale, float patchy){',
+    '  if (dens < .01) return 0.;',
+    '  vec2 q = vec2(x, dist) * scale + seed*3.;',
+    '  q += .5*vec2(vn(q*.7 + 3.1), vn(q*.7 + 9.7)) - .25;',
+    '  q += .2*vec2(vn(q*2.6 + 5.3), vn(q*2.6 + 1.9)) - .1;',
+    '  dens *= mix(.55 + .9*vn(q*.31 + 1.7), 1.7*smoothstep(.4, .78, vn(q*.24 + 1.7)), patchy);',
+    '  if (dens < .01) return 0.;',
+    '  vec2 c = cells(q);',
+    '  float wall = c.x - mix(.28 + .3*min(dens, 1.), .2, patchy)*c.y, edge = dens*.6*(.55 + .9*vn(q*1.7 + 4.4)) - .03;',
+    '  return (1. - smoothstep(edge, edge + .035 + .12*dens, wall)) * smoothstep(0., .1, dens); }',
+    'void main(){',
+    '  vec2 uv = gl_FragCoord.xy / uRes;',
+    '  float s = 1. - uv.y;',                                   // 0 at the top (open sea), 1 at the bottom (dry sand)
+    '  vec2 p = vec2(uv.x * uRes.x / uRes.y, s);',
+    '  float t = uTime;',
+    '  float wob = (vn(vec2(p.x*2.6, t*.045)) - .5) * .014;',
+    '  float fine = (vn(vec2(p.x*31., t*.2 + uSeed)) - .5) * (.003 + .006*uChop);',
+    '  float F = uFront + wob + uLobe*lobe(p.x, uSeed) + fine;',   // the water edge at this x
+    '  float d = F - s;',                                        // how far behind the edge we are
+    '  float z = uRest + wob - s;',                              // how far out to sea we are
+    '  float inW = 1. - smoothstep(-.0012, .0012, -d);',
+    '  float op = max(1. - exp(-(max(d, 0.)*.9 + max(z, 0.)*3.2)*10.), .1) * inW;',   // how much the water hides the sand
+    // ---- sand
+    '  vec3 sand = cSand, damp = cWet;',
+    '  if (op < .995){',
+    '    float grain = hash(floor(gl_FragCoord.xy)) - .5;',
+    '    float mott = fbm(p*vec2(2.2, 5.5) + 4.) - .44;',
+    '    sand = cSand * (1. + .08*mott + grain*uGrain);',
+    '    sand *= 1. - .05*(1. - smoothstep(uRest, uRest + .45, s));',
+    '    float wet = 0., scum = 0.;',
+    '    for (int i = 0; i < 3; i++){',
+    '      vec4 m = uWet[i];',
+    '      float W = m.x + wob + m.w*lobe(p.x, m.z);',
+    '      wet = max(wet, m.y * (1. - smoothstep(-.022, .004, s - W)));',
+    '      float e = (s - W) / .0026; scum = max(scum, m.y * exp(-e*e) * (.5 + vn(vec2(p.x*60., m.z))));',
+    '    }',
+    '    float nearW = exp(-max(-d, 0.) / .05);',
+    '    damp = cWet * (1. + .06*mott + grain*uGrain*.6);',
+    '    sand = mix(sand, damp, wet*.9);',
+    '    sand = mix(sand, cLight, wet*nearW*.22);',              // the glassy film the backwash leaves
+    '    sand += cFoam * scum * .10;',                           // the faint line each wave leaves at its highest reach
+    '    sand *= 1. - .11 * exp(-max(-d, 0.) / .0045) * step(d, 0.);',
+    '  }',
+    '  vec3 col = sand;',
+    // ---- water
+    '  if (inW > 0.){',
+    '    float deepK = smoothstep(-.03, .34, z);',
+    '    vec3 w = mix(cShal, cMid, smoothstep(0., .55, deepK));',
+    '    w = mix(w, cDeep, smoothstep(.45, 1., deepK));',
+    '    float rip = fbm(p*vec2(5., 14.) + vec2(t*.035, -t*.10)) - .44;',
+    '    float rip2 = vn(p*vec2(19., 52.) + vec2(-t*.08, -t*.3)) - .5;',
+    '    w *= 1. + rip*(.11 + .24*uChop) + rip2*(.015 + .11*uChop);',
+    '    float capD = 0., capDist = 0., capSeed = 0.;',
+    '    for (int i = 0; i < 4; i++){',
+    '      vec4 c = uCrest[i];',
+    '      if (c.y > .001 && abs(s - c.x) < .34){',
+    '        float nearK = smoothstep(uRest - .26, uRest - .01, c.x);',
+    '        float dd = s - (c.x + wob*nearK + .034*(1. - nearK)*lobe(p.x*.8 + 3., c.z));',
+    '        float hump = exp(min(dd, 0.) / .075) * step(dd, 0.);',
+    '        float face = exp(-dd*dd / .00022);',
+    '        float dip = dd - .03; dip = exp(-dip*dip / .0007);',
+    '        w += cLight * (face*.08 + hump*(.045 + .05*nearK)) * c.y;',
+    '        w *= 1. - dip*.085*c.y;',
+    '        float dens = max(c.w - .12, 0.) * exp(min(dd, 0.) / (.010 + .03*c.w)) * step(dd, .0015);',
+    '        if (dens > capD){ capD = dens; capDist = -dd; capSeed = c.z; }',
+    '      }',
+    '    }',
+    '    float comb = vn(vec2(p.x*95., max(d, 0.)*7. + uSeed)) - .5;',
+    '    w *= 1. + comb * .2 * uBack * exp(-max(d, 0.) / .1) * (1. - smoothstep(-.02, .09, z));',
+    '    col = mix(mix(sand, damp, inW), w, op);',
+    // ---- foam
+    '    float dp = max(d, 0.);',
+    '    float pull = 1. / (1. + .8*uBack);',                     // the backwash draws the foam out into streaks
+    '    float shallow = 1. - smoothstep(.03, .2, z);',
+    '    float rim = 1. - smoothstep(0., (.0026 + .004*uFoam) * (.6 + .8*vn(vec2(p.x*46., uSeed))), dp);',
+    '    float foam = rim * (.6 + .4*min(uFoam, 1.));',
+    '    foam = max(foam, froth(p.x, dp, uSeed, 1.25*max(uFoam - .12, 0.)*exp(-dp / (.010 + .03*uFoam)), 40., 0.) * smoothstep(.2, .42, uFoam));',
+    '    float tr = min(uTrail, .85);',
+    '    foam = max(foam, uVeil*froth(p.x + 7., dp*pull, uSeed*.7, .17*tr*exp(-dp / (.06 + .16*tr))*shallow, 18., 1.));',
+    '    foam = max(foam, froth(p.x, capDist, capSeed, 1.25*capD, 40., 0.));',
+    '    col = mix(col, cFoam, clamp(foam, 0., 1.) * inW * .94);',
+    '  }',
+    '  vec2 vg = (uv - .5) * vec2(1., 1.1);',
+    '  col *= 1. - .16*dot(vg, vg);',
+    '  col += (hash(gl_FragCoord.xy + fract(t)*61.) - .5) / 255.;',
+    '  gl_FragColor = vec4(col, 1.);',
+    '}'
+  ].join('\n');
+
+  var canvas = document.getElementById('sea');
+  var gl = null, U = {}, ctx2d = null, quality = 1, slow = 0;
+  var dev = location.hash === '#dev', frozen = false;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initGL() {
+    try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }) || canvas.getContext('experimental-webgl'); } catch (e) { gl = null; }
+    if (!gl) return false;
+    function sh(type, src) {
+      var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (dev) console.error(gl.getShaderInfoLog(o)); return null; }
+      return o;
+    }
+    var vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }');
+    var fs = sh(gl.FRAGMENT_SHADER, FRAG);
+    var pr = vs && fs ? gl.createProgram() : null;
+    if (pr) { gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); }
+    if (!pr || !gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      var plain = canvas.cloneNode(false); canvas.parentNode.replaceChild(plain, canvas); canvas = plain; gl = null;
+      return false;
+    }
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uRes', 'uTime', 'uFront', 'uRest', 'uLobe', 'uSeed', 'uFoam', 'uTrail', 'uBack', 'uChop', 'uGrain', 'uVeil', 'uCrest', 'uWet',
+     'cDeep', 'cMid', 'cShal', 'cSand', 'cWet', 'cFoam', 'cLight'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    return true;
+  }
+
+  function resize() {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / Math.max(w * h, 1))) * quality;
+    var W = Math.max(2, Math.round(w * ratio)), H = Math.max(2, Math.round(h * ratio));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; if (gl) gl.viewport(0, 0, W, H); }
+    /* keep the furthest wave just short of the breath trace, whatever the screen */
+    var cue = document.getElementById('cue'), trace = document.getElementById('trace');
+    var dry = cue.offsetHeight + trace.offsetHeight + 22 + 18 + 30;
+    var top = clamp(1 - dry / Math.max(h, 1), 0.44, 0.69);
+    geo.rest = Math.max(0.15, top - SPAN);
+    geo.scale = (top - geo.rest) / SPAN;
+  }
+
+  var crestBuf = new Float32Array(16), wetBuf = new Float32Array(12);
+  function draw() {
+    var reach = SPAN * geo.scale, front = geo.rest + reach * S.level;
+    if (!gl) { drawPlain(front); return; }
+    for (var i = 0; i < 4; i++) {
+      var c = S.crests[i], o = i * 4;
+      if (c) { crestBuf[o] = geo.rest - (geo.rest + 0.10) * c.left / TRAVEL; crestBuf[o + 1] = c.str; crestBuf[o + 2] = c.seed; crestBuf[o + 3] = c.cap; }
+      else { crestBuf[o] = -1; crestBuf[o + 1] = 0; crestBuf[o + 2] = 0; crestBuf[o + 3] = 0; }
+    }
+    for (var j = 0; j < 3; j++) {
+      var m = marks[j], k = j * 4;
+      if (m) { wetBuf[k] = geo.rest + reach * m.pos; wetBuf[k + 1] = Math.exp(-(wclock - m.born) / 14); wetBuf[k + 2] = m.seed; wetBuf[k + 3] = m.lobe * geo.scale; }
+      else { wetBuf[k] = geo.rest; wetBuf[k + 1] = j === 0 ? 1 : 0; wetBuf[k + 2] = 0; wetBuf[k + 3] = 0; }
+    }
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform1f(U.uTime, anim % 3600);
+    gl.uniform1f(U.uFront, front);
+    gl.uniform1f(U.uRest, geo.rest);
+    gl.uniform1f(U.uLobe, S.lobe * geo.scale);
+    gl.uniform1f(U.uSeed, S.seed);
+    gl.uniform1f(U.uFoam, S.foam * (1 + 0.15 * power));
+    gl.uniform1f(U.uTrail, trail);
+    gl.uniform1f(U.uBack, S.back);
+    gl.uniform1f(U.uChop, chop * (calm ? 0.5 : 1));
+    gl.uniform1f(U.uGrain, mix(0.05, 0.07, sceneMix));
+    gl.uniform1f(U.uVeil, mix(0.55, 0.34, sceneMix));    // trailing foam is quieter by moonlight
+    gl.uniform4fv(U.uCrest, crestBuf);
+    gl.uniform4fv(U.uWet, wetBuf);
+    gl.uniform3fv(U.cDeep, colour('deep')); gl.uniform3fv(U.cMid, colour('mid')); gl.uniform3fv(U.cShal, colour('shal'));
+    gl.uniform3fv(U.cSand, colour('sand')); gl.uniform3fv(U.cWet, colour('wet')); gl.uniform3fv(U.cFoam, colour('foam'));
+    gl.uniform3fv(U.cLight, colour('light'));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function css(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + (a === undefined ? 1 : a) + ')'; }
+  function drawPlain(front) {       // for the rare browser without WebGL: same motion, simpler picture
+    if (!ctx2d) ctx2d = canvas.getContext('2d');
+    if (!ctx2d) return;
+    var W = canvas.width, H = canvas.height, g = ctx2d;
+    g.fillStyle = css(colour('sand')); g.fillRect(0, 0, W, H);
+    if (marks[0]) { g.fillStyle = css(colour('wet'), 0.8 * Math.exp(-(wclock - marks[0].born) / 14)); g.fillRect(0, 0, W, (geo.rest + SPAN * geo.scale * marks[0].pos) * H); }
+    var edge = function (x) { return (front + S.lobe * geo.scale * Math.sin(x / W * 9 + S.seed) + 0.006 * Math.sin(x / W * 23 + anim * 0.4)) * H; };
+    var grad = g.createLinearGradient(0, 0, 0, front * H);
+    grad.addColorStop(0, css(colour('deep'))); grad.addColorStop(clamp(geo.rest / Math.max(front, 0.01) * 0.8, 0.05, 0.9), css(colour('mid'))); grad.addColorStop(1, css(colour('shal'), 0.75));
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0);
+    for (var x = W; x >= 0; x -= 8) g.lineTo(x, edge(x));
+    g.lineTo(0, edge(0)); g.closePath(); g.fillStyle = grad; g.fill();
+    g.beginPath(); for (var x2 = 0; x2 <= W; x2 += 8) { if (x2) g.lineTo(x2, edge(x2)); else g.moveTo(0, edge(0)); }
+    g.strokeStyle = css(colour('foam'), 0.9); g.lineWidth = (2 + 10 * S.foam) * (H / 800); g.lineCap = 'round'; g.stroke();
+  }
+
+  /* ------------------------------------------------------------------
+     5. The words and numbers on top
+     ------------------------------------------------------------------ */
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement, uiEl = $('ui');
+  var ui = { cycle: 0, last: {}, word: '' };
+  var HINTS = ['Let each breath run a little longer.', 'Breathe with the water.', 'Lengthen the exhale.'];
+
+  function put(key, el, text, soften) {
+    if (ui.last[key] === text) return;
+    ui.last[key] = text; el.textContent = text;
+    if (soften && !calm && el.animate && text) el.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: soften, easing: 'ease-out' });
+  }
+  function hint(text) {
+    var el = $('hint');
+    if (ui.last.hint === text) return;
+    ui.last.hint = text;
+    if (text) { el.textContent = tr(text); el.classList.add('on'); } else { el.classList.remove('on'); }
+  }
+  /* the cue word, kept in English as the key and shown in the chosen language */
+  function say(word, soften) { ui.word = word; put('phase', $('phase'), tr(word), soften); }
+  function stage(n) {
+    if (ui.last.stage === n) return;
+    ui.last.stage = n;
+    [].forEach.call($('stages').children, function (li, i) { li.classList.toggle('now', i === n); });
+  }
+  function clock(seconds) {
+    var s = Math.max(0, Math.ceil(seconds - 1e-6));
+    put('clock', $('clock'), Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2));
+  }
+  function traceAt(ts, amount) {
+    var arc = $('arc');
+    arc.style.setProperty('--at', (clamp(ts / TOTAL, 0, 1) * 100).toFixed(3) + '%');
+    arc.style.setProperty('--y', ((27 - amount * 23) / 30 * 100).toFixed(2) + '%');
+  }
+
+  function showSession() {
+    var ts = wclock - T0;
+    if (mode === 'leadin' || ts < 0) {
+      say(mode === 'paused' ? 'Paused' : 'Settle in', 500);
+      hint('Follow the water with your breath.'); stage(0); clock(TOTAL); traceAt(0, 0);
+      return;
+    }
+    clock(TOTAL - ts);
+    while (ui.cycle < plan.length - 1 && ts >= plan[ui.cycle + 1].t) ui.cycle++;
+    while (ui.cycle > 0 && ts < plan[ui.cycle].t) ui.cycle--;
+    var c = plan[ui.cycle], u = ts - c.t, word, left, length;
+    if (u < c.inh) { word = 'Breathe in'; length = c.inh; left = c.inh - u; }
+    else if (u < c.inh + c.hold) { word = 'Hold'; length = c.hold; left = c.inh + c.hold - u; }
+    else if (u < c.inh + c.hold + c.exh) { word = 'Breathe out'; length = c.exh; left = c.inh + c.hold + c.exh - u; }
+    else if (u < c.dur) { word = 'Hold'; length = c.after; left = c.dur - u; }
+    else { word = 'Rest'; length = 0; left = 0; }
+    traceAt(ts, word === 'Rest' ? 0 : level({ T: c.t, inh: c.inh, hold: c.hold, exh: c.exh }, ts) * c.size);
+    stage(c.stage);
+    if (mode === 'paused') { say('Paused', 400); return; }
+    say(word, 450);
+    var into = ts - (c.stage === 0 ? 0 : c.stage === 1 ? 60 : 240);
+    hint(word === 'Rest' ? 'Let your breath find its own pace.' : into < 10 ? HINTS[c.stage] : '');
+  }
+
+  /* the breath, drawn large: the curve scrolls past a fixed point, so the dot rises on the
+     inhale, rests on the hold and falls on the exhale, with the next breaths visible ahead */
+  var live = $('live'), lctx = live.getContext('2d'), WIN = 24, AT = 0.36, ink = { at: -1 };
+  function breathAt(ts) {
+    if (ts < 0 || ts >= plan.breathEnd) return 0;
+    var i = 0; while (i < plan.length - 1 && ts >= plan[i + 1].t) i++;
+    var c = plan[i];
+    return level({ T: c.t, inh: c.inh, hold: c.hold, exh: c.exh }, ts) * c.size;
+  }
+  function drawLive(ts, holding) {
+    var w = live.clientWidth, h = live.clientHeight;
+    if (!w || !h) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (live.width !== W || live.height !== H) { live.width = W; live.height = H; }
+    if (anim - ink.at > 0.5 || ink.at < 0) {
+      var cs = getComputedStyle(root);
+      ink.fg = cs.getPropertyValue('--on-sand').trim(); ink.glow = cs.getPropertyValue('--glow').trim();
+      ink.halo = cs.getPropertyValue('--halo').trim(); ink.at = anim;
+    }
+    var g = lctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    var top = 14, bot = h - 10, x0 = w * AT, pxs = w / WIN;
+    var Y = function (a) { return bot - a * (bot - top); };
+    var path = function (from, to) {
+      g.beginPath();
+      for (var x = from; ; x = Math.min(x + 2, to)) {
+        var y = Y(breathAt(ts + (x - x0) / pxs));
+        if (x === from) g.moveTo(x, y); else g.lineTo(x, y);
+        if (x >= to) break;
+      }
+    };
+    g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = ink.fg; g.fillStyle = ink.fg;
+    g.globalAlpha = 0.18; g.lineWidth = 1; g.beginPath(); g.moveTo(0, bot + 0.5); g.lineTo(w, bot + 0.5); g.stroke();
+    g.globalAlpha = 0.3; g.lineWidth = 2; path(x0, w); g.stroke();
+    g.globalAlpha = 1; g.lineWidth = 2.5; path(0, x0); g.stroke();
+    g.globalAlpha = 0.07; path(0, x0); g.lineTo(x0, bot); g.lineTo(0, bot); g.closePath(); g.fill();
+    var y = Y(breathAt(ts)), pulse = calm ? 0.5 : 0.5 + 0.5 * Math.sin(anim * 2.6);
+    g.globalAlpha = 1;
+    if (holding) {
+      g.shadowColor = ink.glow; g.shadowBlur = 16 + 10 * pulse;
+      g.fillStyle = ink.glow; g.beginPath(); g.arc(x0, y, 13 + 3 * pulse, 0, 7); g.fill();
+      g.shadowBlur = 0;
+    }
+    g.fillStyle = ink.halo; g.beginPath(); g.arc(x0, y, 10, 0, 7); g.fill();
+    g.fillStyle = ink.fg; g.beginPath(); g.arc(x0, y, 6.5, 0, 7); g.fill();
+  }
+
+  function setMode(next) {
+    mode = next; uiEl.dataset.state = next;
+    var live = { idle: 'intro', leadin: 'cue', running: 'cue', paused: 'cue', done: 'outro' }[next];
+    ['intro', 'cue', 'outro'].forEach(function (id) { $(id).inert = id !== live; });
+    var p = $('pause'), paused = next === 'paused';
+    p.setAttribute('aria-label', tr(paused ? 'Resume' : 'Pause'));
+    $('pauseGlyph').setAttribute('d', paused ? 'M9 6l9 6-9 6z' : 'M9 6v12M15 6v12');
+    if (next === 'idle' || next === 'done') { stage(-1); traceAt(next === 'done' ? TOTAL : 0, 0); }
+    if (next === 'done') clock(0);
+    awake(next === 'leadin' || next === 'running');
+    if (next === 'paused') { ui.last.phase = null; showSession(); }
+  }
+
+  function pause() { if (mode === 'running' || mode === 'leadin') setMode('paused'); }
+  function resume() { if (mode === 'paused') { ui.last = {}; setMode(wclock - T0 < 0 ? 'leadin' : 'running'); } }
+  function toggle() {
+    if (mode === 'idle' || mode === 'done') begin();
+    else if (mode === 'paused') resume();
+    else pause();
+  }
+
+  /* keep the screen on while a session is running, where the browser allows it */
+  var lock = null;
+  function awake(on) {
+    try {
+      if (on && !lock && navigator.wakeLock) {
+        navigator.wakeLock.request('screen').then(function (l) {
+          lock = l; l.addEventListener('release', function () { if (lock === l) lock = null; });
+          if (mode !== 'leadin' && mode !== 'running') awake(false);
+        }).catch(function () {});
+      } else if (!on && lock) { var l = lock; lock = null; l.release().catch(function () {}); }
+    } catch (e) {}
+  }
+
+  /* day or night scene: your choice here, else the system setting */
+  var chosen = null;
+  try { chosen = localStorage.getItem('ola-scene'); } catch (e) {}
+  function systemNight() {
+    var forced = root.getAttribute('data-theme');
+    if (forced === 'dark') return true;
+    if (forced === 'light') return false;
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function applyScene(instant) {
+    var night = chosen ? chosen === 'night' : systemNight();
+    sceneGoal = night ? 1 : 0;
+    if (instant) sceneMix = sceneGoal;
+    if (chosen) root.setAttribute('data-scene', chosen); else root.removeAttribute('data-scene');
+    $('scene').setAttribute('aria-label', tr(night ? 'Switch to day' : 'Switch to night'));
+    $('sceneGlyph').setAttribute('d', night
+      ? 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z'
+      : 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', night ? '#0b1f2f' : '#3d6875');
+  }
+  $('scene').addEventListener('click', function () {
+    chosen = sceneGoal === 1 ? 'day' : 'night';
+    try { localStorage.setItem('ola-scene', chosen); } catch (e) {}
+    applyScene(false);
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onScheme = function () { applyScene(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onScheme); else if (mq.addListener) mq.addListener(onScheme);
+  }
+  if (window.MutationObserver) new MutationObserver(function () { applyScene(false); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  $('begin').addEventListener('click', begin);
+  $('again').addEventListener('click', begin);
+  $('pause').addEventListener('click', toggle);
+
+  /* switching language: refresh the words that the script sets */
+  function labels() {
+    $('clock').setAttribute('aria-label', tr('Time left'));
+    $('pause').setAttribute('aria-label', tr(mode === 'paused' ? 'Resume' : 'Pause'));
+  }
+  labels();
+  L.onChange(function () {
+    ui.last = {};
+    applyScene(false);
+    labels();
+    if (mode === 'leadin' || mode === 'running' || mode === 'paused') showSession();
+  });
+  $('resume').addEventListener('click', resume);
+  $('end').addEventListener('click', end);
+  document.addEventListener('keydown', function (e) {
+    var onControl = e.target && e.target.closest && e.target.closest('button, a, input');
+    if ((e.key === ' ' || e.key === 'Enter') && !onControl) { e.preventDefault(); toggle(); }
+    if (e.key === 'Escape' && (mode === 'running' || mode === 'leadin' || mode === 'paused')) end();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pause();
+  });
+
+  /* the trace of the whole session, drawn once from the plan */
+  (function () {
+    var d = '';
+    for (var ts = 0; ts <= TOTAL + 1e-9; ts += 0.2) {
+      var i = 0; while (i < plan.length - 1 && ts >= plan[i + 1].t) i++;
+      var c = plan[i], a = ts < plan.breathEnd ? level({ T: c.t, inh: c.inh, hold: c.hold, exh: c.exh }, ts) * c.size : 0;
+      d += (ts ? 'L' : 'M') + ts.toFixed(1) + ' ' + (27 - a * 23).toFixed(2);
+    }
+    $('arcAhead').setAttribute('d', d); $('arcBeen').setAttribute('d', d);
+  })();
+
+  /* ------------------------------------------------------------------
+     6. Run
+     ------------------------------------------------------------------ */
+  initGL();
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
+  canvas.addEventListener('webglcontextrestored', function () { initGL(); canvas.width = 0; resize(); });
+  applyScene(true);
+  setMode('idle');
+  resize();
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe($('column'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+
+  var lastFrame = performance.now();
+  function frame(now) {
+    var dt = clamp((now - lastFrame) / 1000, 0, 1); lastFrame = now;
+    anim += dt * (calm ? 0.35 : 1);
+    if (mode !== 'paused' && !frozen) wclock += dt;
+    tick(dt);
+    if (mode === 'leadin' || mode === 'running' || mode === 'paused') { showSession(); drawLive(wclock - T0, ui.word === 'Hold'); }
+    draw();
+    /* if the device is struggling, soften the picture rather than the timing */
+    if (gl && !dev && dt > 0.045 && dt < 0.5) { if (++slow > 45 && quality > 0.5) { quality *= 0.8; slow = 0; resize(); } }
+    else if (slow > 0) slow--;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  if (dev) window.ola = {
+    plan: plan,
+    freeze: function (on) { frozen = on; },
+    begin: begin,
+    seek: function (ts) {             // jump to a moment of the session, for checking the picture
+      T0 = wclock - ts; nextAmbient = T0 + TOTAL + 0.4; marks = [];
+      waves = plan.map(function (c, i) {
+        var w = { T: T0 + c.t, inh: c.inh, hold: c.hold, exh: c.exh, dur: c.dur, size: c.size, foam: c.foam, power: c.power, seed: 5 + i * 3.71 };
+        w.marked = wclock >= w.T + w.inh;
+        if (w.marked) { marks.unshift({ pos: w.size, seed: w.seed + 0.03 * w.inh, lobe: lobeOf(w.size), born: w.T + w.inh }); if (marks.length > 3) marks.length = 3; }
+        return w;
+      });
+      ui.cycle = 0; ui.last = {}; setMode(ts < 0 ? 'leadin' : 'running');
+      tick(0);
+      var s = Math.max(ts, 0);
+      chop = s < 60 ? mix(1, 0.2, smooth(s / 60)) : s < 240 ? 0.2 : mix(0.2, 0.42, smooth((s - 240) / 30));
+      power = smooth((s - 240) / 30); light = smooth(s / 80) + smooth((s - 222) / 62);
+    },
+    state: function () { return { mode: mode, ts: wclock - T0, level: S.level, geo: geo, quality: quality, gl: !!gl, chop: chop, power: power, light: light }; }
+  };
+})();
+</script>
+</body>
+</html>

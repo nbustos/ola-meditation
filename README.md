@@ -1,0 +1,64 @@
+# Ola Meditation
+
+A five-minute breathing meditation paced by waves washing onto a beach.
+Breathe in as the water runs up the sand, hold while it rests, breathe out as it drains back to sea.
+
+Everything lives in `index.html`. There is no build step and nothing to install.
+
+## The session
+
+| Minute | Stage | Breath (in, hold, out, hold) | What the water does |
+| --- | --- | --- | --- |
+| 1 | Slow down | Seven breaths growing from 5 s to 12 s, from an ordinary breath (1.6, 0.4, 2.0) with a 1.1 s pause after the exhale to 4, 2, 4 with a 2 s pause | Grey dawn, restless surface, short quick laps that lengthen |
+| 2 to 4 | Become one | 4, 2, 4, then a hold after the exhale that grows from 2 s to 3.7 s over fourteen breaths | First warm sun, even water, the same long wave each time, resting out at sea on the second hold |
+| 5 | Gain control | One breath easing in, then three of 4, 1, 6, 3.7 | Clear morning, a stronger break, a longer run up the sand and a long draw back |
+
+The last 1.6 seconds are a rest, so the session ends at exactly 5:00.
+Four quiet seconds come before the first breath and are not counted.
+
+Under the cue word, a large breath curve scrolls past a fixed dot: the dot rises as you breathe in, rests and glows through the hold, falls as you breathe out, and rests and glows again at the bottom through the hold after the exhale, with the next few breaths visible ahead.
+The small line below it is the whole session drawn as one trace, with a marker showing where you are.
+
+## Controls
+
+- **Begin** starts the session. The pause button is in the top corner.
+- **Space** or **Enter** starts, pauses and resumes. **Esc** ends the session.
+- **EN ES FR** in the top corner switches the language of every page between English, Spanish and French. It shows on the start and finish screens and on the other pages, remembers your choice, and follows your browser language the first time.
+- The sun and moon button switches between a day beach and a night beach. It follows your device setting until you choose.
+- The screen stays awake during a session on browsers that allow it, and the session pauses if you switch away.
+
+## Put it online with GitHub Pages
+
+1. Push these files to a public repository.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose `main` and `/ (root)`, and save.
+4. After a minute or two the site is live at `https://<your-username>.github.io/<repository-name>/`.
+
+## Change the timing
+
+The breath plan is the first block of the script in `index.html`:
+
+```js
+// each breath is [inhale, hold, exhale, hold after the exhale] in seconds
+var NATURAL    = [1.6, 0.4, 2.0, 8 / 7];  // where minute 1 starts
+var STEADY     = [4, 2, 4, 2];            // where minute 2 starts
+var STEADY_END = [4, 2, 4, 2 + 12 / 7];   // where minute 4 ends
+var FINAL      = [4, 1, 6, 2 + 12 / 7];   // where minute 5 arrives
+var SLOWING_BREATHS = 7;
+var STEADY_BREATHS  = 14;
+var FINAL_RAMP = [1 / 2, 1, 1, 1];
+```
+
+The stages start at 0:00, 1:00 and 4:00. If you change the breath lengths, change the breath counts so each stage still fills its minutes.
+
+## Files
+
+- `index.html` is the landing page and meditation: page, styles, script and the WebGL shader that draws the shore.
+- `on-the-breath.html` is a short essay on why breathing sits between automatic and deliberate control, with sources. The landing page links to it.
+- `styles.html` is an overview of breathing techniques grouped by what they are for (slowing down, steady focus, waking up), each with a 20-second breath curve, what the research says and care notes. Its curves come from the SVG paths in the page and are examples, not measured paces.
+- `lang.js` holds the language switch and every Spanish and French translation. Keep it next to the pages.
+- `icon.png` is the home-screen icon.
+
+## Change or add a translation
+
+Text on the pages stays in English in the HTML. Elements that can be translated carry a `data-t` attribute (or `data-t-attr="aria-label"` for an attribute). In `lang.js`, the `TEXT` table maps the English text to `[Spanish, French]`, for example `"Begin": ["Comenzar", "Commencer"]`. A number in braces such as `{4}` stands for a source link. If an entry is missing, the English shows. When you edit English text on a page, edit its key in `lang.js` to match. Strings set by the script, such as the cue words, use `olaLang.t("English text")` and need an entry in the same table. In the browser console, `olaLang.missing()` lists any text on the current page that has no translation. The source lists keep each paper's original title and are not translated.

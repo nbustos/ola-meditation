@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t>On the Breath</title>
+<meta data-t-attr="content" name="description" content="Why breathing is the body's one steady rhythm that you can also steer, and how Ola Meditation uses it.">
+<meta name="theme-color" content="#245c69">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8d6bd'/%3E%3Cpath d='M0 0h64v26c-9 7-17-5-32 2S9 21 0 30z' fill='%2333707b'/%3E%3Cpath d='M0 30c9-9 17 5 32-2s23 5 32-2' fill='none' stroke='%23fff8ec' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap">
+<script>
+/* Use the day or night beach chosen on the meditation page, before first paint. */
+try { var s = localStorage.getItem('ola-scene'); if (s === 'day' || s === 'night') document.documentElement.setAttribute('data-scene', s); } catch (e) {}
+</script>
+<style>
+/* Layout: a long single column that begins at the water's edge. A sea-coloured band
+   with the title sits over a foam line, and the essay runs down the sand beneath it. */
+:root {
+  --bg: #e3d6c2;
+  --ink: #153b43;
+  --ink-soft: rgba(21, 59, 67, .78);
+  --rule: rgba(21, 59, 67, .2);
+  --tint: rgba(21, 59, 67, .06);
+  --on-sea: #f6f3ea;
+  --sea-1: #245c69;
+  --sea-2: #2d727d;
+  --sea-3: #7fb8b2;
+  --foam: #fff8ec;
+  --dry: #cdbb9f;
+  --water: #1f6b7a;
+  --pulse: #a8475d;
+  --btn-bg: #153b43;
+  --btn-fg: #f6f3ea;
+  --font: "Jost", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+    --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5; --dry: #3b404c;
+    --water: #7cc1d1; --pulse: #e592a5; --btn-bg: #e6ecf2; --btn-fg: #16202b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+  --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5; --dry: #3b404c;
+  --water: #7cc1d1; --pulse: #e592a5; --btn-bg: #e6ecf2; --btn-fg: #16202b;
+  color-scheme: dark;
+}
+/* The scene toggle wins over the system setting, both ways. */
+:root[data-scene="day"] {
+  --bg: #e3d6c2; --ink: #153b43; --ink-soft: rgba(21, 59, 67, .78); --rule: rgba(21, 59, 67, .2); --tint: rgba(21, 59, 67, .06);
+  --on-sea: #f6f3ea; --sea-1: #245c69; --sea-2: #2d727d; --sea-3: #7fb8b2; --foam: #fff8ec; --dry: #cdbb9f;
+  --water: #1f6b7a; --pulse: #a8475d; --btn-bg: #153b43; --btn-fg: #f6f3ea;
+  color-scheme: light;
+}
+:root[data-scene="night"] {
+  --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+  --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5; --dry: #3b404c;
+  --water: #7cc1d1; --pulse: #e592a5; --btn-bg: #e6ecf2; --btn-fg: #16202b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 1.1875rem; line-height: 1.65; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---- the band at the top */
+.hero {
+  position: relative; color: var(--on-sea);
+  background: linear-gradient(180deg, var(--sea-1) 0%, var(--sea-2) 62%, var(--sea-3) 100%);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: 62rem; margin: 0 auto; padding-top: .625rem; padding-bottom: 0;
+}
+.brand { text-decoration: none; font-size: 1.375rem; font-weight: 400; letter-spacing: .01em; line-height: 1; padding: .75rem .25rem; }
+.brand span { font-size: .875rem; letter-spacing: .04em; opacity: .85; margin-left: .2em; }
+.top-end { display: flex; align-items: center; gap: .125rem; }
+.icon {
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: inherit; cursor: pointer;
+}
+.icon svg { width: 1.375rem; height: 1.375rem; display: block; }
+@media (hover: hover) { .icon:hover { background: color-mix(in srgb, var(--on-sea) 16%, transparent); } }
+.hero-in { max-width: 38rem; margin: 0 auto; padding-top: clamp(2.5rem, 9vh, 5rem); padding-bottom: clamp(5rem, 12vh, 7rem); }
+.hero-in h1 {
+  margin: 0; font-weight: 200; letter-spacing: -.025em; line-height: .95; text-wrap: balance;
+  font-size: clamp(3.5rem, 15vw, 6.75rem);
+}
+.stand { margin: 1.5rem 0 0; font-size: clamp(1.25rem, 3.6vw, 1.5rem); line-height: 1.45; font-weight: 300; max-width: 30ch; }
+.edge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 3.25rem; display: block; }
+.edge .land { fill: var(--bg); }
+.edge .foam { fill: none; stroke: var(--foam); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* ---- the essay */
+.essay { padding-top: 1.5rem; padding-bottom: 2rem; }
+.col { max-width: 38rem; margin: 0 auto; }
+section { margin: 0 auto; }
+.essay section + section { margin-top: 3.5rem; }
+h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 300; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+h3 { margin: 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; }
+p { margin: 0 0 1.125rem; }
+p:last-child { margin-bottom: 0; }
+.ref { font-size: .72em; line-height: 0; vertical-align: super; margin-left: .1em; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.ref a { padding: 0 .12em; }
+.ref a:hover { text-decoration: underline; }
+
+/* figures sit a little wider than the text */
+figure { margin: 2.25rem auto; max-width: 52rem; }
+figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); max-width: 38rem; }
+
+/* figure 1: the line from automatic to deliberate */
+.bar {
+  position: relative; height: 1.125rem; border-radius: 999px;
+  background: linear-gradient(90deg, var(--sea-1) 0%, var(--sea-2) 32%, var(--sea-3) 46%, var(--foam) 50%, var(--dry) 54%, var(--dry) 100%);
+}
+.bar::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.5rem; height: 1.5rem; margin: -.75rem 0 0 -.75rem;
+  border-radius: 50%; background: var(--bg); border: 3px solid var(--ink);
+}
+.ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-size: .9375rem; color: var(--ink-soft); letter-spacing: .02em; }
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem 2rem; margin-top: 1.75rem; }
+.cols > div { min-width: 0; }
+.cols ul { margin: .5rem 0 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.5; }
+.cols li { padding: .125rem 0; }
+.cols .mid { text-align: center; }
+.cols .mid h3 { font-size: 1.5rem; font-weight: 400; }
+.cols .mid p { margin: .375rem 0 0; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-soft); }
+.cols > div:last-child { text-align: right; }
+
+/* figure 2: breath and heart rate */
+.rsa svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rsa .grid { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rsa .line { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rsa .br { stroke: var(--water); }
+.rsa .hr { stroke: var(--pulse); }
+.legend { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .5rem; font-size: 1.0625rem; line-height: 1.4; }
+.legend li { display: flex; align-items: baseline; gap: .75rem; }
+.legend i { flex: none; width: 1.75rem; height: 4px; border-radius: 2px; transform: translateY(-.2em); }
+.legend .br i { background: var(--water); }
+.legend .hr i { background: var(--pulse); }
+
+/* the session, as a real sequence of minutes */
+.stages { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.stages li { display: grid; grid-template-columns: 8.5rem 1fr; gap: .25rem 1.5rem; padding: 1.125rem 0; border-bottom: 1px solid var(--rule); }
+.stages h3 { font-size: 1.1875rem; }
+.stages .when { display: block; margin-top: .125rem; font-size: .9375rem; font-weight: 400; color: var(--ink-soft); letter-spacing: .02em; }
+.stages p { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+
+.go {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 2rem;
+  height: 3.25rem; padding: 0 2rem; border-radius: 999px; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); font-weight: 500; font-size: 1.0625rem; letter-spacing: .03em; line-height: 1;
+  transition: transform .15s ease;
+}
+.go:active { transform: scale(.97); }
+.go:focus-visible { outline-color: var(--ink); }
+
+.care { margin-top: 2.5rem; padding: 1.125rem 1.25rem; background: var(--tint); border-radius: 10px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+
+.sources { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.sources h2 { font-size: 1.375rem; font-weight: 400; margin-bottom: .75rem; }
+.sources ol { margin: 0; padding: 0 0 0 1.5rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+.sources li { padding: .3125rem 0 .3125rem .25rem; }
+.sources li:target { color: var(--ink); background: var(--tint); border-radius: 4px; }
+.sources a { overflow-wrap: anywhere; }
+
+footer { padding-top: 2rem; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem); }
+footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (max-width: 40rem) {
+  .cols { grid-template-columns: 1fr; gap: 1.5rem; }
+  .cols .mid, .cols > div:last-child { text-align: left; }
+  .cols .mid { padding: 1.125rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stages li { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top gutter">
+    <a data-t class="brand" href="index.html">Ola <span>meditation</span></a>
+    <div class="top-end"><span data-lang-slot></span>
+      <button class="icon" id="scene" type="button" aria-label="Switch to night">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneGlyph" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hero-in gutter">
+    <h1 data-t>On the Breath</h1>
+    <p data-t class="stand">Breathing keeps you steady without being asked. It is also something you can do on purpose, which makes it a handle on the rest of the body.</p>
+  </div>
+  <svg class="edge" viewBox="0 0 720 52" preserveAspectRatio="none" aria-hidden="true">
+    <path class="land" d="M0 30 C90 8 170 8 250 28 S410 50 500 26 S640 6 720 24 L720 53 L0 53 Z"/>
+    <path class="foam" d="M0 30 C90 8 170 8 250 28 S410 50 500 26 S640 6 720 24"/>
+  </svg>
+</header>
+
+<main class="essay gutter">
+
+  <section class="col" id="steady">
+    <h2 data-t>Keeping steady</h2>
+    <p data-t>Your body holds a handful of things inside narrow limits. Temperature, blood pressure, the acidity of the blood and the balance of oxygen and carbon dioxide all have to stay in range from one minute to the next. Staying in range is called homeostasis, and almost all of it happens without you. The autonomic nervous system speeds and slows the heart, widens and narrows blood vessels and moves food through the gut, and none of it asks for your attention.</p>
+    <p data-t>Breathing belongs to this system too. A cluster of cells in the brainstem called the preBötzinger complex sets the rhythm of each breath, asleep or awake.<span class="ref"><a href="#src-1">1</a></span> Sensors in the neck and the brainstem read the carbon dioxide in your blood, and the acidity it brings, and feed that back to the rhythm. At rest, carbon dioxide tells you when to breathe far more than oxygen does.<span class="ref"><a href="#src-1">1</a></span> Each breath is a small correction to the chemistry of the blood. Breathe faster and carbon dioxide falls. Breathe slower and it rises.</p>
+  </section>
+
+  <section class="col" id="middle">
+    <h2 data-t>The one in the middle</h2>
+    <p data-t>Most of what the autonomic system runs is out of your reach. You cannot order your heart to slow down or your gut to hurry up. At the other end are the things you do on purpose, like reaching, speaking and walking, which start when you decide to.</p>
+    <p data-t>Breathing sits between the two. It carries on by itself through sleep, and the muscles that do it are the only skeletal muscles that stay active in every state of sleep and waking.<span class="ref"><a href="#src-1">1</a></span> They are the same kind of muscle the motor cortex commands for any deliberate movement, and it commands them whenever you speak, sing, sigh on purpose or hold your breath.<span class="ref"><a href="#src-2">2</a></span> The automatic drive and the deliberate one reach the breathing muscles by separate routes that meet in the spinal cord.<span class="ref"><a href="#src-3">3</a></span> You can hold your breath for a while. You cannot hold it forever, because the chemistry keeps pushing back.</p>
+  </section>
+
+  <figure class="dial" aria-labelledby="dial-cap">
+    <div class="bar" aria-hidden="true"></div>
+    <div class="ends" aria-hidden="true"><span data-t>Automatic</span><span data-t>Deliberate</span></div>
+    <div class="cols">
+      <div>
+        <h3 data-t>Runs itself</h3>
+        <ul><li data-t>Heartbeat</li><li data-t>Digestion</li><li data-t>Blood vessel width</li><li data-t>Hormone release</li></ul>
+      </div>
+      <div class="mid">
+        <h3 data-t>Breathing</h3>
+        <p data-t>Runs itself, and takes orders.</p>
+      </div>
+      <div>
+        <h3 data-t>Done on purpose</h3>
+        <ul><li data-t>Reaching</li><li data-t>Speaking</li><li data-t>Walking</li></ul>
+      </div>
+    </div>
+    <figcaption data-t id="dial-cap">Most functions sit at one end of the line. Breathing sits in the middle and answers to both.</figcaption>
+  </figure>
+
+  <section class="col" id="feeling">
+    <p data-t>Feeling reaches the breath too. The central amygdala sends signals directly into the preBötzinger complex, which may be one way fear turns up as gasping, breath-holding or fast, shallow breathing.<span class="ref"><a href="#src-2">2</a></span> Three things meet in the breath: the chemistry of your body, your emotional state and your intent.</p>
+  </section>
+
+  <section class="col" id="handle">
+    <h2 data-t>Why the handle works</h2>
+    <p data-t>Because you can set the rhythm of your breathing, you can reach into systems that you cannot reach directly. The clearest example is the heart.</p>
+    <p data-t>Your heart does not keep a fixed rate. It speeds up a little as you breathe in and slows as you breathe out. This is called respiratory sinus arrhythmia, and it is normal. The vagus nerve, the main parasympathetic brake on the heart, acts on it mainly during the exhale.<span class="ref"><a href="#src-4">4</a></span> That is one reason practices that lengthen the exhale tend to feel settling. Researchers note that the swing can also grow with longer exhales for reasons that have nothing to do with the vagus nerve, so the full mechanism is still being worked out.<span class="ref"><a href="#src-4">4</a></span></p>
+  </section>
+
+  <figure class="rsa" aria-labelledby="rsa-cap">
+    <svg data-t-attr="aria-label" viewBox="0 0 720 200" role="img" aria-label="Two wave lines. The breath line rises with each inhale and falls with each exhale. The heart rate line rises and falls in step with it, just behind.">
+      <path class="grid" d="M0 82H720 M0 188H720"/>
+      <path class="line hr" d="M0 79.1 L4 80.6 L8 81.5 L12 82.0 L16 82.0 L20 82.0 L24 82.0 L28 82.0 L32 82.0 L36 82.0 L40 82.0 L44 81.9 L48 81.4 L52 80.3 L56 78.7 L60 76.6 L64 74.1 L68 71.1 L72 67.8 L76 64.3 L80 60.5 L84 56.6 L88 52.6 L92 48.6 L96 44.7 L100 41.0 L104 37.5 L108 34.3 L112 31.4 L116 28.9 L120 26.9 L124 25.4 L128 24.5 L132 24.0 L136 24.0 L140 24.0 L144 24.0 L148 24.0 L152 24.0 L156 24.0 L160 24.0 L164 24.1 L168 24.6 L172 25.7 L176 27.3 L180 29.4 L184 31.9 L188 34.9 L192 38.2 L196 41.7 L200 45.5 L204 49.4 L208 53.4 L212 57.4 L216 61.3 L220 65.0 L224 68.5 L228 71.7 L232 74.6 L236 77.1 L240 79.1 L244 80.6 L248 81.5 L252 82.0 L256 82.0 L260 82.0 L264 82.0 L268 82.0 L272 82.0 L276 82.0 L280 82.0 L284 81.9 L288 81.4 L292 80.3 L296 78.7 L300 76.6 L304 74.1 L308 71.1 L312 67.8 L316 64.3 L320 60.5 L324 56.6 L328 52.6 L332 48.6 L336 44.7 L340 41.0 L344 37.5 L348 34.3 L352 31.4 L356 28.9 L360 26.9 L364 25.4 L368 24.5 L372 24.0 L376 24.0 L380 24.0 L384 24.0 L388 24.0 L392 24.0 L396 24.0 L400 24.0 L404 24.1 L408 24.6 L412 25.7 L416 27.3 L420 29.4 L424 31.9 L428 34.9 L432 38.2 L436 41.7 L440 45.5 L444 49.4 L448 53.4 L452 57.4 L456 61.3 L460 65.0 L464 68.5 L468 71.7 L472 74.6 L476 77.1 L480 79.1 L484 80.6 L488 81.5 L492 82.0 L496 82.0 L500 82.0 L504 82.0 L508 82.0 L512 82.0 L516 82.0 L520 82.0 L524 81.9 L528 81.4 L532 80.3 L536 78.7 L540 76.6 L544 74.1 L548 71.1 L552 67.8 L556 64.3 L560 60.5 L564 56.6 L568 52.6 L572 48.6 L576 44.7 L580 41.0 L584 37.5 L588 34.3 L592 31.4 L596 28.9 L600 26.9 L604 25.4 L608 24.5 L612 24.0 L616 24.0 L620 24.0 L624 24.0 L628 24.0 L632 24.0 L636 24.0 L640 24.0 L644 24.1 L648 24.6 L652 25.7 L656 27.3 L660 29.4 L664 31.9 L668 34.9 L672 38.2 L676 41.7 L680 45.5 L684 49.4 L688 53.4 L692 57.4 L696 61.3 L700 65.0 L704 68.5 L708 71.7 L712 74.6 L716 77.1 L720 79.1"/>
+      <path class="line br" d="M0 188.0 L4 188.0 L8 188.0 L12 188.0 L16 188.0 L20 188.0 L24 187.6 L28 186.6 L32 184.8 L36 182.4 L40 179.3 L44 175.7 L48 171.7 L52 167.2 L56 162.3 L60 157.3 L64 152.1 L68 146.9 L72 141.7 L76 136.7 L80 131.9 L84 127.5 L88 123.5 L92 120.0 L96 117.1 L100 114.8 L104 113.2 L108 112.2 L112 112.0 L116 112.0 L120 112.0 L124 112.0 L128 112.0 L132 112.0 L136 112.0 L140 112.0 L144 112.4 L148 113.4 L152 115.2 L156 117.6 L160 120.7 L164 124.3 L168 128.3 L172 132.8 L176 137.7 L180 142.7 L184 147.9 L188 153.1 L192 158.3 L196 163.3 L200 168.1 L204 172.5 L208 176.5 L212 180.0 L216 182.9 L220 185.2 L224 186.8 L228 187.8 L232 188.0 L236 188.0 L240 188.0 L244 188.0 L248 188.0 L252 188.0 L256 188.0 L260 188.0 L264 187.6 L268 186.6 L272 184.8 L276 182.4 L280 179.3 L284 175.7 L288 171.7 L292 167.2 L296 162.3 L300 157.3 L304 152.1 L308 146.9 L312 141.7 L316 136.7 L320 131.9 L324 127.5 L328 123.5 L332 120.0 L336 117.1 L340 114.8 L344 113.2 L348 112.2 L352 112.0 L356 112.0 L360 112.0 L364 112.0 L368 112.0 L372 112.0 L376 112.0 L380 112.0 L384 112.4 L388 113.4 L392 115.2 L396 117.6 L400 120.7 L404 124.3 L408 128.3 L412 132.8 L416 137.7 L420 142.7 L424 147.9 L428 153.1 L432 158.3 L436 163.3 L440 168.1 L444 172.5 L448 176.5 L452 180.0 L456 182.9 L460 185.2 L464 186.8 L468 187.8 L472 188.0 L476 188.0 L480 188.0 L484 188.0 L488 188.0 L492 188.0 L496 188.0 L500 188.0 L504 187.6 L508 186.6 L512 184.8 L516 182.4 L520 179.3 L524 175.7 L528 171.7 L532 167.2 L536 162.3 L540 157.3 L544 152.1 L548 146.9 L552 141.7 L556 136.7 L560 131.9 L564 127.5 L568 123.5 L572 120.0 L576 117.1 L580 114.8 L584 113.2 L588 112.2 L592 112.0 L596 112.0 L600 112.0 L604 112.0 L608 112.0 L612 112.0 L616 112.0 L620 112.0 L624 112.4 L628 113.4 L632 115.2 L636 117.6 L640 120.7 L644 124.3 L648 128.3 L652 132.8 L656 137.7 L660 142.7 L664 147.9 L668 153.1 L672 158.3 L676 163.3 L680 168.1 L684 172.5 L688 176.5 L692 180.0 L696 182.9 L700 185.2 L704 186.8 L708 187.8 L712 188.0 L716 188.0 L720 188.0"/>
+    </svg>
+    <ul class="legend">
+      <li class="br"><i></i><span data-t>Breath. In as the line rises, out as it falls.</span></li>
+      <li class="hr"><i></i><span data-t>Heart rate. Faster as you breathe in, slower as you breathe out.</span></li>
+    </ul>
+    <figcaption data-t id="rsa-cap">An illustration of the pattern, not measured data.</figcaption>
+  </figure>
+
+  <section class="col" id="resonance">
+    <p data-t>At about six breaths a minute, roughly ten seconds a breath, the swings in heart rate and blood pressure line up with the breath and grow large. This is called resonance. In biofeedback research the strongest effect is usually near six breaths a minute, though the best rate differs from person to person.<span class="ref"><a href="#src-4">4</a></span> Breathing at that pace has been shown to raise baroreflex gain, the sensitivity of the reflex that steadies blood pressure from beat to beat.<span class="ref"><a href="#src-4">4</a></span></p>
+    <p data-t>The link runs up into the brain as well. In mice, about 175 neurons on each side of the breathing centre connect it to the locus coeruleus, a hub that helps set how alert the brain is. When researchers removed those neurons, the animals kept breathing normally but spent less time exploring and more time calmly grooming.<span class="ref"><a href="#src-5">5</a></span> The authors suggested that the pace and regularity of breathing help tell the brain how alert to be. Whether people use the same circuit is not known.</p>
+    <p data-t>In people the evidence is earlier. In a 2023 trial of 108 adults, five minutes of daily practice for a month improved mood in every group. The breathing groups gained more positive mood and a bigger drop in breathing rate than the mindfulness group, and cyclic sighing, two inhales followed by a long exhale, stood out.<span class="ref"><a href="#src-6">6</a></span> The trial was small and exploratory, so it points in a direction without settling the question.</p>
+  </section>
+
+  <section class="col" id="steering">
+    <h2 data-t>Steering for the task</h2>
+    <p data-t>The useful part is that you choose the setting. In general, slow breathing with a long exhale leans toward calm and recovery, and quicker breathing leans toward alertness.<span class="ref"><a href="#src-4">4</a></span><span class="ref"><a href="#src-5">5</a></span> Neither is better. The skill is matching the breath to what comes next, whether that is settling before sleep, steadying yourself before a hard conversation or waking up before a long drive.</p>
+    <p data-t>Because breathing is automatic, you never have to keep it up. When you stop steering, the brainstem takes the rhythm back.</p>
+  </section>
+
+  <section class="col" id="ola">
+    <h2 data-t>How Ola uses this</h2>
+    <p data-t>Ola Meditation turns the breath into water. A wave reaches the shore as you breathe in, rests while you hold and draws back as you breathe out. The five minutes follow the same arc as the argument above.</p>
+    <ol class="stages">
+      <li>
+        <h3 data-t>Slow down<span class="when">Minute 1</span></h3>
+        <p data-t>You begin at an ordinary pace and each breath runs a little longer than the last. Starting where you already are lets you settle into the new rhythm instead of jumping into it.</p>
+      </li>
+      <li>
+        <h3 data-t>Become one<span class="when">Minutes 2 to 4</span></h3>
+        <p data-t>Four seconds in, two held, four out, then a rest at the bottom that grows a little each breath. That works out to between four and five breaths a minute, a little slower than the six a minute where research usually finds the strongest effect. The breath and the water move together.</p>
+      </li>
+      <li>
+        <h3 data-t>Gain control<span class="when">Minute 5</span></h3>
+        <p data-t>The exhale stretches to six seconds and the waves break harder. This is where you steer the longest part of the breath yourself.</p>
+      </li>
+    </ol>
+    <p data-t style="margin-top:1.25rem">For specific techniques, such as resonance breathing, cyclic sighing and box breathing, and what the research says about each, see <a href="styles.html">Styles</a>.</p>
+    <a data-t class="go" href="index.html">Go to the beach</a>
+    <p data-t class="care">This page explains how breathing works and is not medical advice. If slow breathing or holding your breath makes you dizzy or uncomfortable, return to normal breathing. If you have a heart or lung condition, ask your clinician before trying breath holds.</p>
+  </section>
+
+  <section class="col sources" id="sources">
+    <h2 data-t>Sources</h2>
+    <ol>
+      <li id="src-1">Del Negro CA, Funk GD, Feldman JL. Breathing matters. <em>Nature Reviews Neuroscience</em> 19, 351 to 367 (2018). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6636643">pmc.ncbi.nlm.nih.gov/articles/PMC6636643</a></li>
+      <li id="src-2">Schottelkotte KM, Crone SA. Forebrain control of breathing: anatomy and potential functions. <em>Frontiers in Neurology</em> 13, 1041887 (2022). <a href="https://doi.org/10.3389/fneur.2022.1041887">doi.org/10.3389/fneur.2022.1041887</a></li>
+      <li id="src-3">Neuroscience Research Australia. Studies of voluntary and involuntary control of human breathing. <a href="https://neura.edu.au/project/studies-voluntary-involuntary-control-human-breathing">neura.edu.au</a></li>
+      <li id="src-4">Lehrer PM, Gevirtz R. Heart rate variability biofeedback: how and why does it work? <em>Frontiers in Psychology</em> 5, 756 (2014). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929">pmc.ncbi.nlm.nih.gov/articles/PMC4104929</a></li>
+      <li id="src-5">Yackle K, et al. Breathing control center neurons that promote arousal in mice. <em>Science</em> 355, 1411 to 1415 (2017). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5505554">pmc.ncbi.nlm.nih.gov/articles/PMC5505554</a></li>
+      <li id="src-6">Balban MY, et al. Brief structured respiration practices enhance mood and reduce physiological arousal. <em>Cell Reports Medicine</em> 4, 100895 (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">pmc.ncbi.nlm.nih.gov/articles/PMC9873947</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="gutter"><div class="col"><a data-t href="index.html">Back to the beach</a><a data-t href="styles.html">Styles</a></div></footer>
+
+<script src="lang.js"></script>
+<script>
+(function () {
+  var L = window.olaLang || { t: function (k) { return k; }, onChange: function () {} };
+  var root = document.documentElement, btn = document.getElementById('scene'), glyph = document.getElementById('sceneGlyph');
+  var moon = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z';
+  var sun = 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z';
+  var chosen = root.getAttribute('data-scene');
+  function night() {
+    if (chosen) return chosen === 'night';
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function apply() {
+    var n = night();
+    glyph.setAttribute('d', n ? sun : moon);
+    btn.setAttribute('aria-label', L.t(n ? 'Switch to day' : 'Switch to night'));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', n ? '#07121d' : '#245c69');
+  }
+  btn.addEventListener('click', function () {
+    chosen = night() ? 'day' : 'night';
+    root.setAttribute('data-scene', chosen);
+    try { localStorage.setItem('ola-scene', chosen); } catch (e) {}
+    apply();
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  }
+  apply();
+  L.onChange(apply);
+})();
+</script>
+</body>
+</html>
