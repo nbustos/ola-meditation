@@ -377,7 +377,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
      ------------------------------------------------------------------ */
   /* what each voice should be doing at session time ts, 0 to 1 (pure, so it can be tested) */
   function audioAt(ts) {
-    var p = { rush: 0, rushF: 350, crash: 0, draw: 0, drawF: 1500, bed: 0.3 };
+    var p = { rush: 0, rushF: 350, crash: 0, crashF: 2200, draw: 0, drawF: 1500, bed: 0.3 };
     if (ts < 0 || ts >= plan.breathEnd || ts < plan[0].t) return p;
     var i = 0; while (i < plan.length - 1 && ts >= plan[i + 1].t) i++;
     var c = plan[i], u = ts - c.t, v = 0.45 + 0.55 * c.size;     // smaller waves are quieter
@@ -385,18 +385,19 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     if (u < c.inh) {                                             // breathing in: the swell builds
       var x = u / c.inh;
       p.rush = v * (0.1 + 0.9 * smoothstep(x)); p.rushF = 350 + 1300 * x;
-      p.crash = v * 0.3 * smoothstep((x - 0.75) / 0.25);         // the break begins just before the hold
+      p.crash = v * 0.25 * smoothstep((x - 0.7) / 0.3);          // a low, soft break begins just before the hold
       p.bed = 0.35 + 0.25 * x;
-    } else if (u < c.inh + c.hold) {                             // hold: it breaks and fizzes out
-      var sh = u - c.inh;
-      p.crash = v * Math.exp(-sh / 1.0);
-      p.rushF = 1650; p.bed = 0.6;
-    } else if (u < c.inh + c.hold + c.exh) {                     // breathing out: it draws back
-      var y = (u - c.inh - c.hold) / c.exh;
-      p.draw = v * 0.85 * Math.sin(Math.PI * Math.pow(y, 0.75));
-      p.drawF = 1500 - 1150 * y;
-      p.crash = v * 0.22 * Math.exp(-(u - c.inh) / 1.6) * (1 - y);
-      p.bed = 0.6 - 0.3 * y;
+    } else if (u < c.inh + c.hold + c.exh) {                     // hold and exhale: the swell breaks softly and drifts away
+      var s = u - c.inh, drift = Math.exp(-s / 1.6);
+      p.rush = v * 0.9 * drift; p.rushF = 550 + 1100 * drift;    // the inhale's sound keeps going, darker and quieter
+      p.crash = v * 0.6 * Math.exp(-s / 1.7); p.crashF = 800 + 1400 * Math.exp(-s / 1.2);
+      p.bed = 0.6;
+      if (s >= c.hold) {                                         // breathing out: it draws back
+        var y = (s - c.hold) / c.exh;
+        p.draw = v * 0.85 * Math.sin(Math.PI * Math.pow(y, 0.75));
+        p.drawF = 1500 - 1150 * y;
+        p.bed = 0.6 - 0.3 * y;
+      }
     }                                                            // hold after the exhale: only the faint sea
     return p;
   }
@@ -444,20 +445,20 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     }
     /* the graph: four voices into one soft master */
     function build(c) {
-      var nz = { pink: noise(c, 'pink'), white: noise(c, 'white'), brown: noise(c, 'brown') };
+      var nz = { pink: noise(c, 'pink'), brown: noise(c, 'brown') };
       var m = c.createGain(); m.gain.value = 0;
       var soft = filter(c, 'lowpass', 6500, 0.5);
       m.connect(soft); soft.connect(c.destination);
       var n = { m: m };
       n.rushF = filter(c, 'bandpass', 350, 0.5); n.rushG = c.createGain(); n.rushG.gain.value = 0;
       voice(c, nz.pink, [n.rushF, n.rushG]).connect(m);
-      var fizzG = c.createGain(); fizzG.gain.value = 0.75;
-      [[5.3, 0.14], [8.9, 0.1], [13.7, 0.07]].forEach(function (o) {     // an uneven fizz, like foam popping
+      var fizzG = c.createGain(); fizzG.gain.value = 0.9;
+      [[0.7, 0.07], [1.3, 0.05]].forEach(function (o) {                  // a slow, barely-there ripple in the foam
         var osc = c.createOscillator(), depth = c.createGain(); osc.frequency.value = o[0]; depth.gain.value = o[1];
         osc.connect(depth); depth.connect(fizzG.gain); osc.start();
       });
-      n.crashG = c.createGain(); n.crashG.gain.value = 0;
-      voice(c, nz.white, [filter(c, 'highpass', 800, 0.5), filter(c, 'lowpass', 5200, 0.5), fizzG, n.crashG]).connect(m);
+      n.crashG = c.createGain(); n.crashG.gain.value = 0; n.crashF = filter(c, 'lowpass', 2200, 0.4);
+      voice(c, nz.pink, [filter(c, 'highpass', 160, 0.5), n.crashF, fizzG, n.crashG]).connect(m);
       n.drawF = filter(c, 'lowpass', 1500, 0.6); n.drawG = c.createGain(); n.drawG.gain.value = 0;
       voice(c, nz.pink, [n.drawF, n.drawG]).connect(m);
       n.bedG = c.createGain(); n.bedG.gain.value = 0;
@@ -467,8 +468,8 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     /* aim every voice at p, easing there so nothing ever steps */
     function aim(n, p, master, when) {
       var go = function (param, value, tau) { param.setTargetAtTime(value, when, tau); };
-      go(n.rushG.gain, p.rush * 0.85, 0.1); go(n.rushF.frequency, p.rushF, 0.15);
-      go(n.crashG.gain, p.crash * 0.8, 0.09);
+      go(n.rushG.gain, p.rush * 0.85, 0.12); go(n.rushF.frequency, p.rushF, 0.2);
+      go(n.crashG.gain, p.crash * 1.0, 0.18); go(n.crashF.frequency, p.crashF, 0.2);
       go(n.drawG.gain, p.draw * 0.3, 0.12); go(n.drawF.frequency, p.drawF, 0.15);
       go(n.bedG.gain, p.bed * 0.12, 0.4);
       go(n.m.gain, master, master > 0 ? 0.6 : 0.25);
