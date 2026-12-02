@@ -19,6 +19,12 @@ Four more quiet seconds come before the clock starts and are not counted.
 Under the cue word, a large breath curve scrolls past a fixed dot: the dot rises as you breathe in, rests and glows through the hold, falls as you breathe out, and rests and glows again at the bottom through the hold after the exhale, with the next few breaths visible ahead.
 The small line below it is the whole session drawn as one trace, with a marker showing where you are.
 
+## Sound
+
+Soft ocean waves follow the breath, made on the spot from filtered noise (no audio files). The swell builds as you breathe in, breaks gently as you hold, and draws back as you breathe out. During the quiet start and the hold after the exhale only a very faint sea remains. Sound starts when you press Begin, because browsers do not allow it earlier. The speaker button in the top corner turns it off and on and remembers your choice. Headphones help; on an iPhone the ring/silent switch can mute web audio.
+
+The shape of the sound is the `audioAt` function in the script (what each voice does at each moment of the breath); the loudness of each voice is in `aim`.
+
 ## Controls
 
 - **Begin** starts the session. The pause button is in the top corner.
