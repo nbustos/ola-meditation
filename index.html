@@ -181,7 +181,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
   <header class="bar">
     <p data-t class="mark">Ola <span>meditation</span></p>
     <div class="bar-end">
-      <span class="clock" id="clock" role="timer" aria-label="Time left">5:00</span>
+      <span class="clock" id="clock" role="timer" aria-label="Time left">5:13</span>
       <span data-lang-slot></span>
       <button class="icon" id="scene" type="button" aria-label="Switch to night">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneGlyph" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -259,13 +259,15 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
      1. The breath plan. Edit these numbers to change the session.
      Each breath is [inhale, hold, exhale] in seconds.
      ------------------------------------------------------------------ */
-  var TOTAL = 300;                  // five minutes
+  var TOTAL = 300;                  // set from the plan below: a little over five minutes
+  var REST = 1.64;                  // stillness after the last breath
   var LEAD_IN = 4;                  // quiet seconds before the first breath (not counted)
   /* Each breath is [inhale, hold, exhale, hold after the exhale] in seconds. */
-  var NATURAL    = [1.6, 0.4, 2.0, 8 / 7];  // where minute 1 starts: an ordinary breath, then a pause of 1.1 s
-  var STEADY     = [4, 2, 4, 2];            // where minute 2 starts
-  var STEADY_END = [4, 2, 4, 2 + 12 / 7];   // where minute 4 ends: the hold after the exhale has grown to 3.7 s
-  var FINAL      = [4, 1, 6, 2 + 12 / 7];   // where minute 5 arrives
+  var MORE = 0.5;                   // extra seconds added to every hold after the exhale (2026-12-02)
+  var NATURAL    = [1.6, 0.4, 2.0, 8 / 7 + MORE];  // where minute 1 starts: an ordinary breath, then a pause of 1.6 s
+  var STEADY     = [4, 2, 4, 2 + MORE];            // where minute 2 starts
+  var STEADY_END = [4, 2, 4, 2 + 12 / 7 + MORE];   // where minute 4 ends: the hold after the exhale has grown to 4.2 s
+  var FINAL      = [4, 1, 6, 2 + 12 / 7 + MORE];   // where minute 5 arrives
   var SLOWING_BREATHS = 7;          // 7 breaths growing evenly from 5.14 s to 12 s fill minute 1 exactly
   var SETTLE_BREATHS = 2;           // the first 2 of those (11.4 s) are left blank, so minute 1 opens with stillness
   var STEADY_BREATHS  = 14;         // 14 breaths growing evenly from 12 s to 13.7 s fill minutes 2 to 4 exactly
@@ -287,14 +289,25 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
       add(0, NATURAL, STEADY, k, mix(0.34, 0.78, k), mix(0.5, 0.8, k), 0);
       if (i < SETTLE_BREATHS) plan.pop();   // keep the time, drop the breath: a quiet start
     }
-    t = 60;
+    plan.s2 = t;                    // where minute 2 begins
     for (var j = 0; j < STEADY_BREATHS; j++) add(1, STEADY, STEADY_END, j / (STEADY_BREATHS - 1), 0.78, 0.8, 0);
-    t = 240;
+    plan.s3 = t;                    // where minute 5 begins
     FINAL_RAMP.forEach(function (g) { add(2, STEADY_END, FINAL, g, mix(0.78, 1, g), mix(0.8, 1.05, g), g); });
-    plan.breathEnd = t;             // 298.4 s; the rest is stillness
+    plan.breathEnd = t;             // the rest is stillness
+    TOTAL = t + REST;
     return plan;
   }
   var plan = buildPlan();
+
+  /* the arc of the session as a function of time: restless water, then even, then strong */
+  function arcFor(s) {
+    var S2 = plan.s2, S3 = plan.s3;
+    return {
+      chop: s < S2 ? mix(1, 0.2, smooth(s / S2)) : s < S3 ? 0.2 : mix(0.2, 0.42, smooth((s - S3) / 30)),
+      power: smooth((s - S3) / 30),
+      light: smooth(s / 80) + smooth((s - (TOTAL - 78)) / 62)
+    };
+  }
 
   /* ------------------------------------------------------------------
      2. Waves. Each breath is one wave: a swell line travels in from the
@@ -413,9 +426,8 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     var chopGoal = 0.6, powerGoal = 0, lightGoal = 0;
     if (mode === 'running' || mode === 'paused' || mode === 'leadin') {
       var s = Math.max(ts, 0);
-      chopGoal = s < 60 ? mix(1, 0.2, smooth(s / 60)) : s < 240 ? 0.2 : mix(0.2, 0.42, smooth((s - 240) / 30));
-      powerGoal = smooth((s - 240) / 30);
-      lightGoal = smooth(s / 80) + smooth((s - 222) / 62);
+      var arcNow = arcFor(s);
+      chopGoal = arcNow.chop; powerGoal = arcNow.power; lightGoal = arcNow.light;
     } else if (mode === 'done') { chopGoal = 0.3; lightGoal = 2; }
     var ease = 1 - Math.exp(-dt / 1.4);
     chop += (chopGoal - chop) * ease; power += (powerGoal - power) * ease; light += (lightGoal - light) * ease;
@@ -723,7 +735,7 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
     stage(c.stage);
     if (mode === 'paused') { say('Paused', 400); return; }
     say(word, 450);
-    var into = ts - (c.stage === 0 ? plan[0].t : c.stage === 1 ? 60 : 240);
+    var into = ts - (c.stage === 0 ? plan[0].t : c.stage === 1 ? plan.s2 : plan.s3);
     hint(word === 'Rest' ? 'Let your breath find its own pace.' : into < 10 ? HINTS[c.stage] : '');
   }
 
@@ -876,6 +888,8 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
       d += (ts ? 'L' : 'M') + ts.toFixed(1) + ' ' + (27 - a * 23).toFixed(2);
     }
     $('arcAhead').setAttribute('d', d); $('arcBeen').setAttribute('d', d);
+    $('arc').firstElementChild.setAttribute('viewBox', '0 0 ' + TOTAL.toFixed(2) + ' 30');
+    $('stages').style.gridTemplateColumns = plan.s2.toFixed(2) + 'fr ' + (plan.s3 - plan.s2).toFixed(2) + 'fr ' + (TOTAL - plan.s3).toFixed(2) + 'fr';
   })();
 
   /* ------------------------------------------------------------------
@@ -921,8 +935,8 @@ noscript p { position: fixed; inset: auto 0 0; margin: 0; padding: 1.25rem; back
       ui.cycle = 0; ui.last = {}; setMode(ts < 0 ? 'leadin' : 'running');
       tick(0);
       var s = Math.max(ts, 0);
-      chop = s < 60 ? mix(1, 0.2, smooth(s / 60)) : s < 240 ? 0.2 : mix(0.2, 0.42, smooth((s - 240) / 30));
-      power = smooth((s - 240) / 30); light = smooth(s / 80) + smooth((s - 222) / 62);
+      var arcSeek = arcFor(s);
+      chop = arcSeek.chop; power = arcSeek.power; light = arcSeek.light;
     },
     state: function () { return { mode: mode, ts: wclock - T0, level: S.level, geo: geo, quality: quality, gl: !!gl, chop: chop, power: power, light: light }; }
   };

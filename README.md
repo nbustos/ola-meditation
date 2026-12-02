@@ -9,11 +9,11 @@ Everything lives in `index.html`. There is no build step and nothing to install.
 
 | Minute | Stage | Breath (in, hold, out, hold) | What the water does |
 | --- | --- | --- | --- |
-| 1 | Slow down | The first 11 seconds are quiet (the two shortest breaths of a seven-breath ramp are left blank), then five breaths growing from 7.4 s to 12 s, from 2.4, 0.9, 2.7 with a 1.7 s pause after the exhale to 4, 2, 4 with a 2 s pause | Grey dawn, calm surface at first, then restless short laps that lengthen |
-| 2 to 4 | Become one | 4, 2, 4, then a hold after the exhale that grows from 2 s to 3.7 s over fourteen breaths | First warm sun, even water, the same long wave each time, resting out at sea on the second hold |
-| 5 | Gain control | One breath easing in, then three of 4, 1, 6, 3.7 | Clear morning, a stronger break, a longer run up the sand and a long draw back |
+| 1 | Slow down | The first 12 seconds are quiet (the two shortest breaths of a seven-breath ramp are left blank), then five breaths growing from 7.9 s to 12.5 s, from 2.4, 0.9, 2.7 with a 1.9 s pause after the exhale to 4, 2, 4 with a 2.5 s pause | Grey dawn, calm surface at first, then restless short laps that lengthen |
+| 2 to 4 | Become one | 4, 2, 4, then a hold after the exhale that grows from 2.5 s to 4.2 s over fourteen breaths | First warm sun, even water, the same long wave each time, resting out at sea on the second hold |
+| 5 | Gain control | One breath easing in, then three of 4, 1, 6, 4.2 | Clear morning, a stronger break, a longer run up the sand and a long draw back |
 
-The last 1.6 seconds are a rest, so the session ends at exactly 5:00.
+The last 1.6 seconds are a rest. The holds after the exhale were lengthened by half a second on 2026-12-02, so the whole session runs about 5 minutes 12 seconds (the `MORE` setting in the script; the clock and the session line adjust by themselves).
 Four more quiet seconds come before the clock starts and are not counted.
 
 Under the cue word, a large breath curve scrolls past a fixed dot: the dot rises as you breathe in, rests and glows through the hold, falls as you breathe out, and rests and glows again at the bottom through the hold after the exhale, with the next few breaths visible ahead.
