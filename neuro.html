@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t>Neuro</title>
+<meta data-t-attr="content" name="description" content="The neuroscience of mindfulness and meditation: the brain networks involved, every kind of measure used to study them, and how strong the evidence is.">
+<meta name="theme-color" content="#245c69">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8d6bd'/%3E%3Cpath d='M0 0h64v26c-9 7-17-5-32 2S9 21 0 30z' fill='%2333707b'/%3E%3Cpath d='M0 30c9-9 17 5 32-2s23 5 32-2' fill='none' stroke='%23fff8ec' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap">
+<script>
+/* Use the day or night beach chosen on the meditation page, before first paint. */
+try { var s = localStorage.getItem('ola-scene'); if (s === 'day' || s === 'night') document.documentElement.setAttribute('data-scene', s); } catch (e) {}
+</script>
+<style>
+/* Layout: the same shoreline band as the other pages, then the brain map, the attention loop,
+   kinds of meditation, and a catalogue of measures with an evidence label on each. */
+:root {
+  --bg: #e3d6c2;
+  --ink: #153b43;
+  --ink-soft: rgba(21, 59, 67, .78);
+  --rule: rgba(21, 59, 67, .2);
+  --tint: rgba(21, 59, 67, .06);
+  --on-sea: #f6f3ea;
+  --sea-1: #245c69;
+  --sea-2: #2d727d;
+  --sea-3: #7fb8b2;
+  --foam: #fff8ec;
+  --c-slow: #1f6b7a;
+  --c-steady: #4a7f5e;
+  --c-wake: #a85f17;
+  --g-1: #245c69;
+  --g-2: #4f9a82;
+  --g-3: #e0a24a;
+  --btn-bg: #153b43;
+  --btn-fg: #f6f3ea;
+  --font: "Jost", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+    --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5;
+    --c-slow: #7cc1d1; --c-steady: #8cc8a4; --c-wake: #f0b45f; --g-1: #12384a; --g-2: #3c8a78; --g-3: #e8ad57;
+    --btn-bg: #e6ecf2; --btn-fg: #16202b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+  --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5;
+  --c-slow: #7cc1d1; --c-steady: #8cc8a4; --c-wake: #f0b45f; --g-1: #12384a; --g-2: #3c8a78; --g-3: #e8ad57;
+  --btn-bg: #e6ecf2; --btn-fg: #16202b;
+  color-scheme: dark;
+}
+/* The scene toggle wins over the system setting, both ways. */
+:root[data-scene="day"] {
+  --bg: #e3d6c2; --ink: #153b43; --ink-soft: rgba(21, 59, 67, .78); --rule: rgba(21, 59, 67, .2); --tint: rgba(21, 59, 67, .06);
+  --on-sea: #f6f3ea; --sea-1: #245c69; --sea-2: #2d727d; --sea-3: #7fb8b2; --foam: #fff8ec;
+  --c-slow: #1f6b7a; --c-steady: #4a7f5e; --c-wake: #a85f17; --g-1: #245c69; --g-2: #4f9a82; --g-3: #e0a24a;
+  --btn-bg: #153b43; --btn-fg: #f6f3ea;
+  color-scheme: light;
+}
+:root[data-scene="night"] {
+  --bg: #232832; --ink: #e6ecf2; --ink-soft: rgba(230, 236, 242, .76); --rule: rgba(230, 236, 242, .22); --tint: rgba(230, 236, 242, .07);
+  --on-sea: #e3ebf2; --sea-1: #07121d; --sea-2: #0f2a3a; --sea-3: #2f5d6e; --foam: #cfdae5;
+  --c-slow: #7cc1d1; --c-steady: #8cc8a4; --c-wake: #f0b45f; --g-1: #12384a; --g-2: #3c8a78; --g-3: #e8ad57;
+  --btn-bg: #e6ecf2; --btn-fg: #16202b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 1.1875rem; line-height: 1.65; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---- the band at the top */
+.hero {
+  position: relative; color: var(--on-sea);
+  background: linear-gradient(180deg, var(--sea-1) 0%, var(--sea-2) 62%, var(--sea-3) 100%);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: 62rem; margin: 0 auto; padding-top: .625rem;
+}
+.brand { text-decoration: none; font-size: 1.375rem; font-weight: 400; letter-spacing: .01em; line-height: 1; padding: .75rem .25rem; }
+.brand span { font-size: .875rem; letter-spacing: .04em; opacity: .85; margin-left: .2em; }
+.top-end { display: flex; align-items: center; gap: .125rem; }
+.icon {
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: inherit; cursor: pointer;
+}
+.icon svg { width: 1.375rem; height: 1.375rem; display: block; }
+@media (hover: hover) { .icon:hover { background: color-mix(in srgb, var(--on-sea) 16%, transparent); } }
+.hero-in { max-width: 38rem; margin: 0 auto; padding-top: clamp(2.5rem, 9vh, 5rem); padding-bottom: clamp(5rem, 12vh, 7rem); }
+.hero-in h1 { margin: 0; font-weight: 200; letter-spacing: -.025em; line-height: .95; text-wrap: balance; font-size: clamp(3.5rem, 15vw, 6.75rem); }
+.stand { margin: 1.5rem 0 0; font-size: clamp(1.25rem, 3.6vw, 1.5rem); line-height: 1.45; font-weight: 300; max-width: 30ch; }
+.edge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 3.25rem; display: block; }
+.edge .land { fill: var(--bg); }
+.edge .foam { fill: none; stroke: var(--foam); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* ---- text */
+.essay { padding-top: 1.5rem; padding-bottom: 2rem; }
+.col { max-width: 38rem; margin: 0 auto; }
+.essay > section + section, .essay > figure + section { margin-top: 3.5rem; }
+h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 300; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+h3 { margin: 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; }
+p { margin: 0 0 1.125rem; }
+p:last-child { margin-bottom: 0; }
+.ref { font-size: .72em; line-height: 0; vertical-align: super; margin-left: .1em; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.ref a { padding: 0 .12em; }
+.ref a:hover { text-decoration: underline; }
+.lede { color: var(--ink-soft); }
+
+.go {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 1.5rem;
+  height: 3.25rem; padding: 0 2rem; border-radius: 999px; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); font-weight: 500; font-size: 1.0625rem; letter-spacing: .03em; line-height: 1;
+  transition: transform .15s ease;
+}
+.go:active { transform: scale(.97); }
+.go:focus-visible { outline-color: var(--ink); }
+.more { display: inline-block; margin: 1.5rem 0 0 1.5rem; padding: .75rem 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+
+.match { list-style: none; margin: 1.25rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.match li { display: grid; grid-template-columns: 12rem 1fr; gap: .25rem 1.5rem; padding: .875rem 0; border-bottom: 1px solid var(--rule); font-size: 1.0625rem; line-height: 1.5; }
+.match b { font-weight: 500; }
+
+.care { margin-top: 2.5rem; padding: 1.125rem 1.25rem; background: var(--tint); border-radius: 10px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+
+.sources { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.sources h2 { font-size: 1.375rem; font-weight: 400; margin-bottom: .75rem; }
+.sources ol { margin: 0; padding: 0 0 0 1.5rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+.sources li { padding: .3125rem 0 .3125rem .25rem; }
+.sources li:target { color: var(--ink); background: var(--tint); border-radius: 4px; }
+.sources a { overflow-wrap: anywhere; }
+
+footer { padding-top: 2rem; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem); }
+footer .col { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (max-width: 40rem) { .match li { grid-template-columns: 1fr; } }
+/* ---- neuro: colours by network, shared by the brain map, the loop and the timescale chart */
+:root { --c-feel: #a3483f; }
+:root[data-scene="day"] { --c-feel: #a3483f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-scene="day"]) { --c-feel: #f09a8c; } }
+:root[data-theme="dark"]:not([data-scene="day"]), :root[data-scene="night"] { --c-feel: #f09a8c; }
+.ctl { --c: var(--c-steady); } .sal { --c: var(--c-slow); } .dmn { --c: var(--c-wake); } .lim { --c: var(--c-feel); } .brt { --c: var(--ink); }
+figure { margin: 3.5rem auto 0; max-width: 58rem; }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+.wide { max-width: 58rem; margin-left: auto; margin-right: auto; }
+.do { color: var(--ink-soft); }
+.mapgrid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; }
+.brain { width: 100%; height: auto; display: block; }
+.brain path { stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.brain .cortex { fill: color-mix(in srgb, var(--foam) 50%, var(--bg)); }
+.brain .stem, .brain .cereb { fill: color-mix(in srgb, var(--ink) 9%, var(--bg)); }
+.brain .fol { stroke: color-mix(in srgb, var(--ink) 22%, transparent); }
+.brain .call { stroke: color-mix(in srgb, var(--ink) 20%, transparent); stroke-width: 15; }
+.brain .r { fill: var(--c); } .brain .dash { fill: var(--bg); stroke: var(--c); stroke-width: 3; stroke-dasharray: 6 5; }
+.brain text { font: 500 17px var(--font); fill: var(--bg); text-anchor: middle; } .brain text:nth-child(3) { fill: var(--c-slow); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-scene="day"]) .brain .cortex { fill: color-mix(in srgb, var(--ink) 7%, var(--bg)); } }
+:root[data-scene="night"] .brain .cortex { fill: color-mix(in srgb, var(--ink) 7%, var(--bg)); }
+.regs { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.regs li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem; }
+.regs i { font-style: normal; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--bg); font-size: .9375rem; font-weight: 500; line-height: 1; }
+.regs b { display: block; font-weight: 500; font-size: 1.0625rem; line-height: 1.6rem; }
+.regs span { display: block; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+.key { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; font-size: 1rem; }
+.key i { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; background: var(--c); margin-right: .5rem; }
+.essay > .loop { margin-top: 1.75rem; }
+.loop ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+.loop li { position: relative; padding: 1rem 1.125rem; border-radius: 12px; background: color-mix(in srgb, var(--c) 15%, transparent); }
+.loop li + li::before { content: ""; position: absolute; left: -1.2rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.25rem; border: solid var(--ink-soft); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.loop b { display: block; font-weight: 500; font-size: 1.1875rem; line-height: 1.3; } .loop span { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+.loop .back { display: block; width: 100%; height: 2.125rem; margin-top: .375rem; } .loop .back path { fill: none; stroke: var(--ink-soft); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 2 6; stroke-linecap: round; }
+.loop figcaption { text-align: center; margin-top: .25rem; }
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; margin-top: 2.25rem; }
+.kinds article { padding-top: 1rem; border-top: 1px solid var(--rule); }
+.kinds h3 { font-size: 1.25rem; font-weight: 400; margin-bottom: .5rem; }
+.kinds p { font-size: 1.0625rem; line-height: 1.5; margin-bottom: .625rem; }
+#mind h3 { margin: 2rem 0 .375rem; font-size: 1.25rem; font-weight: 500; }
+.essay > .times { margin-top: 2rem; }
+.times h3 { margin-bottom: 1rem; }
+.row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: .3rem 0; font-size: 1rem; line-height: 1.3; }
+.track { position: relative; height: 1rem; border-radius: 999px; background: var(--tint); }
+.track i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--c-slow); }
+.axis .track { background: none; height: 1.5rem; } .axis em { position: absolute; font-style: normal; font-size: .9375rem; color: var(--ink-soft); transform: translateX(-50%); white-space: nowrap; } .axis em:first-child { transform: none; }
+.grp { margin-top: 2.75rem; } .gh { font-size: clamp(1.375rem, 4vw, 1.625rem); font-weight: 300; margin-bottom: .75rem; }
+.m { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: .5rem 2.5rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+h4 { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.mb p { font-size: 1.0625rem; line-height: 1.55; margin-bottom: .5rem; } .mb p:last-child { margin-bottom: 0; }
+.tag { --c: var(--ink-soft); display: inline-flex; align-items: center; gap: .5rem; margin-top: .375rem; font-size: .9375rem; line-height: 1.3; color: var(--ink-soft); }
+.tag::before { content: ""; flex: none; width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid var(--c); }
+.tag.ok { --c: var(--c-steady); } .tag.ok::before { background: var(--c); }
+.tag.mix { --c: var(--c-wake); } .tag.mix::before { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); }
+.tag.early { --c: var(--c-slow); } .tag.no { --c: var(--c-feel); } .tag.no::before { background: linear-gradient(45deg, transparent 42%, var(--c) 42% 58%, transparent 58%); }
+.tag.sup::before { border-style: dotted; }
+.ask { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.ask b { display: block; font-weight: 500; } .ask span { display: block; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 52rem) {
+  .mapgrid { grid-template-columns: minmax(0, 1fr); } .brain { max-width: 27rem; margin: 0 auto; }
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loop ol { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .loop li { padding: .75rem 1rem; }
+  .loop li + li::before { left: 50%; top: -1.05rem; margin: 0 0 0 -.25rem; transform: rotate(135deg); } .loop .back { display: none; } .loop figcaption { text-align: left; margin-top: 1rem; }
+}
+@media (max-width: 40rem) {
+  .kinds, .ask, .m { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .4rem 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top gutter">
+    <a data-t class="brand" href="index.html">Ola <span>meditation</span></a>
+    <div class="top-end"><span data-lang-slot></span>
+      <button class="icon" id="scene" type="button" aria-label="Switch to night">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneGlyph" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hero-in gutter">
+    <h1 data-t>Neuro</h1>
+    <p data-t class="stand">What meditation does in the brain, how scientists measure it, and how sure they are.</p>
+  </div>
+  <svg class="edge" viewBox="0 0 720 52" preserveAspectRatio="none" aria-hidden="true">
+    <path class="land" d="M0 30 C90 8 170 8 250 28 S410 50 500 26 S640 6 720 24 L720 53 L0 53 Z"/>
+    <path class="foam" d="M0 30 C90 8 170 8 250 28 S410 50 500 26 S640 6 720 24"/>
+  </svg>
+</header>
+
+<main class="essay gutter">
+
+  <section class="col" id="short">
+    <h2 data-t>The short version</h2>
+    <p data-t>Meditation is a family of practices, and the brain treats them differently. While people practise, scanners and electrodes pick up real changes in the networks that steer attention, sense the body and wander off into thought.<span class="ref"><a href="#src-1">1</a></span></p>
+    <p data-t>What lasts after practice is less certain. Training brings modest gains on tests of attention and working memory.<span class="ref"><a href="#src-2">2</a></span> The popular claim that eight weeks reshapes the brain did not hold up in the largest controlled study.<span class="ref"><a href="#src-3">3</a></span></p>
+  </section>
+
+  <figure class="map">
+    <h2 data-t id="map-h">The parts involved</h2>
+    <div class="mapgrid">
+      <svg class="brain" viewBox="0 0 480 390" role="img" aria-labelledby="map-h">
+        <path class="stem" d="M238 236 C246 262 254 292 256 322 C258 346 262 364 270 382 L304 382 C304 352 304 322 306 296 C308 274 300 252 290 236 Z"/>
+        <path class="cereb" d="M312 262 C340 248 392 246 412 266 C430 286 412 320 376 328 C342 334 312 318 308 294 C306 280 306 268 312 262 Z"/>
+        <path class="fol" d="M318 282 C346 272 384 272 412 284 M320 300 C346 292 380 294 402 304"/>
+        <path class="cortex" d="M48 204 C36 140 74 74 150 46 C236 16 346 24 404 86 C446 132 450 196 422 236 C408 254 376 250 350 246 C326 244 306 246 290 252 C272 278 236 290 196 288 C158 286 132 272 124 252 C92 252 56 240 48 204 Z"/>
+        <path class="fol" d="M96 92 C112 104 108 124 92 136 M158 52 C166 76 158 92 142 102 M232 32 C232 58 246 70 236 90 M304 40 C296 64 312 78 302 98 M372 70 C356 86 368 104 354 118 M428 146 C408 146 402 160 386 160 M418 206 C398 198 386 206 370 200 M70 172 C86 176 92 190 84 206"/>
+        <path class="call" d="M142 196 C136 150 172 128 230 126 C290 124 334 146 332 188"/>
+        <circle class="r sal" cx="122" cy="142" r="17"/><circle class="r ctl" cx="164" cy="80" r="17"/><circle class="r dmn" cx="82" cy="216" r="17"/><circle class="r dmn" cx="364" cy="160" r="17"/><circle class="r sal dash" cx="214" cy="190" r="17"/><circle class="r lim" cx="172" cy="256" r="17"/><circle class="r lim" cx="228" cy="252" r="17"/><circle class="r brt" cx="281" cy="346" r="17"/>
+        <g class="num"><text x="164" y="86">1</text><text x="122" y="148">2</text><text x="214" y="196">3</text><text x="82" y="222">4</text><text x="364" y="166">5</text><text x="172" y="262">6</text><text x="228" y="258">7</text><text x="281" y="352">8</text></g>
+      </svg>
+      <ol class="regs">
+        <li class="ctl"><i aria-hidden="true">1</i><div><b data-t>Lateral prefrontal cortex</b><span data-t>Holds a goal in mind and steers attention back to it.</span></div></li>
+        <li class="sal"><i aria-hidden="true">2</i><div><b data-t>Anterior cingulate cortex</b><span data-t>Notices conflict, such as a mind that has drifted.</span></div></li>
+        <li class="sal"><i aria-hidden="true">3</i><div><b data-t>Insula</b><span data-t>Senses the inside of the body. It is folded out of sight, deep in the side of the brain.</span></div></li>
+        <li class="dmn"><i aria-hidden="true">4</i><div><b data-t>Medial prefrontal cortex</b><span data-t>Thinks about oneself.</span></div></li>
+        <li class="dmn"><i aria-hidden="true">5</i><div><b data-t>Posterior cingulate cortex</b><span data-t>Hub of the default mode network, busy when the mind wanders.</span></div></li>
+        <li class="lim"><i aria-hidden="true">6</i><div><b data-t>Amygdala</b><span data-t>Flags what matters emotionally.</span></div></li>
+        <li class="lim"><i aria-hidden="true">7</i><div><b data-t>Hippocampus</b><span data-t>Memory and context.</span></div></li>
+        <li class="brt"><i aria-hidden="true">8</i><div><b data-t>Breathing centre</b><span data-t>Sets the rhythm of the breath, as described in <a href="on-the-breath.html">On the Breath</a>.</span></div></li>
+      </ol>
+    </div>
+    <ul class="key"><li class="ctl"><i></i><span data-t>Control network</span></li><li class="sal"><i></i><span data-t>Salience network</span></li><li class="dmn"><i></i><span data-t>Default mode network</span></li><li class="lim"><i></i><span data-t>Emotion and memory</span></li><li class="brt"><i></i><span data-t>Breath</span></li></ul>
+    <figcaption data-t>A schematic of the brain cut down the middle, facing left. Positions are approximate, and regions 1 and 3 really sit toward the side.</figcaption>
+  </figure>
+
+  <section class="col" id="attention">
+    <h2 data-t>One minute of attention</h2>
+    <p data-t>Try to follow the breath and the mind soon leaves. In one study, fourteen experienced meditators lay in a scanner, followed their breath and pressed a button each time they caught themselves wandering. Working outward from each press, the researchers found a different network at each step.<span class="ref"><a href="#src-4">4</a></span></p>
+  </section>
+
+  <figure class="loop">
+    <ol>
+      <li class="dmn"><b data-t>Wandering</b><span data-t>Default mode network</span></li>
+      <li class="sal"><b data-t>Noticing</b><span data-t>Salience network</span></li>
+      <li class="ctl"><b data-t>Returning</b><span data-t>Control network</span></li>
+      <li class="ctl"><b data-t>Staying</b><span data-t>Control network, front of the brain</span></li>
+    </ol>
+    <svg class="back" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M350 2 C350 40 50 40 50 6"/></svg>
+    <figcaption data-t>Then the mind drifts and the loop starts again. Noticing is part of the practice, not a failure of it.</figcaption>
+  </figure>
+
+  <section class="wide" id="kinds">
+    <div class="col">
+    <h2 data-t>Kinds of meditation, kinds of brain activity</h2>
+    <p data-t>A review of 78 imaging studies found that the common styles leave distinguishable patterns. A few areas turned up across several of them, among them the insula and the anterior cingulate, but overlap was the exception.<span class="ref"><a href="#src-1">1</a></span> A 2026 meta-analysis of 34 fMRI studies and 700 people covered the same four main styles.<span class="ref"><a href="#src-5">5</a></span></p>
+    </div>
+    <div class="kinds">
+      <article><h3 data-t>Focused attention</h3><p data-t class="do">Rest on one object, often the breath, and return when you drift.</p><p data-t>Areas for deliberate control become more active, and parts of the default mode network quieten.<span class="ref"><a href="#src-1">1</a></span></p></article>
+      <article><h3 data-t>Open monitoring</h3><p data-t class="do">Let sounds, feelings and thoughts come and go without following any of them.</p><p data-t>Involves areas that watch over thought and action, along with the insula.<span class="ref"><a href="#src-1">1</a></span></p></article>
+      <article><h3 data-t>Loving-kindness and compassion</h3><p data-t class="do">Bring someone to mind and wish them well, then widen the circle.</p><p data-t>Involves areas for body sensation and for feeling with others.<span class="ref"><a href="#src-1">1</a></span></p></article>
+      <article><h3 data-t>Mantra</h3><p data-t class="do">Repeat a word or phrase, aloud or silently.</p><p data-t>Involves areas that plan speech and movement.<span class="ref"><a href="#src-1">1</a></span></p></article>
+      <article><h3 data-t>Non-dual awareness</h3><p data-t class="do">Rest in awareness itself, without dividing it into watcher and watched.</p><p data-t>Too few studies to describe a reliable pattern.<span class="ref"><a href="#src-1">1</a></span></p></article>
+      <article><h3 data-t>Deep absorption</h3><p data-t class="do">Advanced states called jhanas, and rare moments when awareness seems to stop.</p><p data-t>Studied in detail in single, highly trained people, so the findings may not apply to anyone else.<span class="ref"><a href="#src-6">6</a></span><span class="ref"><a href="#src-7">7</a></span></p></article>
+    </div>
+  </section>
+
+  <section class="col" id="mind">
+    <h2 data-t>What changes in the mind</h2>
+    <h3 data-t>Attention and memory</h3>
+    <p data-t>Pooling 111 randomised trials with 9,538 people new to meditation, researchers found small to moderate gains in attention, working memory accuracy and self-control. The gains shrank when the comparison group also did something active, and processing speed and memory for events did not improve.<span class="ref"><a href="#src-2">2</a></span></p>
+    <h3 data-t>Emotion</h3>
+    <p data-t>Electrodes deep in the brain give the closest view. Eight people with epilepsy, all new to meditation, listened to ten minutes of guided loving-kindness practice. Fast gamma activity rose in the amygdala and hippocampus, and the length of beta and gamma bursts shifted.<span class="ref"><a href="#src-8">8</a></span> Breath-focused attention can also calm the amygdala's response to upsetting pictures, as <a href="on-the-breath.html#emotion">On the Breath</a> describes.</p>
+    <h3 data-t>The sense of self</h3>
+    <p data-t>The default mode network is active in self-focused thought, which is why its quietening draws so much interest. Training seems to change how it talks to other networks even at rest. Across trials with 430 people, its hub in the posterior cingulate became slightly more connected to the salience network.<span class="ref"><a href="#src-9">9</a></span> Another meta-analysis, using different studies, found stronger links inside the default mode network and weaker ones to the control network.<span class="ref"><a href="#src-10">10</a></span></p>
+    <h3 data-t>Pain</h3>
+    <p data-t>After four 20-minute sessions, healthy volunteers who learned mindfulness rated painful heat as milder than those given a placebo cream, a sham meditation or an audiobook. Their scans showed less of the brain pattern that tracks pain itself, while the placebo cream worked through a different pattern.<span class="ref"><a href="#src-11">11</a></span> Whether this carries over to chronic pain needs its own tests.</p>
+  </section>
+
+  <section class="col" id="measures">
+    <h2 data-t>How it is measured</h2>
+    <p data-t>No single instrument sees meditation whole. Some are fast and blurry, others sharp and slow, and some only make sense over months. That is why one study can report a change and the next, with a different tool, can miss it.</p>
+  </section>
+
+  <figure class="times">
+    <h3 data-t>The span of time each measure can catch</h3>
+    <div class="tl">
+      <div class="row"><span data-t>Brain waves (EEG, MEG)</span><div class="track"><i style="left:0.0%;width:57.3%"></i></div></div>
+      <div class="row"><span data-t>Electrodes inside the brain</span><div class="track"><i style="left:0.0%;width:57.3%"></i></div></div>
+      <div class="row"><span data-t>Tests and tasks</span><div class="track"><i style="left:18.2%;width:39.1%"></i></div></div>
+      <div class="row"><span data-t>Heart, breath and skin</span><div class="track"><i style="left:27.3%;width:44.5%"></i></div></div>
+      <div class="row"><span data-t>Blood flow (fMRI)</span><div class="track"><i style="left:30.0%;width:30.0%"></i></div></div>
+      <div class="row"><span data-t>Brain chemistry (PET, MRS)</span><div class="track"><i style="left:50.0%;width:12.7%"></i></div></div>
+      <div class="row"><span data-t>Hormones and immune signals</span><div class="track"><i style="left:52.7%;width:37.3%"></i></div></div>
+      <div class="row"><span data-t>Questionnaires</span><div class="track"><i style="left:43.6%;width:51.9%"></i></div></div>
+      <div class="row"><span data-t>Brain structure (MRI)</span><div class="track"><i style="left:80.0%;width:20.0%"></i></div></div>
+      <div class="row axis" aria-hidden="true"><span></span><div class="track"><em data-t style="left:0.0%">ms</em><em data-t style="left:27.3%">second</em><em data-t style="left:59.6%">hour</em><em data-t style="left:80.0%">week</em><em data-t style="left:95.5%">year</em></div></div>
+    </div>
+    <figcaption data-t>Approximate ranges. Each step along the scale is many times longer than the one before.</figcaption>
+  </figure>
+
+  <section class="wide cat" id="catalogue">
+    <div class="col">
+    <h2 data-t>Every kind of measure, and what it has shown</h2>
+    <p data-t>The label beside each measure is this page's reading of the evidence for a meditation effect, not an official grade.</p>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">Electricity and magnetism</h3>
+      <article class="m"><div class="mh"><h4 data-t>Brain rhythms (EEG)</h4><span data-t class="tag ok">Fairly consistent</span></div><div class="mb"><p data-t class="do">Electrodes on the scalp pick up the shared rhythm of large groups of neurons.</p><p data-t>Across 56 papers, mindfulness most often went with stronger alpha and theta waves, sometimes read as relaxed alertness. Beta, delta and gamma showed no steady pattern.<span class="ref"><a href="#src-12">12</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Gamma in long-term practitioners</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">The fastest rhythm EEG usually tracks. Tension in scalp muscles can imitate it.</p><p data-t>In 2004, eight long-term Buddhist practitioners produced strong, synchronised gamma during compassion practice. They averaged 49 years old and the student comparison group 21, so age and way of life may play a part.<span class="ref"><a href="#src-13">13</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Responses to events (ERPs)</h4><span data-t class="tag no">Little sign so far</span></div><div class="mb"><p data-t class="do">EEG averaged around a moment, such as a tone or a mistake, to show the brain reacting step by step.</p><p data-t>For the brain's response to its own mistakes, a meta-analysis of 16 studies found no good evidence of a mindfulness effect.<span class="ref"><a href="#src-14">14</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Magnetic fields (MEG)</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">Reads the magnetic side of the same signals. As fast as EEG, and better at saying where they come from.</p><p data-t>In twelve monks averaging over 15,000 hours of practice, brain signals grew more complex in both focused and open meditation than at rest.<span class="ref"><a href="#src-15">15</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Electrodes inside the brain</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">Recorded only in people who already have implants for medical reasons. Very precise, very few people.</p><p data-t>The loving-kindness study described above is a rare example.<span class="ref"><a href="#src-8">8</a></span></p></div></article>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">Blood flow and energy</h3>
+      <article class="m"><div class="mh"><h4 data-t>Activity during practice (fMRI)</h4><span data-t class="tag ok">Fairly consistent</span></div><div class="mb"><p data-t class="do">Follows oxygen in the blood, which rises a few seconds after neurons get busy.</p><p data-t>Medium-sized effects on average, though the reviewers raised many concerns about study methods.<span class="ref"><a href="#src-1">1</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Connections between regions (resting fMRI)</h4><span data-t class="tag mix">Mixed</span></div><div class="mb"><p data-t class="do">Looks for regions whose activity rises and falls together.</p><p data-t>Changes around the default mode network appear repeatedly, but their direction depends on the study.<span class="ref"><a href="#src-9">9</a></span><span class="ref"><a href="#src-10">10</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Blood supply and fuel (ASL, PET, SPECT)</h4><span data-t class="tag mix">Mixed</span></div><div class="mb"><p data-t class="do">Measures how much blood or sugar each region uses, averaged over minutes.</p><p data-t>After 18 months of training in older adults, blood flow in two target regions leaned in meditation's favour, but not beyond what chance could explain.<span class="ref"><a href="#src-16">16</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Light through the skull (fNIRS)</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">A cap shines near-infrared light to follow blood oxygen near the surface. It works sitting up, in a quiet room.</p><p data-t>Better suited to real practice than a loud scanner, but it cannot reach deep regions such as the amygdala.</p></div></article>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">Structure</h3>
+      <article class="m"><div class="mh"><h4 data-t>Grey matter (MRI)</h4><span data-t class="tag no">Little sign so far</span></div><div class="mb"><p data-t class="do">Measures the volume, density and thickness of brain tissue.</p><p data-t>Studies comparing meditators with others reported differences in several regions.<span class="ref"><a href="#src-17">17</a></span> In two pooled randomised trials with 218 people, an eight-week course changed nothing measurable.<span class="ref"><a href="#src-3">3</a></span> Eighteen months made no difference to the two regions tested in 137 older adults.<span class="ref"><a href="#src-16">16</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>White matter (diffusion MRI)</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">Follows water moving along the brain's wiring to judge how orderly it is.</p><p data-t>Differences have been reported in long-term meditators, mostly from small comparisons that cannot show cause.<span class="ref"><a href="#src-17">17</a></span></p></div></article>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">Chemistry</h3>
+      <article class="m"><div class="mh"><h4 data-t>Brain messengers (PET, MRS)</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">PET uses a tracer to watch one chemical. MRS estimates the amount of several without one.</p><p data-t>A 2002 study of guided yoga nidra estimated a 65% rise in dopamine release.<span class="ref"><a href="#src-18">18</a></span> A pilot study found 27% more GABA, a calming messenger, after a session of yoga postures.<span class="ref"><a href="#src-19">19</a></span> Both were small and need repeating.</p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Stress hormones and inflammation</h4><span data-t class="tag mix">Mixed</span></div><div class="mb"><p data-t class="do">Cortisol from saliva, blood or hair, and immune signals such as CRP and IL-6 from blood. Some studies also read which immune genes are switched on.</p><p data-t>A meta-analysis of 45 trials against active comparisons found lower cortisol, blood pressure and heart rate.<span class="ref"><a href="#src-20">20</a></span> A smaller one limited to standard mindfulness courses was inconclusive on inflammation.<span class="ref"><a href="#src-21">21</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Cell ageing (telomeres, telomerase)</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">Telomeres cap the ends of chromosomes, and telomerase helps rebuild them.</p><p data-t>Four early trials with 190 people pointed to more telomerase activity.<span class="ref"><a href="#src-22">22</a></span> A 2023 review of 25 studies asked for larger, better ones.<span class="ref"><a href="#src-23">23</a></span></p></div></article>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">The body</h3>
+      <article class="m"><div class="mh"><h4 data-t>Heart rate variability</h4><span data-t class="tag no">Little sign so far</span></div><div class="mb"><p data-t class="do">Tiny changes in the time between heartbeats, a window on the vagus nerve.</p><p data-t>Nineteen randomised trials gave too little evidence that seated meditation raises it at rest.<span class="ref"><a href="#src-24">24</a></span> Slow breathing raises it while you do it, which is a separate effect.</p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Breath, skin and pupils</h4><span data-t class="tag sup">Supporting measure</span></div><div class="mb"><p data-t class="do">Breathing rate, sweat and pupil size follow arousal from moment to moment.</p><p data-t>Breathing matters most here. A slower breath alone changes the heart and the gases in the blood, so a careful study records it.</p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Sensing the body (interoception)</h4><span data-t class="tag mix">Mixed</span></div><div class="mb"><p data-t class="do">Can you feel your heartbeat without touching your pulse? Tests and questionnaires both ask.</p><p data-t>People often report more body awareness after training.<span class="ref"><a href="#src-25">25</a></span> On heartbeat tests, a pooled comparison of 724 people found little sign that meditators are more accurate.<span class="ref"><a href="#src-26">26</a></span></p></div></article>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">Behaviour and experience</h3>
+      <article class="m"><div class="mh"><h4 data-t>Attention and memory tests</h4><span data-t class="tag ok">Fairly consistent</span></div><div class="mb"><p data-t class="do">Timed computer tasks that score accuracy and speed.</p><p data-t>Small to moderate gains, in accuracy more than speed.<span class="ref"><a href="#src-2">2</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Breath counting</h4><span data-t class="tag mix">Mixed</span></div><div class="mb"><p data-t class="do">Count breaths from one to nine, over and over. Losing count is a sign of a wandering mind.</p><p data-t>Tested with over 400 people, it separated long-term meditators from others.<span class="ref"><a href="#src-27">27</a></span> It worked less well in teenagers prone to rumination.<span class="ref"><a href="#src-28">28</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Questionnaires</h4><span data-t class="tag mix">Mixed</span></div><div class="mb"><p data-t class="do">Scales such as the FFMQ and MAAS ask how mindful you feel in daily life.</p><p data-t>Easy to use and easy to sway. In one trial, scores responded to computer attention training as well as to mindfulness.<span class="ref"><a href="#src-29">29</a></span></p></div></article>
+      <article class="m"><div class="mh"><h4 data-t>Live reports (neurophenomenology)</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">The meditator describes or marks each moment, and the recording is read in that light.</p><p data-t>One advanced meditator with over 23,000 hours of practice marked 37 moments when awareness lapsed. Alpha waves began to fade about 40 seconds before.<span class="ref"><a href="#src-7">7</a></span> The button presses in the attention loop work the same way.<span class="ref"><a href="#src-4">4</a></span></p></div></article>
+    </div>
+    <div class="grp">
+      <h3 data-t class="gh">Nudging the brain</h3>
+      <article class="m"><div class="mh"><h4 data-t>Stimulation and neurofeedback</h4><span data-t class="tag early">Early</span></div><div class="mb"><p data-t class="do">Most measures only watch. Magnetic, electrical or ultrasound pulses change a region's activity, and neurofeedback shows people their own signal, so cause can be tested.</p><p data-t>Promising and young.<span class="ref"><a href="#src-30">30</a></span> In a pilot with 30 people, ultrasound aimed at the posterior cingulate shifted the default mode network and the sense of self and time, but mindfulness scores rose with the sham too.<span class="ref"><a href="#src-31">31</a></span></p></div></article>
+    </div>
+  </section>
+
+  <section class="col" id="time">
+    <h2 data-t>Minutes, months, decades</h2>
+    <p data-t>Researchers separate a <em>state</em>, which lasts as long as the practice, from a <em>trait</em>, which stays afterwards. Most confusion about meditation and the brain comes from mixing the two.</p>
+    <ul class="match">
+      <li><b data-t>During a session</b><span data-t>Best supported. Networks and rhythms shift while you practise, even in beginners.</span></li>
+      <li><b data-t>After weeks of training</b><span data-t>Modest gains in attention and shifts in how networks connect. No reliable change in brain structure.</span></li>
+      <li><b data-t>After years</b><span data-t>Striking differences in some experts, but nobody was assigned to become a monk. People who choose that life may have differed from the start.</span></li>
+    </ul>
+  </section>
+
+  <section class="col" id="read">
+    <h2 data-t>Reading a meditation headline</h2>
+    <ul class="ask">
+      <li><b data-t>Compared with what?</b><span data-t>Effects shrink when the other group gets equal time, company and expectation.</span></li>
+      <li><b data-t>How many people?</b><span data-t>Many famous studies had fewer than twenty.</span></li>
+      <li><b data-t>Was the breath recorded?</b><span data-t>Meditation often slows breathing, and slower breathing moves many of these measures by itself.</span></li>
+      <li><b data-t>Does it say why?</b><span data-t>An active region does not reveal what someone felt. Most regions do many jobs.</span></li>
+    </ul>
+  </section>
+
+  <section class="col" id="ola">
+    <h2 data-t>Where Ola fits</h2>
+    <p data-t>Ola is focused attention with a guide. The wave and the curve give the mind one place to rest, and each time you notice you have drifted and return to the water, you go once around the loop above. It also slows the breath, which acts on the body in its own right.</p>
+    <p data-t>Ola itself has not been tested in a study. The research here describes related practices, usually done for longer and with a teacher.</p>
+    <a data-t class="go" href="index.html">Go to the beach</a><a data-t class="more" href="styles.html">Styles</a>
+    <p data-t class="care">Meditation is not risk-free. In a US survey of 434 people who had meditated, half reported at least one unwanted effect, most often anxiety, reliving trauma or heightened emotion, and about one in ten said it had affected their daily life for a time.<span class="ref"><a href="#src-32">32</a></span> If practice makes you feel worse, stop, and talk to a clinician if it does not pass. This page explains research and is not medical advice.</p>
+  </section>
+
+  <section class="col sources" id="sources">
+    <h2 data-t>Sources</h2>
+    <ol>
+      <li id="src-1">Fox KCR, et al. Functional neuroanatomy of meditation: a review and meta-analysis of 78 functional neuroimaging investigations. <em>Neuroscience and Biobehavioral Reviews</em> 65, 208 to 228 (2016). <a href="https://arxiv.org/abs/1603.06342">arxiv.org/abs/1603.06342</a></li>
+      <li id="src-2">Zainal NH, Newman MG. Mindfulness enhances cognitive functioning: a meta-analysis of 111 randomized controlled trials. <em>Health Psychology Review</em> 18, 369 to 395 (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10902202">pmc.ncbi.nlm.nih.gov/articles/PMC10902202</a></li>
+      <li id="src-3">Kral TRA, et al. Absence of structural brain changes from mindfulness-based stress reduction: two combined randomized controlled trials. <em>Science Advances</em> 8, eabk3316 (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9122316">pmc.ncbi.nlm.nih.gov/articles/PMC9122316</a></li>
+      <li id="src-4">Hasenkamp W, Wilson-Mendenhall CD, Duncan E, Barsalou LW. Mind wandering and attention during focused meditation: a fine-grained temporal analysis of fluctuating cognitive states. <em>NeuroImage</em> 59 (2012). <a href="https://eprints.gla.ac.uk/110682">eprints.gla.ac.uk/110682</a></li>
+      <li id="src-5">The functional neuroimaging of meditation: a quantitative whole-brain meta-analysis and systematic review. <em>Neuroscience and Biobehavioral Reviews</em> 186, 106709 (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/42049104/">pubmed.ncbi.nlm.nih.gov/42049104</a></li>
+      <li id="src-6">Yang WFZ, et al. Intensive whole-brain 7T MRI case study of volitional control of brain activity in deep absorptive meditation states. <em>Cerebral Cortex</em> (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10793575">pmc.ncbi.nlm.nih.gov/articles/PMC10793575</a></li>
+      <li id="src-7">Chowdhury A, et al. Investigation of advanced mindfulness meditation “cessation” experiences using EEG spectral analysis in an intensively sampled case study. <em>Neuropsychologia</em> (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10843092">pmc.ncbi.nlm.nih.gov/articles/PMC10843092</a></li>
+      <li id="src-8">Maher C, et al. Intracranial substrates of meditation-induced neuromodulation in the amygdala and hippocampus. <em>PNAS</em> 122, e2409423122 (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11831176/">pmc.ncbi.nlm.nih.gov/articles/PMC11831176</a></li>
+      <li id="src-9">Rahrig H, et al. Meta-analytic evidence that mindfulness training alters resting state default mode network connectivity. <em>Scientific Reports</em> 12, 12260 (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9293892">pmc.ncbi.nlm.nih.gov/articles/PMC9293892</a></li>
+      <li id="src-10">Shen YQ, et al. Meditation effect in changing functional integrations across large-scale brain networks. <em>Journal of Pacific Rim Psychology</em> 14, e10 (2020). <a href="https://doi.org/10.1017/prp.2020.1">doi.org/10.1017/prp.2020.1</a></li>
+      <li id="src-11">Riegner G, et al. Mindfulness meditation and placebo modulate distinct multivariate neural signatures to reduce pain. <em>Biological Psychiatry</em> 97 (2025). <a href="https://doi.org/10.1016/j.biopsych.2024.08.023">doi.org/10.1016/j.biopsych.2024.08.023</a></li>
+      <li id="src-12">Lomas T, Ivtzan I, Fu CHY. A systematic review of the neurophysiology of mindfulness on EEG oscillations. <em>Neuroscience and Biobehavioral Reviews</em> (2015). <a href="https://doi.org/10.1016/j.neubiorev.2015.09.018">doi.org/10.1016/j.neubiorev.2015.09.018</a></li>
+      <li id="src-13">Lutz A, et al. Long-term meditators self-induce high-amplitude gamma synchrony during mental practice. <em>PNAS</em> 101, 16369 to 16373 (2004). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC526201">pmc.ncbi.nlm.nih.gov/articles/PMC526201</a></li>
+      <li id="src-14">Osborn M, et al. Meta-analysis provides weak evidence for an effect of mindfulness on neural activity related to error-processing in healthy individuals only. <em>Mindfulness</em> (2022). <a href="https://doi.org/10.1007/s12671-022-02009-z">doi.org/10.1007/s12671-022-02009-z</a></li>
+      <li id="src-15">Pascarella A, et al. Meditation induces shifts in neural oscillations, brain complexity, and critical dynamics: novel insights from MEG. <em>Neuroscience of Consciousness</em> (2025). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12640546/">ncbi.nlm.nih.gov/pmc/articles/PMC12640546</a></li>
+      <li id="src-16">Chételat G, et al. Effect of an 18-month meditation training on regional brain volume and perfusion in older adults: the Age-Well randomized clinical trial. <em>JAMA Neurology</em> 79, 1165 to 1174 (2022). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9552046/">ncbi.nlm.nih.gov/pmc/articles/PMC9552046</a></li>
+      <li id="src-17">Fox KCR, et al. Is meditation associated with altered brain structure? A systematic review and meta-analysis of morphometric neuroimaging in meditation practitioners. <em>Neuroscience and Biobehavioral Reviews</em> 43, 48 to 73 (2014). <a href="https://pubmed.ncbi.nlm.nih.gov/24705269/">pubmed.ncbi.nlm.nih.gov/24705269</a></li>
+      <li id="src-18">Kjaer TW, et al. Increased dopamine tone during meditation-induced change of consciousness. <em>Cognitive Brain Research</em> 13, 255 to 259 (2002). <a href="https://pubmed.ncbi.nlm.nih.gov/11958969/">pubmed.ncbi.nlm.nih.gov/11958969</a></li>
+      <li id="src-19">Streeter CC, et al. Yoga asana sessions increase brain GABA levels: a pilot study. <em>Journal of Alternative and Complementary Medicine</em> 13, 419 to 426 (2007). <a href="https://pubmed.ncbi.nlm.nih.gov/17532734/">pubmed.ncbi.nlm.nih.gov/17532734</a></li>
+      <li id="src-20">Pascoe MC, et al. Mindfulness mediates the physiological markers of stress: systematic review and meta-analysis. <em>Journal of Psychiatric Research</em> 95, 156 to 178 (2017). <a href="https://pubmed.ncbi.nlm.nih.gov/28863392/">pubmed.ncbi.nlm.nih.gov/28863392</a></li>
+      <li id="src-21">Rådmark L, et al. A systematic review and meta-analysis of the impact of mindfulness based interventions on heart rate variability and inflammatory markers. <em>Journal of Clinical Medicine</em> 8, 1638 (2019). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6833066">pmc.ncbi.nlm.nih.gov/articles/PMC6833066</a></li>
+      <li id="src-22">Schutte NS, Malouff JM. A meta-analytic review of the effects of mindfulness meditation on telomerase activity. <em>Psychoneuroendocrinology</em> 42, 45 to 48 (2014). <a href="https://pubmed.ncbi.nlm.nih.gov/24636500/">pubmed.ncbi.nlm.nih.gov/24636500</a></li>
+      <li id="src-23">The effects of mindfulness-based interventions on telomere length and telomerase activity: a systematic review and meta-analysis. <em>Mindfulness</em> (2023). <a href="https://doi.org/10.1007/s12671-023-02075-x">doi.org/10.1007/s12671-023-02075-x</a></li>
+      <li id="src-24">Brown L, et al. The effects of mindfulness and meditation on vagally mediated heart rate variability: a meta-analysis. <em>Psychosomatic Medicine</em> 83, 631 to 640 (2021). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8243562">pmc.ncbi.nlm.nih.gov/articles/PMC8243562</a></li>
+      <li id="src-25">A meta-analysis of the effects of mindfulness meditation training on self-reported interoception (2025). <a href="https://pubmed.ncbi.nlm.nih.gov/41198766/">pubmed.ncbi.nlm.nih.gov/41198766</a></li>
+      <li id="src-26">Khalsa SS, et al. The practice of meditation is not associated with improved interoceptive awareness of the heartbeat. <em>Psychophysiology</em> (2020). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6982546">pmc.ncbi.nlm.nih.gov/articles/PMC6982546</a></li>
+      <li id="src-27">Levinson DB, et al. A mind you can count on: validating breath counting as a behavioral measure of mindfulness. <em>Frontiers in Psychology</em> 5, 1202 (2014). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4208398">pmc.ncbi.nlm.nih.gov/articles/PMC4208398</a></li>
+      <li id="src-28">Treves IN, et al. Limited validity of breath-counting as a measure of mindfulness in ruminative adolescents. <em>Psychophysiology</em> 62, e70071 (2025). <a href="https://dspace.mit.edu/entities/publication/fa18939a-dc34-407d-80f6-7d0efdc18f12">dspace.mit.edu/entities/publication/fa18939a-dc34-407d-80f6-7d0efdc18f12</a></li>
+      <li id="src-29">Assessing mindfulness: experimental support for the discriminant validity of breath counting as a measure of mindfulness but not self-report questionnaires. <em>Psychological Assessment</em> 32, 1184 to 1190 (2020). <a href="https://research.usc.edu.au/esploro/outputs/journalArticle/Assessing-Mindfulness-Experimental-Support-for-the/99492508702621">research.usc.edu.au/esploro/outputs/journalArticle/Assessing-Mindfulness-Experimental-Support-for-the/99492508702621</a></li>
+      <li id="src-30">Abellaneda-Pérez K, et al. Neuromodulation and meditation: a review and synthesis toward promoting well-being and understanding consciousness and brain. <em>Neuroscience and Biobehavioral Reviews</em> (2024). <a href="https://meditation.mgh.harvard.edu/files/Abellaneda-Perez_24_NeuroscienceAndBiobehavioralReviews.pdf">meditation.mgh.harvard.edu/files/Abellaneda-Perez_24_NeuroscienceAndBiobehavioralReviews.pdf</a></li>
+      <li id="src-31">Lord B, et al. Transcranial focused ultrasound to the posterior cingulate cortex modulates default mode network and subjective experience: an fMRI pilot study. <em>Frontiers in Human Neuroscience</em> 18, 1392199 (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11184145">pmc.ncbi.nlm.nih.gov/articles/PMC11184145</a></li>
+      <li id="src-32">Goldberg SB, et al. Prevalence of meditation-related adverse effects in a population-based sample in the United States. <em>Psychotherapy Research</em> 32, 291 to 305 (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8636531">pmc.ncbi.nlm.nih.gov/articles/PMC8636531</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="gutter"><div class="col"><a data-t href="index.html">Back to the beach</a><a data-t href="on-the-breath.html">On the Breath</a><a data-t href="styles.html">Styles</a></div></footer>
+
+<script src="lang.js"></script>
+<script>
+(function () {
+  var L = window.olaLang || { t: function (k) { return k; }, onChange: function () {} };
+  var root = document.documentElement, btn = document.getElementById('scene'), glyph = document.getElementById('sceneGlyph');
+  var moon = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z';
+  var sun = 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z';
+  var chosen = root.getAttribute('data-scene');
+  function night() {
+    if (chosen) return chosen === 'night';
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function apply() {
+    var n = night();
+    glyph.setAttribute('d', n ? sun : moon);
+    btn.setAttribute('aria-label', L.t(n ? 'Switch to day' : 'Switch to night'));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', n ? '#07121d' : '#245c69');
+  }
+  btn.addEventListener('click', function () {
+    chosen = night() ? 'day' : 'night';
+    root.setAttribute('data-scene', chosen);
+    try { localStorage.setItem('ola-scene', chosen); } catch (e) {}
+    apply();
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  }
+  apply();
+  L.onChange(apply);
+})();
+</script>
+</body>
+</html>
