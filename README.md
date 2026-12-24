@@ -63,6 +63,7 @@ The stages start at 0:00, 1:00 and 4:00. If you change the breath lengths, chang
 - `on-the-breath.html` is a short essay on why breathing sits between automatic and deliberate control, with sources. The landing page links to it.
 - `styles.html` is an overview of breathing techniques grouped by what they are for (slowing down, steady focus, waking up), each with a 20-second breath curve, what the research says and care notes. Its curves come from the SVG paths in the page and are examples, not measured paces.
 - `neuro.html` explains the neuroscience of mindfulness and meditation: a brain map, the attention loop, kinds of meditation, and a catalogue of measures (EEG to questionnaires) with an evidence label on each, plus 32 sources. The labels are the page's own reading of the evidence.
+- `history.html` follows meditation across cultures: a timeline, then 17 entries in five stages, each saying how it was practised, what it was for and its place in the culture, plus 29 sources.
 - `lang.js` holds the language switch and every Spanish and French translation. Keep it next to the pages.
 - `icon.png` is the home-screen icon.
 
