@@ -1,17 +1,31 @@
 # Ola Meditation
 
-A five-minute breathing meditation paced by waves washing onto a beach.
-Breathe in as the water runs up the sand, hold while it rests, breathe out as it drains back to sea.
+## [**Open the meditation**](https://nbustos.github.io/ola-meditation/)
 
-Everything lives in `index.html`. There is no build step and nothing to install.
+> A five-minute breathing meditation paced by waves washing onto a beach.
+
+Press **Begin**, then breathe in as the water runs up the sand, rest while it pauses, and breathe out as it returns to the sea.
+
+Everything is contained in `index.html`. There is no build step or installation.
+
+## On your phone
+
+1. Open the [live meditation](https://nbustos.github.io/ola-meditation/).
+2. Turn on sound if you want ocean audio.
+3. Tap **Begin** and keep the page open.
+4. Use **EN / ES / FR** to switch languages, or the moon/sun control for a day or night beach.
+
+The experience adapts to narrow screens, safe-area notches, and portrait orientation. It also keeps the screen awake during a session when the browser supports Wake Lock.
 
 ## The session
 
-| Minute | Stage | Breath (in, hold, out, hold) | What the water does |
-| --- | --- | --- | --- |
-| 1 | Slow down | The first 12 seconds are quiet (the two shortest breaths of a seven-breath ramp are left blank), then five breaths growing from 7.9 s to 12.5 s, from 2.4, 0.9, 2.7 with a 1.9 s pause after the exhale to 4, 2, 4 with a 2.5 s pause | Grey dawn, calm surface at first, then restless short laps that lengthen |
-| 2 to 4 | Become one | 4, 2, 4, then a hold after the exhale that grows from 2.5 s to 4.2 s over fourteen breaths | First warm sun, even water, the same long wave each time, resting out at sea on the second hold |
-| 5 | Gain control | One breath easing in, then three of 4, 1, 6, 4.2 | Clear morning, a stronger break, a longer run up the sand and a long draw back |
+**Minutes 1–5**
+
+- **Slow down** — A quiet start followed by breaths that gradually become longer.
+- **Become one** — Even 4-second breaths at a steady pace.
+- **Gain control** — A final series with a longer inhale and a stronger ocean swell.
+
+The page lasts about 5 minutes 12 seconds. The initial clock delay is 4 seconds and is not counted.
 
 The last 1.6 seconds are a rest. The holds after the exhale were lengthened by half a second on 2026-12-02, so the whole session runs about 5 minutes 12 seconds (the `MORE` setting in the script; the clock and the session line adjust by themselves).
 Four more quiet seconds come before the clock starts and are not counted.
